@@ -1,4 +1,4 @@
-"""Offline tests for the Macro Tracker fetchers: published figures are read as they are, nothing is calculated."""
+"""Offline tests for the Sector Watch fetchers: published figures are read as they are, nothing is calculated."""
 from io import BytesIO
 
 import pandas as pd

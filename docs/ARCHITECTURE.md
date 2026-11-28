@@ -116,7 +116,7 @@ fetch never breaks the page.
   WEO). Not used because FRED's copies are stale: Bank of England Bank Rate, UK monthly CPI and
   UK 3-month rate. No rupee-pound rate (cross rates are not calculated). `de_10y` moved from
   the euro area to Germany (DE).
-- 2026-11-28: India Macro Tracker page (owner's rule: no self-calculated data). 25 new series, each the
+- 2026-11-28: India Sector Watch page, first called Macro Tracker (owner's rule: no self-calculated data). 25 new series, each the
   growth rate exactly as published: Index of Core Industries (OEA, DPIIT; `ingest/oea.py`), IIP
   (MoSPI API; `ingest/mospi.py` fetch_iip) and bank credit by sector (RBI press-release text;
   `ingest/rbi_credit.py`). RBI's sector spreadsheets are behind a CAPTCHA and are never bypassed, so

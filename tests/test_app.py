@@ -34,7 +34,7 @@ def test_indicators_each_country(country):
     assert not at.exception, at.exception
 
 
-@pytest.mark.parametrize("page", [PAGES[1], PAGES[3], PAGES[5], ":material/grid_view: Macro tracker"])
+@pytest.mark.parametrize("page", [PAGES[1], PAGES[3], PAGES[5], ":material/grid_view: Sector Watch"])
 def test_other_pages(page):
     at = run(page, "India")
     assert not at.exception, at.exception

@@ -620,7 +620,7 @@ def the(c: str) -> str:
 COUNTRY_CODE = {"India": "IN", "United States": "US", "Euro area": "EA", "China": "CN", "Japan": "JP", "United Kingdom": "GB",
                 "France": "FR", "Germany": "DE"}
 PAGES = {":material/newspaper: Daily briefing": "Daily briefing", ":material/home: Overview": "Overview",
-         ":material/grid_view: Macro tracker": "Macro tracker", ":material/public: Countries": "Countries",
+         ":material/grid_view: Sector Watch": "Sector Watch", ":material/public: Countries": "Countries",
          ":material/bar_chart: Indicators": "Indicators", ":material/compare_arrows: Compare": "Compare"}
 # Data sources is not in the menu (owner's request, 26 Nov 2026): a small link on the Compare page opens it.
 st.session_state.setdefault("page", ":material/newspaper: Daily briefing")  # the site opens on today's briefing
@@ -2026,7 +2026,7 @@ def briefing_page():
         st.caption(b.notes)
 
 
-# ======================= India Macro Tracker =======================
+# ======================= India Sector Watch =======================
 # Every number is exactly what the source published (owner's rule, 28 Nov 2026: MacroLens calculates nothing here).
 # Numbers are shown at the precision the source publishes them. "growth" sections show published year-on-year
 # growth rates; "level" sections show published values. The "In brief" lines only restate, compare or list
@@ -2248,7 +2248,7 @@ def _tracker_table(rows: list, kind: str, freq: str, signed: bool):
 
 
 def tracker_page():
-    st.markdown('<div class="ov-h"><img src="https://flagcdn.com/w80/in.png" alt=""><h1>India | <span>Macro tracker'
+    st.markdown('<div class="ov-h"><img src="https://flagcdn.com/w80/in.png" alt=""><h1>India | <span>Sector Watch'
                 '</span></h1></div><div class="ov-sub">Monthly and quarterly activity data, exactly as the official '
                 'sources publish them.</div>', unsafe_allow_html=True)
     st.markdown("""<style>
@@ -2310,7 +2310,7 @@ if page == "Overview":
     briefing_card()
 elif page == "Daily briefing":
     briefing_page()
-elif page == "Macro tracker":
+elif page == "Sector Watch":
     tracker_page()
 elif page == "Countries":
     countries_page()
