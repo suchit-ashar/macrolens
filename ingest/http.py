@@ -18,7 +18,7 @@ def _retry_after(r) -> int:
     """Seconds the server asks us to wait (MoSPI's API puts it in the JSON body as retryAfter)."""
     for read in (lambda: r.json().get("retryAfter"), lambda: r.headers.get("Retry-After")):
         try:
-            return min(int(read()), MAX_RATE_WAIT_S)
+            return max(0, min(int(read()), MAX_RATE_WAIT_S))
         except (ValueError, TypeError, AttributeError):
             continue
     return 60

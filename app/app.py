@@ -2104,11 +2104,19 @@ def _num(v: float, signed: bool = True) -> str:
     return ("−" if v < 0 else ("+" if signed and v > 0 else "")) + s
 
 
+def _level(v: float, unit: str) -> str:
+    """A published level at its published precision: −$7.4 bn, $89.35 bn, 4.9%."""
+    if unit == "usd_billion":
+        n = _num(v, False)
+        return f"{'−' if n.startswith('−') else ''}${n.lstrip('−')} bn"
+    return f"{_num(v, False)}%" if unit == "percent" else fmt_value(v, unit)
+
+
 def _tracker_cell(v, kind: str, unit: str, signed: bool) -> str:
     if v is None or pd.isna(v):
         return '<td class="mt-na">–</td>'
     if kind == "level":
-        return f"<td>{_num(v, False)}%</td>" if unit == "percent" else f"<td>{fmt_value(v, unit)}</td>"
+        return f"<td>{_level(v, unit)}</td>"
     # Colour shows only the sign and size of the published number: blue = higher than a year earlier, orange = lower.
     a = min(abs(v) / 15, 1)
     bg = f"rgba(37,99,235,{0.08 + 0.42 * a:.2f})" if v >= 0 else f"rgba(234,88,12,{0.08 + 0.42 * a:.2f})"
@@ -2120,17 +2128,16 @@ def _tracker_bars(rows: list, freq: str, signed: bool):
     latest = [(label, float(get(i)["value"].iloc[-1]), get(i)["date"].iloc[-1]) for i, label in rows]
     latest.sort(key=lambda r: r[1])
     months = {period_label(d, freq) for *_, d in latest}
-    labels = [f"{_num(v, signed)}%" for _, v, _ in latest]
-    fig = go.Figure(go.Bar(x=[v for _, v, _ in latest], y=[label for label, *_ in latest], orientation="h",
+    # The value sits in the row name ("Iron ore  +26.4%"), so labels can never overlap the bars or get cut off,
+    # whatever the screen width.
+    names = [f"{label}  {_num(v, signed)}%" for label, v, _ in latest]
+    fig = go.Figure(go.Bar(x=[v for _, v, _ in latest], y=names, orientation="h",
                            marker_color=["#2563EB" if v >= 0 else "#EA580C" for _, v, _ in latest],
-                           text=labels, textposition="outside", cliponaxis=False, customdata=labels,
-                           hovertemplate="%{y}: %{customdata}<extra></extra>"))
-    lo, hi = min(0.0, min(v for _, v, _ in latest)), max(0.0, max(v for _, v, _ in latest))
-    pad = 0.35 * max(hi - lo, 1.0)  # room for the value labels beyond the bar ends (axis range only; data unchanged)
-    fig.update_layout(height=max(200, 30 * len(latest) + 50), margin=dict(l=8, r=8, t=4, b=4), showlegend=False,
+                           hovertemplate="%{y}<extra></extra>"))
+    fig.update_layout(height=max(200, 30 * len(latest) + 50), margin=dict(l=8, r=16, t=4, b=4), showlegend=False,
                       plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF", font=dict(color=INK, size=12))
-    fig.update_xaxes(ticksuffix="%", gridcolor="#EEF1F5", zerolinecolor="#94A3B8", nticks=5, tickangle=0,
-                     range=[lo - (pad if lo < 0 else 0), hi + pad])
+    # Values are in the row names, so the axis needs no numbers (they crowded on phones); the zero line stays.
+    fig.update_xaxes(showticklabels=False, showgrid=False, zerolinecolor="#94A3B8", zerolinewidth=1.5)
     fig.update_yaxes(automargin=True)
     st.markdown(f"**Latest: {' / '.join(sorted(months))}**")
     st.plotly_chart(fig, width="stretch", config={"displaylogo": False, "displayModeBar": False})
@@ -2156,8 +2163,8 @@ def tracker_summary(sec: dict, rows: list, freq: str) -> str:
         if has("in_merch_exports") and has("in_merch_imports"):
             d = get("in_merch_exports")["date"].iloc[-1]
             if get("in_merch_imports")["date"].iloc[-1] == d:
-                parts.append(f"Merchandise exports {fmt_value(last('in_merch_exports'), 'usd_billion')} and imports "
-                             f"{fmt_value(last('in_merch_imports'), 'usd_billion')} in {period_label(d, 'monthly')}")
+                parts.append(f"Merchandise exports {_level(last('in_merch_exports'), 'usd_billion')} and imports "
+                             f"{_level(last('in_merch_imports'), 'usd_billion')} in {period_label(d, 'monthly')}")
         if has("in_unemployment"):
             parts.append(_move("Unemployment rate", "in_unemployment", "monthly", False))
         return ". ".join(parts) + "." if parts else ""
@@ -2265,7 +2272,7 @@ def tracker_page():
     st.markdown('<div class="ml-cap">Not shown: GST collections (GSTN\'s terms require written permission), vehicle '
                 'sales (no permitted official source yet), amounts or sub-sectors of bank credit (RBI publishes them '
                 'only in files behind a bot-check), and the merchandise trade balance (MacroLens shows only figures '
-                'as published, and our trade source gives exports and imports).</div>', unsafe_allow_html=True)
+                'as published, and our trade source publishes exports and imports separately).</div>', unsafe_allow_html=True)
 
 
 def data_sources_page():
