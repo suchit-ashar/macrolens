@@ -3,7 +3,7 @@
 Owner's rules (28 Nov 2026): every figure is exactly what the source published (MacroLens calculates nothing),
 and no investment advice. The AI commentary is written outside MacroLens (the owner's ChatGPT scheduled task)
 from the feed below, saved to briefings/sector-watch.md on the claude/briefings branch, and shown on the site
-only if it passes `check_commentary`: every percentage it quotes must be a published figure in that section's
+only if it passes `check_commentary`: every number it quotes must be a published figure in that section's
 feed, no advice words, and it must be about the latest data month. Otherwise the site shows the rule-based facts.
 """
 import json
@@ -65,12 +65,27 @@ SECTIONS = [
      "credit": "Sources: Ministry of Commerce & Industry (trade); Reserve Bank of India (balance of payments); "
                "National Statistics Office, MoSPI (PLFS). Values reproduced unchanged; not endorsed by the sources."},
 ]
-FEED_PERIODS = 13  # latest value plus a year of history, so the commentary can say "highest since ..."
+FEED_PERIODS = 13   # a year of context for the AI ("highest in the last year")
+CHECK_PERIODS = 3   # but the numbers it may quote come from each row's latest 3 periods only
+AI_COMMENTARY_ENABLED = True  # off switch: False hides all AI text at once (e.g. if SEBI/MeitY guidance changes)
 
 # Words that read as investment advice (SEBI research-analyst / finfluencer rules): the commentary is rejected.
-ADVICE_WORDS = re.compile(r"\b(buy|sell|invest(ing|ors? should)?|opportunit(y|ies)|recommend\w*|target price|"
-                          r"outperform\w*|underperform\w*|overweight|underweight|stocks? to|bet on|portfolio)\b", re.I)
-NUMBER = re.compile(r"(?<![\w.])[−-]?\d+(?:\.\d+)?")
+# "investment" (a GDP term) is allowed; "invest" as a verb is not. Row labels that contain a listed word
+# ("Foreign portfolio investment") are removed before the scan.
+ADVICE_WORDS = re.compile(
+    r"\b(buy\w*|sell(?!-off)\w*|invest(s|ed|ing|ors?)?\b|opportunit\w*|recommend\w*|target price|outperform\w*|"
+    r"underperform\w*|overweight|underweight|stocks?|shares|equit(y|ies)|nifty|sensex|bullish|bearish|rall(y|ies)|"
+    r"upside|downside|positive for|negative for|beneficiar\w*|should benefit|winners?|losers?|accumulat\w*|"
+    r"avoid\w*|exit\w*|allocat\w*|returns?|mutual funds?|ipos?|exposure|attractive|favou?r(s|ed|ing|able)?\b|"
+    r"go (long|short)|re-?rat\w*|valuations?|portfolio\w*|bet on)", re.I)
+SAFE_PHRASES = re.compile(r"foreign portfolio investment|\bFPI\b", re.I)
+NUMBER = re.compile(r"(?<![\w.,])[−+-]?(?:\d[\d,]*(?:\.\d+)?|\.\d+)")
+UNIT_AFTER = re.compile(r"\s*(%|per\s?cent|percent|pc\b|pp\b|percentage|bps?\b|basis|bn\b|billion|mn\b|million|"
+                        r"crore|lakh|tn\b|trillion|x\b|times)", re.I)
+RANGE_AFTER = re.compile(r"\s*[–-]\s*\d")
+CURRENCY_BEFORE = re.compile(r"(\$|₹|US\$|Rs\.?|INR)\s*$", re.I)
+POLICY_CONTEXT = re.compile(r"RBI|target|band", re.I)
+MARKDOWN = re.compile(r"\*\*|`|(^|\s)#|(^|\s)[-*•]\s|\[[^\]]*\]\(")
 
 
 def period_label(ts, frequency: str) -> str:
@@ -78,6 +93,15 @@ def period_label(ts, frequency: str) -> str:
     if frequency == "quarterly":
         return f"{ts:%b}–{ts + pd.DateOffset(months=2):%b %Y}"
     return f"{ts:%b %Y}"
+
+
+def latest_label(latest: list[tuple]) -> str:
+    """Section label from each row's (latest date, frequency): 'Oct 2026', or 'Oct 2026 / Sep 2026' when rows differ.
+
+    The site's bar chart uses the same label, and the AI commentary must carry exactly this as its data month,
+    so a new release in any row (e.g. a new balance-of-payments month) makes older commentary stale.
+    """
+    return " / ".join(sorted({period_label(d, f) for d, f in latest}))
 
 
 def _series(clean_dir: Path, iid: str) -> pd.DataFrame:
@@ -94,7 +118,7 @@ def build_feed(clean_dir: Path, registry: dict) -> dict:
     """Published figures for every Sector Watch row: what the AI commentary may use, and nothing else."""
     sections = []
     for sec in SECTIONS:
-        rows, latest = [], None
+        rows, latest = [], []
         for iid, label in sec["rows"]:
             if iid not in registry:
                 continue
@@ -102,17 +126,16 @@ def build_feed(clean_dir: Path, registry: dict) -> dict:
             s = _series(clean_dir, iid).tail(FEED_PERIODS)
             if s.empty:
                 continue
-            latest = max(latest, s["date"].iloc[-1]) if latest is not None else s["date"].iloc[-1]
+            latest.append((s["date"].iloc[-1], freq))
             rows.append({"label": label, "source": registry[iid]["source"], "unit": registry[iid]["unit"],
                          "frequency": freq,
                          "values": [{"period": period_label(d, freq), "value": round(float(v), 2)}
                                     for d, v in zip(s["date"], s["value"])]})
         if rows:
-            freq = rows[0]["frequency"]
             sections.append({"title": sec["title"], "kind": sec["kind"],
                              "measure": ("growth, % vs the same period a year earlier, as published"
                                          if sec["kind"] == "growth" else "values as published (US$ bn; unemployment %)"),
-                             "data_month": period_label(latest, freq), "rows": rows})
+                             "data_month": latest_label(latest), "rows": rows})
     return {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "about": "Published official figures shown on MacroLens Sector Watch. Use only these numbers.",
             "sections": sections}
@@ -130,11 +153,11 @@ def parse_commentary(md: str) -> dict[str, dict]:
 
     Expected format (see the owner's ChatGPT prompt):
         ## <section title>
-        Data month: <Mon YYYY | Mon–Mon YYYY>
-        <2-4 sentences>
+        Data month: <Mon YYYY | Mon–Mon YYYY | Mon YYYY / Mon YYYY>
+        <2-4 plain sentences>
     """
     out = {}
-    for block in re.split(r"^##\s+", md or "", flags=re.M)[1:]:
+    for block in re.split(r"^##\s+", (md or "").lstrip("﻿"), flags=re.M)[1:]:
         title, _, body = block.partition("\n")
         m = re.search(r"^\s*Data month:\s*(.+?)\s*$", body, flags=re.M)
         text = re.sub(r"^\s*Data month:.*$", "", body, flags=re.M).strip()
@@ -144,31 +167,50 @@ def parse_commentary(md: str) -> dict[str, dict]:
     return out
 
 
-def _published_strings(feed_section: dict) -> set[float]:
+def _allowed_values(feed_section: dict) -> set[float]:
+    """Signed published values from each row's latest CHECK_PERIODS periods (two-decimal ones also at one decimal)."""
     vals = set()
     for row in feed_section["rows"]:
-        for p in row["values"]:
-            v = abs(float(p["value"]))
-            vals.update({round(v, 2), round(v, 1)})  # 6.09 may be quoted as 6.09 or 6.1
+        for p in row["values"][-CHECK_PERIODS:]:
+            v = float(p["value"])
+            vals.update({round(v, 2), round(v, 1)})
     return vals
 
 
 def check_commentary(text: str, feed_section: dict, context_numbers=()) -> list[str]:
-    """Problems that stop the AI text from being shown ([] = OK)."""
+    """Problems that stop the AI text from being shown ([] = OK).
+
+    Numbers: every figure (a number with %, per cent, bn, a currency sign, a range...) must be a published value
+    from a row's latest periods, with the same sign if a sign is written. Years and small counts (up to 12, no unit)
+    are allowed; context numbers (RBI's 2/4/6%) only in a sentence that mentions RBI, a target or a band.
+    """
     problems = []
-    if ADVICE_WORDS.search(text):
-        problems.append(f"advice wording: '{ADVICE_WORDS.search(text).group(0)}'")
-    allowed = _published_strings(feed_section) | {float(c) for c in context_numbers}
+    scan = SAFE_PHRASES.sub(" ", text)
+    hit = ADVICE_WORDS.search(scan)
+    if hit:
+        problems.append(f"advice wording: '{hit.group(0)}'")
+    if MARKDOWN.search(text):
+        problems.append("formatting (Markdown) in the text")
+    allowed = _allowed_values(feed_section)
+    sentences = [(m.start(), m.end()) for m in re.finditer(r"[^.!?]+[.!?]?", text)]
     for m in NUMBER.finditer(text):
-        raw = m.group(0).replace("−", "-")
-        v = abs(float(raw))
-        after = text[m.end():m.end() + 2]
-        is_year = v.is_integer() and 2000 <= v <= 2035 and "%" not in after
-        is_small_count = v.is_integer() and v <= 12 and "%" not in after and "." not in raw
-        if is_year or is_small_count:
+        raw = m.group(0).replace("−", "-").replace(",", "")
+        try:
+            v = float(raw)
+        except ValueError:
             continue
-        if round(v, 2) not in allowed and round(v, 1) not in allowed:
-            problems.append(f"number not in the published figures: {m.group(0)}")
+        before, after = text[max(0, m.start() - 4):m.start()], text[m.end():m.end() + 12]
+        is_figure = (bool(UNIT_AFTER.match(after)) or bool(RANGE_AFTER.match(after))
+                     or bool(CURRENCY_BEFORE.search(before)) or "." in raw or raw[0] in "+-")
+        if not is_figure and v.is_integer() and (v <= 12 or 2000 <= v <= 2035):
+            continue  # a count ("6 of 9 industries") or a year
+        sentence = next((text[a:b] for a, b in sentences if a <= m.start() < b), text)
+        if abs(v) in {float(c) for c in context_numbers} and POLICY_CONTEXT.search(sentence):
+            continue  # e.g. RBI's 4% target, 2-6% band
+        signed = raw[0] in "+-"
+        ok = round(v, 2) in allowed if signed else (round(v, 2) in allowed or round(-v, 2) in allowed)
+        if not ok:
+            problems.append(f"number not in the latest published figures: {m.group(0)}")
     if len(text) > 900:
         problems.append("too long")
     return problems

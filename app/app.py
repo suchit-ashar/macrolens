@@ -2030,7 +2030,7 @@ def briefing_page():
 # ======================= India Sector Watch =======================
 # Every number is exactly what the source published (owner's rule, 28 Nov 2026: MacroLens calculates nothing here).
 # Numbers are shown at the precision the source publishes them. "growth" sections show published year-on-year
-# growth rates; "level" sections show published values. The "In brief" lines only restate, compare or list
+# growth rates; "level" sections show published values. The "Key facts" lines only restate, compare or list
 # published figures (no new numbers, no advice).
 TRACKER = sw.SECTIONS  # shared with the data feed (analytics/sector_watch.py)
 TRACKER_COLS = 10
@@ -2131,6 +2131,9 @@ def tracker_summary(sec: dict, rows: list, freq: str) -> str:
     return ". ".join(parts) + "."
 
 
+REPORT_ERROR_URL = "https://github.com/suchit-ashar/macrolens/issues/new?title=Sector%20Watch%3A%20possible%20error"
+
+
 @st.cache_data(ttl=900, show_spinner=False)
 def sector_commentary() -> dict:
     """The AI commentary written by the owner's scheduled task (briefings/sector-watch.md on claude/briefings)."""
@@ -2142,16 +2145,17 @@ def sector_commentary() -> dict:
     except requests.RequestException:
         pass
     local = BRIEF_LOCAL / "sector-watch.md"
-    return sw.parse_commentary(local.read_text(encoding="utf-8")) if local.exists() else {}
+    return sw.parse_commentary(local.read_text(encoding="utf-8-sig")) if local.exists() else {}
 
 
 def _checked_commentary(sec: dict, rows: list, freq: str) -> str | None:
     """The AI text for this section, only if it is about the latest data month and passes the checks."""
+    if not sw.AI_COMMENTARY_ENABLED:
+        return None
     item = sector_commentary().get(sec["title"])
     if not item:
         return None
-    latest = max(get(i)["date"].iloc[-1] for i, _ in rows)
-    if item["data_month"] != period_label(latest, freq):
+    if item["data_month"] != sw.latest_label([(get(i)["date"].iloc[-1], ROWS.loc[i, "frequency"]) for i, _ in rows]):
         return None  # written for an older release: show the facts until the commentary catches up
     feed_section = {"rows": [{"values": [{"value": float(v)} for v in get(i)["value"].tail(sw.FEED_PERIODS)]}
                              for i, _ in rows]}
@@ -2172,8 +2176,11 @@ def tracker_section(sec: dict):
         facts = tracker_summary(sec, rows, freq)
         analysis = _checked_commentary(sec, rows, freq)
         if analysis:
-            st.markdown(f'<div class="mt-brief"><b>What it means</b> <span>(AI-written interpretation of the published '
-                        f'figures below; may be wrong; not investment advice)</span><p>{html_escape(analysis)}</p></div>',
+            st.markdown(f'<div class="mt-brief"><b>What it means</b><p>{html_escape(analysis)}</p><span>AI-written '
+                        '(ChatGPT) reading of the official figures below, published automatically without human review. '
+                        'General economic commentary only, not research on or advice about any security or investment. '
+                        'It may contain errors; the published figures below are the authority. '
+                        f'<a href="{REPORT_ERROR_URL}" target="_blank" rel="noopener">Report an error</a></span></div>',
                         unsafe_allow_html=True)
             if facts:
                 st.markdown(f'<div class="mt-facts"><b>Key facts:</b> {html_escape(facts)}</div>', unsafe_allow_html=True)
@@ -2240,7 +2247,8 @@ def tracker_page():
         .mt th.mt-row small{font-size:.62rem}.mt th,.mt td{padding:.3rem .35rem}}
       .mt-credit{color:#64748B;font-size:.72rem;margin-top:.45rem}
       .mt-brief{border-left:3px solid #2563EB;padding:.2rem .7rem;margin:.4rem 0 .5rem;color:#0B2545;font-size:.92rem}
-      .mt-brief span{color:#64748B;font-size:.75rem}.mt-brief p{margin:.15rem 0 0}
+      .mt-brief span{color:#64748B;font-size:.75rem;display:block;margin-top:.25rem}.mt-brief p{margin:.15rem 0 0}
+      .mt-brief span a{color:#64748B}
       .mt-facts{color:#475569;font-size:.8rem;margin:-.2rem 0 .5rem .9rem}
       .mt-how{background:#F1F5F9;border-radius:8px;padding:.45rem .7rem;color:#334155;font-size:.86rem;margin:.2rem 0 .6rem}
       .mt-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:#475569;margin:.2rem 0 .4rem}

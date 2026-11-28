@@ -57,7 +57,8 @@ jobs:
         run: |
           git config user.name "macrolens-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/clean/*.parquet data/logs/last_run.txt data/feeds/*.json || true
+          git add data/clean/*.parquet data/logs/last_run.txt || true
+          git add data/feeds/*.json || true   # separate, so a missing feed never blocks the data commit
           git diff --cached --quiet || git commit -m "Data update $(TZ=Asia/Kolkata date +%Y-%m-%d)"
           git push
 
