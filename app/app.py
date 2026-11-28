@@ -2068,7 +2068,7 @@ def _tracker_bars(rows: list, freq: str, signed: bool):
     """Latest published value per row as full-width horizontal bars, longest on top."""
     latest = [(label, float(get(i)["value"].iloc[-1]), get(i)["date"].iloc[-1]) for i, label in rows]
     latest.sort(key=lambda r: r[1])
-    months = {period_label(d, freq) for *_, d in latest}
+    when = sw.latest_label([(d, freq) for *_, d in latest])  # same label as the AI commentary's data month
     # The value sits in the row name ("Iron ore  +26.4%"), so labels can never overlap the bars or get cut off,
     # whatever the screen width.
     names = [f"{label}  {_num(v, signed)}%" for label, v, _ in latest]
@@ -2080,7 +2080,7 @@ def _tracker_bars(rows: list, freq: str, signed: bool):
     # Values are in the row names, so the axis needs no numbers (they crowded on phones); the zero line stays.
     fig.update_xaxes(showticklabels=False, showgrid=False, zerolinecolor="#94A3B8", zerolinewidth=1.5)
     fig.update_yaxes(automargin=True)
-    st.markdown(f"**Latest: {' / '.join(sorted(months))}**")
+    st.markdown(f"**Latest: {when}**")
     st.plotly_chart(fig, width="stretch", config={"displaylogo": False, "displayModeBar": False})
 
 
@@ -2131,9 +2131,6 @@ def tracker_summary(sec: dict, rows: list, freq: str) -> str:
     return ". ".join(parts) + "."
 
 
-REPORT_ERROR_URL = "https://github.com/suchit-ashar/macrolens/issues/new?title=Sector%20Watch%3A%20possible%20error"
-
-
 @st.cache_data(ttl=900, show_spinner=False)
 def sector_commentary() -> dict:
     """The AI commentary written by the owner's scheduled task (briefings/sector-watch.md on claude/briefings)."""
@@ -2176,11 +2173,9 @@ def tracker_section(sec: dict):
         facts = tracker_summary(sec, rows, freq)
         analysis = _checked_commentary(sec, rows, freq)
         if analysis:
-            st.markdown(f'<div class="mt-brief"><b>What it means</b><p>{html_escape(analysis)}</p><span>AI-written '
-                        '(ChatGPT) reading of the official figures below, published automatically without human review. '
-                        'General economic commentary only, not research on or advice about any security or investment. '
-                        'It may contain errors; the published figures below are the authority. '
-                        f'<a href="{REPORT_ERROR_URL}" target="_blank" rel="noopener">Report an error</a></span></div>',
+            # No per-section AI label (owner's decision, 28 Nov 2026); the site-wide footer says "AI-assisted".
+            # A full content review (AI and non-AI) is planned once the website is complete.
+            st.markdown(f'<div class="mt-brief"><b>What it means</b><p>{html_escape(analysis)}</p></div>',
                         unsafe_allow_html=True)
             if facts:
                 st.markdown(f'<div class="mt-facts"><b>Key facts:</b> {html_escape(facts)}</div>', unsafe_allow_html=True)
@@ -2247,8 +2242,7 @@ def tracker_page():
         .mt th.mt-row small{font-size:.62rem}.mt th,.mt td{padding:.3rem .35rem}}
       .mt-credit{color:#64748B;font-size:.72rem;margin-top:.45rem}
       .mt-brief{border-left:3px solid #2563EB;padding:.2rem .7rem;margin:.4rem 0 .5rem;color:#0B2545;font-size:.92rem}
-      .mt-brief span{color:#64748B;font-size:.75rem;display:block;margin-top:.25rem}.mt-brief p{margin:.15rem 0 0}
-      .mt-brief span a{color:#64748B}
+      .mt-brief span{color:#64748B;font-size:.75rem}.mt-brief p{margin:.15rem 0 0}
       .mt-facts{color:#475569;font-size:.8rem;margin:-.2rem 0 .5rem .9rem}
       .mt-how{background:#F1F5F9;border-radius:8px;padding:.45rem .7rem;color:#334155;font-size:.86rem;margin:.2rem 0 .6rem}
       .mt-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:#475569;margin:.2rem 0 .4rem}

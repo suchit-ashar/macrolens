@@ -67,25 +67,38 @@ SECTIONS = [
 ]
 FEED_PERIODS = 13   # a year of context for the AI ("highest in the last year")
 CHECK_PERIODS = 3   # but the numbers it may quote come from each row's latest 3 periods only
-AI_COMMENTARY_ENABLED = True  # off switch: False hides all AI text at once (e.g. if SEBI/MeitY guidance changes)
+AI_COMMENTARY_ENABLED = True  # off switch for the Sector Watch AI text (edit, commit, deploy); the briefing is separate
 
 # Words that read as investment advice (SEBI research-analyst / finfluencer rules): the commentary is rejected.
-# "investment" (a GDP term) is allowed; "invest" as a verb is not. Row labels that contain a listed word
-# ("Foreign portfolio investment") are removed before the scan.
+# Plain economics stays allowed: "investment" (a GDP term), "favourable base effect", "upside/downside risks",
+# "returns to its earlier pace", "shares of/in", "exit from contraction", "avoid double counting".
+# Row labels that contain a listed word ("Foreign portfolio investment") are removed before the scan.
 ADVICE_WORDS = re.compile(
-    r"\b(buy\w*|sell(?!-off)\w*|invest(s|ed|ing|ors?)?\b|opportunit\w*|recommend\w*|target price|outperform\w*|"
-    r"underperform\w*|overweight|underweight|stocks?|shares|equit(y|ies)|nifty|sensex|bullish|bearish|rall(y|ies)|"
-    r"upside|downside|positive for|negative for|beneficiar\w*|should benefit|winners?|losers?|accumulat\w*|"
-    r"avoid\w*|exit\w*|allocat\w*|returns?|mutual funds?|ipos?|exposure|attractive|favou?r(s|ed|ing|able)?\b|"
-    r"go (long|short)|re-?rat\w*|valuations?|portfolio\w*|bet on)", re.I)
+    r"\b(buy\w*|sell(?!-off)\w*|invest(s|ed|ing|ors?)?\b|opportunit\w*|recommend\w*|(target )?price targets?|"
+    r"target price|outperform\w*|underperform\w*|overweight|underweight|stocks?|shares\b(?!\s+(of|in)\b)|"
+    r"equit(y|ies)|nifty|sensex|bullish|bearish|rall(y|ies)|(?<!to the )(up|down)side\b(?!\s+risks?)|positive for|"
+    r"negative for|beneficiar\w*|should benefit|stand to (gain|benefit)|winners?|losers?|accumulat\w*|"
+    r"returns? (on|from)\b|mutual funds?|ipos?|exposure|attractive|favou?r(s|ed|ing)?\b|go (long|short)|"
+    r"stay long|re-?rat\w*|valuations?|portfolio\w*|bet on|top picks?|load(ing)? up|position(ed|ing)? for|"
+    r"tilt\w* towards|cheap|(under|over)valued|prefer\w*|good trade|tailwind\w*|reward\w*|may gain|gain from|"
+    r"corporate earnings|earnings of|names\b|consider adding)", re.I)
 SAFE_PHRASES = re.compile(r"foreign portfolio investment|\bFPI\b", re.I)
-NUMBER = re.compile(r"(?<![\w.,])[−+-]?(?:\d[\d,]*(?:\.\d+)?|\.\d+)")
-UNIT_AFTER = re.compile(r"\s*(%|per\s?cent|percent|pc\b|pp\b|percentage|bps?\b|basis|bn\b|billion|mn\b|million|"
-                        r"crore|lakh|tn\b|trillion|x\b|times)", re.I)
+# A number: also right after "Rs." or "c." (the lookbehind skips only the decimals of a number like 10.9);
+# an en dash or minus sign before it counts as a sign.
+NUMBER = re.compile(r"(?<![\w,])(?<!\d\.)[−–+-]?(?:\d[\d,]*(?:\.\d+)?|\.\d+)")
+UNIT_AFTER = re.compile(r"\s*(%|％|per[\s-]?cent|percent|pc\b|pp\b|percentage|bps?\b|basis|bn\b|billion|mn\b|million|"
+                        r"crore|lakh|tn\b|trillion|x\b|times|-?fold)", re.I)
 RANGE_AFTER = re.compile(r"\s*[–-]\s*\d")
-CURRENCY_BEFORE = re.compile(r"(\$|₹|US\$|Rs\.?|INR)\s*$", re.I)
-POLICY_CONTEXT = re.compile(r"RBI|target|band", re.I)
-MARKDOWN = re.compile(r"\*\*|`|(^|\s)#|(^|\s)[-*•]\s|\[[^\]]*\]\(")
+CURRENCY_BEFORE = re.compile(r"(\$|₹|€|£|US\$|Rs\.?|INR)\s*$", re.I)
+NUMBER_WORDS = re.compile(
+    r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|"
+    r"eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|half|twice|double|"
+    r"triple)(?:[\s-]+\w+)?\s*(%|per\s?cent|percent|percentage|bps|basis|billion|bn\b|crore|lakh|million|times|-?fold)"
+    r"|\b\w+-?fold\b|\b(a\s+)?(quarter|half)(\s+a)?\s+(percentage\s+)?point|\b\w+-thirds?\b|\b\w+-quarters?\b", re.I)
+POLICY_NEAR = re.compile(r"target|band|tolerance", re.I)
+FELL_BEFORE = re.compile(r"\b(fell|declined|contracted|dropped|shrank|outflows?(\s+of)?)\s+(by\s+)?[$₹]?\s*$", re.I)
+ROSE_BEFORE = re.compile(r"\b(rose|grew|increased|expanded|inflows?(\s+of)?)\s+(by\s+)?[$₹]?\s*$", re.I)
+MARKDOWN = re.compile(r"\*\*|`|(^|\s)#|(^|\s)[-*•]\s|\[[^\]]*\]\(|https?://|<[a-z/]", re.I)
 
 
 def period_label(ts, frequency: str) -> str:
@@ -101,7 +114,10 @@ def latest_label(latest: list[tuple]) -> str:
     The site's bar chart uses the same label, and the AI commentary must carry exactly this as its data month,
     so a new release in any row (e.g. a new balance-of-payments month) makes older commentary stale.
     """
-    return " / ".join(sorted({period_label(d, f) for d, f in latest}))
+    labels = {}
+    for d, f in sorted(latest, key=lambda r: pd.Timestamp(r[0]), reverse=True):  # newest first, by date
+        labels.setdefault(period_label(d, f), None)
+    return " / ".join(labels)
 
 
 def _series(clean_dir: Path, iid: str) -> pd.DataFrame:
@@ -142,8 +158,18 @@ def build_feed(clean_dir: Path, registry: dict) -> dict:
 
 
 def write_feed(clean_dir: Path, registry: dict, out_path: Path) -> Path:
+    """Write the feed only when its figures changed, so a run with no new data makes no commit or redeploy."""
+    feed = build_feed(clean_dir, registry)
+    if out_path.exists():
+        try:
+            old = json.loads(out_path.read_text(encoding="utf-8"))
+            if {k: v for k, v in old.items() if k != "generated_at"} == {k: v for k, v in feed.items()
+                                                                          if k != "generated_at"}:
+                return out_path
+        except (ValueError, OSError):
+            pass  # unreadable old feed: rewrite it
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(build_feed(clean_dir, registry), indent=1, ensure_ascii=False), encoding="utf-8")
+    out_path.write_text(json.dumps(feed, indent=1, ensure_ascii=False), encoding="utf-8")
     return out_path
 
 
@@ -181,8 +207,12 @@ def check_commentary(text: str, feed_section: dict, context_numbers=()) -> list[
     """Problems that stop the AI text from being shown ([] = OK).
 
     Numbers: every figure (a number with %, per cent, bn, a currency sign, a range...) must be a published value
-    from a row's latest periods, with the same sign if a sign is written. Years and small counts (up to 12, no unit)
-    are allowed; context numbers (RBI's 2/4/6%) only in a sentence that mentions RBI, a target or a band.
+    from a row's latest periods. Its sign must match when a sign is written, or when the words just before it say
+    which way it went ("fell 23.1%", "outflows of $6.7 bn" need a negative published value; "grew", "inflows of"
+    a positive one). Years and small counts (up to 12, no unit) are allowed; numbers written in words with a unit
+    are not. Context numbers (RBI's 2/4/6%) only right next to "target" or "band".
+    Known limit: a published value attached to the wrong row or period ("Steel grew 26.4%" when that is iron ore's
+    figure) cannot be caught by this check; the prompt asks for exact figures and the content review covers it.
     """
     problems = []
     scan = SAFE_PHRASES.sub(" ", text)
@@ -190,27 +220,36 @@ def check_commentary(text: str, feed_section: dict, context_numbers=()) -> list[
     if hit:
         problems.append(f"advice wording: '{hit.group(0)}'")
     if MARKDOWN.search(text):
-        problems.append("formatting (Markdown) in the text")
+        problems.append("formatting (Markdown, links or HTML) in the text")
+    word_number = NUMBER_WORDS.search(text)
+    if word_number:
+        problems.append(f"number written in words: '{word_number.group(0)}'")
     allowed = _allowed_values(feed_section)
-    sentences = [(m.start(), m.end()) for m in re.finditer(r"[^.!?]+[.!?]?", text)]
+    context = {float(c) for c in context_numbers}
     for m in NUMBER.finditer(text):
-        raw = m.group(0).replace("−", "-").replace(",", "")
+        raw = m.group(0).replace("−", "-").replace("–", "-").replace(",", "")
         try:
             v = float(raw)
         except ValueError:
             continue
-        before, after = text[max(0, m.start() - 4):m.start()], text[m.end():m.end() + 12]
+        before, after = text[max(0, m.start() - 30):m.start()], text[m.end():m.end() + 12]
         is_figure = (bool(UNIT_AFTER.match(after)) or bool(RANGE_AFTER.match(after))
                      or bool(CURRENCY_BEFORE.search(before)) or "." in raw or raw[0] in "+-")
         if not is_figure and v.is_integer() and (v <= 12 or 2000 <= v <= 2035):
             continue  # a count ("6 of 9 industries") or a year
-        sentence = next((text[a:b] for a, b in sentences if a <= m.start() < b), text)
-        if abs(v) in {float(c) for c in context_numbers} and POLICY_CONTEXT.search(sentence):
+        near = text[max(0, m.start() - 20):m.end() + 15]
+        if abs(v) in context and POLICY_NEAR.search(near):
             continue  # e.g. RBI's 4% target, 2-6% band
-        signed = raw[0] in "+-"
-        ok = round(v, 2) in allowed if signed else (round(v, 2) in allowed or round(-v, 2) in allowed)
+        if raw[0] in "+-":
+            ok = round(v, 2) in allowed
+        elif FELL_BEFORE.search(before):
+            ok = round(-v, 2) in allowed
+        elif ROSE_BEFORE.search(before):
+            ok = round(v, 2) in allowed
+        else:
+            ok = round(v, 2) in allowed or round(-v, 2) in allowed
         if not ok:
-            problems.append(f"number not in the latest published figures: {m.group(0)}")
+            problems.append(f"number not in the latest published figures (or wrong direction): {m.group(0)}")
     if len(text) > 900:
         problems.append("too long")
     return problems
