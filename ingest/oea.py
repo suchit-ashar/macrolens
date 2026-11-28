@@ -1,4 +1,6 @@
-"""Index of Eight Core Industries (ICI), Office of the Economic Adviser (OEA), DPIIT: published growth rates.
+"""Index of Core Industries (ICI), Office of the Economic Adviser (OEA), DPIIT: published growth rates.
+
+The 2022-23 base covers nine industries (the classic eight plus iron ore).
 
 Page:  https://eaindustry.nic.in/ici_download_data.asp
 File:  the "Download ICI data (Base Year = 2022-23)" Excel link on that page. The file name carries the
@@ -48,10 +50,14 @@ def _ca_bundle(host: str) -> str:
     ctx.verify_mode = ssl.CERT_NONE  # only to read the leaf certificate's AIA field; no data is fetched this way
     with socket.create_connection((host, 443), timeout=30) as s, ctx.wrap_socket(s, server_hostname=host) as ss:
         leaf_der = ss.getpeercert(binary_form=True)
-    tmp = Path(tempfile.mkdtemp(prefix="macrolens_oea_"))
+    tmp = Path(tempfile.gettempdir()) / "macrolens_oea"  # one fixed folder, overwritten each run
+    tmp.mkdir(exist_ok=True)
     leaf = tmp / "leaf.pem"
     leaf.write_text(ssl.DER_cert_to_PEM_cert(leaf_der))
-    info = ssl._ssl._test_decode_cert(str(leaf))  # stdlib certificate decoder; exposes caIssuers
+    try:
+        info = ssl._ssl._test_decode_cert(str(leaf))  # stdlib certificate decoder (private); exposes caIssuers
+    except AttributeError as e:  # if a future Python removes it, fail clearly instead of guessing
+        raise OeaError(f"{host}: cannot read the certificate's caIssuers on this Python version") from e
     issuers = [u for u in info.get("caIssuers", ()) if u.startswith(("http://", "https://"))]
     if not issuers:
         raise OeaError(f"{host}: certificate chain incomplete and no caIssuers address to complete it")

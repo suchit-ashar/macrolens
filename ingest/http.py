@@ -10,18 +10,18 @@ class FetchError(RuntimeError):
     pass
 
 
-MAX_RATE_WAITS = 10  # HTTP 429 "too many requests": wait as told, at most this many times per call
+MAX_RATE_WAITS = 5    # HTTP 429 "too many requests": wait as told, at most this many times per call
+MAX_RATE_WAIT_S = 120  # and never longer than this per wait
 
 
 def _retry_after(r) -> int:
     """Seconds the server asks us to wait (MoSPI's API puts it in the JSON body as retryAfter)."""
-    try:
-        return min(int(r.json().get("retryAfter", 60)), 300)
-    except (ValueError, AttributeError):
+    for read in (lambda: r.json().get("retryAfter"), lambda: r.headers.get("Retry-After")):
         try:
-            return min(int(r.headers.get("Retry-After", 60)), 300)
-        except ValueError:
-            return 60
+            return min(int(read()), MAX_RATE_WAIT_S)
+        except (ValueError, TypeError, AttributeError):
+            continue
+    return 60
 
 
 def get(url: str, params: dict | None = None, session=None, retries: int = 3, timeout: int = 60,

@@ -150,10 +150,7 @@ def fetch_iip(source_series: str, session=None, save_raw: bool = True):
         raise MospiError(f"IIP {source_series}: no rows (sub-category {sub!r} not found?)")
     if {r.get("base_year") for r in rows} != {IIP_BASE}:
         raise MospiError(f"IIP {source_series}: unexpected base years {sorted({r.get('base_year') for r in rows})}")
-    fetched_at = datetime.now(timezone.utc)
-    if save_raw:
-        RAW_DIR.mkdir(parents=True, exist_ok=True)
-        (RAW_DIR / f"iip_{codes[category]}_{fetched_at:%Y%m%d}.json").write_text(json.dumps(rows), encoding="utf-8")
+    fetched_at = datetime.now(timezone.utc)  # no raw copy is kept: the API can be re-read, and it saves cache space
     df = pd.DataFrame({"date": [pd.Timestamp(int(r["year"]), MONTHS[r["month"]], 1) for r in rows],
                        "value": pd.to_numeric([r.get("growth_rate") for r in rows], errors="coerce")})
     df = df[df["date"] >= IIP_FIRST_YOY].dropna()

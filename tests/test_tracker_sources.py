@@ -38,6 +38,35 @@ def test_parse_index_reads_month_and_prid():
     assert rbi_credit.parse_index(html) == [(63891, pd.Timestamp(2026, 9, 1).date())]
 
 
+def test_release_missing_a_sector_stops_the_fetch(monkeypatch):
+    """If RBI changes its wording (or serves a challenge page), fail loudly instead of skipping the month."""
+    class FakeClient:
+        def __init__(self, session=None):
+            pass
+
+        def index(self, year=None):
+            return '<a href="x.aspx?prid=1">Sectoral Deployment of Bank Credit – September 2026</a>'
+
+        def go(self, method, url, **kw):
+            return "<p>Non-food bank credit registered a y-o-y growth of 19.1 per cent.</p>"
+
+    monkeypatch.setattr(rbi_credit, "_Client", FakeClient)
+    monkeypatch.setattr(rbi_credit, "_CACHE", {})
+    with pytest.raises(rbi_credit.RbiCreditError, match="could not read"):
+        rbi_credit.fetch("credit:services")
+
+
+def test_retry_after_handles_null():
+    from ingest import http
+
+    class R:
+        headers = {}
+
+        def json(self):
+            return {"retryAfter": None}
+    assert http._retry_after(R()) == 60
+
+
 def test_unknown_credit_series_rejected():
     with pytest.raises(rbi_credit.RbiCreditError):
         rbi_credit.fetch("credit:housing")

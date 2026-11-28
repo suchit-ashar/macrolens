@@ -187,7 +187,12 @@ def _all_months(since, session=None) -> tuple[pd.DataFrame, dict]:
         prid = by_month[month]
         # The page is parsed in memory and not stored: RBI's terms prohibit caching its pages (legal review 28 Nov 2026).
         html = client.go("GET", RELEASE_URL.format(prid=prid))
-        for sector, value in parse_release(html).items():
+        found = parse_release(html)
+        if len(found) < len(SECTORS):  # wording changed or a challenge page: stop rather than skip a month silently
+            missing = sorted(set(SECTORS) - set(found))
+            raise RbiCreditError(f"{RELEASE_URL.format(prid=prid)} ({month:%b %Y}): could not read {missing}; "
+                                 "the release text or page may have changed")
+        for sector, value in found.items():
             rows.append({"date": pd.Timestamp(month), "sector": sector, "value": value})
         urls[pd.Timestamp(month)] = RELEASE_URL.format(prid=prid)
     _CACHE[key] = (pd.DataFrame(rows, columns=["date", "sector", "value"]), urls)

@@ -42,6 +42,7 @@ jobs:
           restore-keys: raw-
 
       - name: Fetch data
+        timeout-minutes: 40        # a stuck source must not hold the run; data already fetched is still committed
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |

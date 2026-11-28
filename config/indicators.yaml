@@ -2029,9 +2029,9 @@
 - id: in_iip_electricity_yoy
   country: IN
   topic: growth
-  name: "IIP: electricity, growth YoY % (2022-23 base)"
+  name: "IIP: electricity and gas supply, growth YoY % (2022-23 base)"
   source: MoSPI
-  source_series: "iip:Electricity & Gas Supply/Electricity"
+  source_series: "iip:Electricity & Gas Supply"
   unit: percent
   frequency: monthly
   note: Year-on-year growth as published by MoSPI (NSO). The latest month is a quick estimate and is revised later.

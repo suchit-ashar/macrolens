@@ -2028,180 +2028,201 @@ def briefing_page():
 
 # ======================= India Macro Tracker =======================
 # Every number is exactly what the source published (owner's rule, 28 Nov 2026: MacroLens calculates nothing here).
-# "growth" sections show published year-on-year growth rates; "level" sections show published values.
+# Numbers are shown at the precision the source publishes them. "growth" sections show published year-on-year
+# growth rates; "level" sections show published values. The "In brief" lines only restate, compare or list
+# published figures (no new numbers, no advice).
 TRACKER = [
-    ("Industry output", "Index of Core Industries (DPIIT)", "growth", [
-        ("in_core_overall_yoy", "Core industries, overall"), ("in_core_coal_yoy", "Coal"),
-        ("in_core_crude_oil_yoy", "Crude oil"), ("in_core_natural_gas_yoy", "Natural gas"),
-        ("in_core_refinery_yoy", "Refinery products"), ("in_core_fertilizers_yoy", "Fertilisers"),
-        ("in_core_steel_yoy", "Steel"), ("in_core_cement_yoy", "Cement"), ("in_core_electricity_yoy", "Electricity"),
-        ("in_core_iron_ore_yoy", "Iron ore")],
-     "Source: Office of the Economic Adviser, DPIIT, Ministry of Commerce & Industry, Government of India: Index of "
-     "Core Industries (base 2022-23). Latest month provisional; values unchanged."),
-    ("Industrial production", "Index of Industrial Production (IIP), MoSPI", "growth", [
-        ("in_iip_general_yoy", "IIP, general"), ("in_iip_mining_yoy", "Mining"),
-        ("in_iip_manufacturing_yoy", "Manufacturing"), ("in_iip_electricity_yoy", "Electricity"),
-        ("in_iip_primary_yoy", "Primary goods"), ("in_iip_capital_yoy", "Capital goods"),
-        ("in_iip_intermediate_yoy", "Intermediate goods"), ("in_iip_infra_yoy", "Infrastructure and construction goods"),
-        ("in_iip_cons_durables_yoy", "Consumer durables"), ("in_iip_cons_nondurables_yoy", "Consumer non-durables")],
-     "Source: National Statistics Office, Ministry of Statistics and Programme Implementation (MoSPI), Government of "
-     "India: Index of Industrial Production (base 2022-23), via api.mospi.gov.in. Latest month is a quick estimate, "
-     "revised later. Values reproduced unchanged; layout by MacroLens; not endorsed by NSO/MoSPI."),
-    ("Bank credit by sector", "RBI, sectoral deployment of bank credit", "growth", [
-        ("in_credit_non_food_yoy", "Non-food credit (total)"), ("in_credit_agriculture_yoy", "Agriculture"),
-        ("in_credit_industry_yoy", "Industry"), ("in_credit_services_yoy", "Services"),
-        ("in_credit_personal_yoy", "Personal loans")],
-     "Source: Reserve Bank of India, monthly press releases \"Sectoral Deployment of Bank Credit\". Reproduced "
-     "without modification; not endorsed by RBI. From Jul 2023 to Jun 2025 RBI's growth rates exclude the impact of "
-     "the HDFC merger."),
-    ("Prices", "Consumer Price Index, MoSPI", "growth", [
-        ("in_cpi_inflation", "CPI inflation"), ("in_food_inflation", "Food and beverages inflation")],
-     "Source: National Statistics Office, MoSPI: Consumer Price Index (base 2024). Values reproduced unchanged."),
-    ("GDP", "National Accounts, MoSPI (quarterly)", "growth", [
-        ("in_gdp_growth", "Real GDP"), ("in_gdp_growth_nominal", "Nominal GDP")],
-     "Source: National Statistics Office, MoSPI: National Accounts (base 2022-23). Values reproduced unchanged."),
-    ("External and jobs", "Trade, balance of payments and jobs", "level", [
-        ("in_merch_exports", "Merchandise exports"), ("in_merch_imports", "Merchandise imports"),
-        ("in_merch_trade_balance", "Merchandise trade balance"), ("in_fdi_india_net", "FDI into India, net"),
-        ("in_fpi_net", "Foreign portfolio investment, net"), ("in_current_account", "Current account balance"),
-        ("in_unemployment", "Unemployment rate (PLFS)")],
-     "Sources: Ministry of Commerce & Industry (trade); Reserve Bank of India (balance of payments); MoSPI (PLFS). "
-     "Values reproduced unchanged."),
+    {"title": "Industry output", "sub": "Index of Core Industries, Office of the Economic Adviser (DPIIT)",
+     "kind": "growth", "headline": True, "signed": True,
+     "how": "Each bar shows how much more (blue) or less (orange) each industry produced than in the same month a "
+            "year earlier, as published.",
+     "rows": [("in_core_overall_yoy", "Core industries, overall"), ("in_core_coal_yoy", "Coal"),
+              ("in_core_crude_oil_yoy", "Crude oil"), ("in_core_natural_gas_yoy", "Natural gas"),
+              ("in_core_refinery_yoy", "Refinery products"), ("in_core_fertilizers_yoy", "Fertilisers"),
+              ("in_core_steel_yoy", "Steel"), ("in_core_cement_yoy", "Cement"),
+              ("in_core_electricity_yoy", "Electricity"), ("in_core_iron_ore_yoy", "Iron ore")],
+     "credit": "Source: Office of the Economic Adviser, DPIIT, Ministry of Commerce & Industry, Government of India: "
+               "Index of Core Industries (base 2022-23). The latest month is provisional. Values reproduced "
+               "unchanged; not endorsed by OEA/DPIIT."},
+    {"title": "Industrial production by sector", "sub": "Index of Industrial Production (IIP), MoSPI",
+     "kind": "growth", "headline": True, "signed": True,
+     "how": "Each bar shows how much more (blue) or less (orange) was produced than in the same month a year "
+            "earlier, as published.",
+     "rows": [("in_iip_general_yoy", "IIP, general"), ("in_iip_mining_yoy", "Mining"),
+              ("in_iip_manufacturing_yoy", "Manufacturing"), ("in_iip_electricity_yoy", "Electricity and gas supply")],
+     "credit": "Source: National Statistics Office, Ministry of Statistics and Programme Implementation (MoSPI), "
+               "Government of India: Index of Industrial Production (base 2022-23), via api.mospi.gov.in. The latest "
+               "month is a quick estimate, revised later. Values reproduced unchanged; layout by MacroLens; not "
+               "endorsed by NSO/MoSPI."},
+    {"title": "Industrial production by use", "sub": "Index of Industrial Production (IIP), MoSPI: use-based groups",
+     "kind": "growth", "headline": False, "signed": True,
+     "how": "The same production, grouped by where the goods go: capital goods (machinery for investment), "
+            "intermediate goods (inputs for other industries), consumer goods (household demand) and so on.",
+     "rows": [("in_iip_primary_yoy", "Primary goods"), ("in_iip_capital_yoy", "Capital goods"),
+              ("in_iip_intermediate_yoy", "Intermediate goods"), ("in_iip_infra_yoy", "Infra and construction goods"),
+              ("in_iip_cons_durables_yoy", "Consumer durables"), ("in_iip_cons_nondurables_yoy", "Consumer non-durables")],
+     "credit": "Source: National Statistics Office, MoSPI, Government of India: Index of Industrial Production (base "
+               "2022-23), use-based classification, via api.mospi.gov.in. Values reproduced unchanged; not endorsed "
+               "by NSO/MoSPI."},
+    {"title": "Bank credit by sector", "sub": "RBI, Sectoral Deployment of Bank Credit", "kind": "growth",
+     "headline": True, "signed": True,
+     "how": "Each bar shows how much bank lending to that sector grew compared with a year earlier, as published by "
+            "RBI. A longer bar means credit to that sector is growing faster.",
+     "rows": [("in_credit_non_food_yoy", "Non-food credit (total)"), ("in_credit_agriculture_yoy", "Agriculture"),
+              ("in_credit_industry_yoy", "Industry"), ("in_credit_services_yoy", "Services"),
+              ("in_credit_personal_yoy", "Personal loans")],
+     "credit": "Source: Reserve Bank of India, monthly press releases \"Sectoral Deployment of Bank Credit\". "
+               "Reproduced without modification; not endorsed by RBI. From Jul 2023 to Jun 2025 RBI's growth rates "
+               "exclude the impact of the HDFC merger."},
+    {"title": "Prices", "sub": "Consumer Price Index, MoSPI", "kind": "growth", "headline": True, "signed": False,
+     "how": "How much prices rose compared with the same month a year earlier, as published.",
+     "rows": [("in_cpi_inflation", "CPI inflation"), ("in_food_inflation", "Food and beverages inflation")],
+     "credit": "Source: National Statistics Office, MoSPI, Government of India: Consumer Price Index (base 2024). "
+               "Values reproduced unchanged; not endorsed by NSO/MoSPI."},
+    {"title": "GDP", "sub": "National Accounts, MoSPI (quarterly)", "kind": "growth", "headline": True,
+     "signed": True, "how": "How much bigger the economy was than in the same quarter a year earlier, as published.",
+     "rows": [("in_gdp_growth", "Real GDP"), ("in_gdp_growth_nominal", "Nominal GDP")],
+     "credit": "Source: National Statistics Office, MoSPI, Government of India: National Accounts (base 2022-23). "
+               "Values reproduced unchanged; not endorsed by NSO/MoSPI."},
+    {"title": "External and jobs", "sub": "Trade, balance of payments and jobs", "kind": "level", "headline": False,
+     "signed": False, "how": "",
+     "rows": [("in_merch_exports", "Merchandise exports"), ("in_merch_imports", "Merchandise imports"),
+              ("in_fdi_india_net", "FDI into India, net"), ("in_fpi_net", "Foreign portfolio investment, net"),
+              ("in_current_account", "Current account balance"), ("in_unemployment", "Unemployment rate (PLFS)")],
+     "credit": "Sources: Ministry of Commerce & Industry (trade); Reserve Bank of India (balance of payments); "
+               "National Statistics Office, MoSPI (PLFS). Values reproduced unchanged; not endorsed by the sources."},
 ]
 TRACKER_COLS = 10
-
-
-def _tracker_cell(v, kind: str, unit: str) -> str:
-    if v is None or pd.isna(v):
-        return '<td class="mt-na">–</td>'
-    if kind == "level":
-        return f"<td>{fmt_value(v, unit).replace(' of GDP', '')}</td>"
-    # Colour shows only the sign and size of the published number: blue = growth, orange = contraction. Not a signal.
-    a = min(abs(v) / 15, 1)
-    bg = f"rgba(37,99,235,{0.08 + 0.42 * a:.2f})" if v >= 0 else f"rgba(234,88,12,{0.08 + 0.42 * a:.2f})"
-    return f'<td style="background:{bg}">{v:+.1f}</td>'
-
-
-# One plain-English line per section: what a bar means.
-TRACKER_HOW = {
-    "Industry output": "Each bar shows how much more (blue) or less (orange) each industry produced than in the same "
-                       "month a year earlier, as published.",
-    "Industrial production": "Each bar shows how much more (blue) or less (orange) was produced than in the same month "
-                             "a year earlier, as published. Use-based groups show where the goods go: capital goods "
-                             "(machinery, investment), consumer goods (household demand) and so on.",
-    "Bank credit by sector": "Each bar shows how much bank lending to that sector grew compared with a year earlier, "
-                             "as published by RBI. A longer bar means credit to that sector is growing faster.",
-    "Prices": "How much prices rose compared with the same month a year earlier, as published.",
-    "GDP": "How much bigger the economy was than in the same quarter a year earlier, as published.",
-}
 TRACKER_COLORS = ["#0B2545", "#2563EB", "#EA580C", "#047857", "#7C3AED", "#B91C1C", "#0E7490", "#CA8A04", "#DB2777",
                   "#475569"]
 
 
-def _tracker_bars(rows: list, freq: str):
-    """Latest published value per row as horizontal bars (blue = growth, orange = contraction)."""
+def _num(v: float, signed: bool = True) -> str:
+    """A published figure at its published precision (6.09 stays 6.09, 10.9 stays 10.9), with a true minus sign."""
+    s = f"{abs(v):.2f}"
+    s = s[:-1] if s.endswith("0") else s  # 5.00 -> 5.0, 10.90 -> 10.9, 6.09 stays 6.09
+    return ("−" if v < 0 else ("+" if signed and v > 0 else "")) + s
+
+
+def _tracker_cell(v, kind: str, unit: str, signed: bool) -> str:
+    if v is None or pd.isna(v):
+        return '<td class="mt-na">–</td>'
+    if kind == "level":
+        return f"<td>{_num(v, False)}%</td>" if unit == "percent" else f"<td>{fmt_value(v, unit)}</td>"
+    # Colour shows only the sign and size of the published number: blue = higher than a year earlier, orange = lower.
+    a = min(abs(v) / 15, 1)
+    bg = f"rgba(37,99,235,{0.08 + 0.42 * a:.2f})" if v >= 0 else f"rgba(234,88,12,{0.08 + 0.42 * a:.2f})"
+    return f'<td style="background:{bg}">{_num(v, signed)}</td>'
+
+
+def _tracker_bars(rows: list, freq: str, signed: bool):
+    """Latest published value per row as full-width horizontal bars, longest on top."""
     latest = [(label, float(get(i)["value"].iloc[-1]), get(i)["date"].iloc[-1]) for i, label in rows]
-    latest.sort(key=lambda r: r[1])  # longest bar on top
+    latest.sort(key=lambda r: r[1])
     months = {period_label(d, freq) for *_, d in latest}
+    labels = [f"{_num(v, signed)}%" for _, v, _ in latest]
     fig = go.Figure(go.Bar(x=[v for _, v, _ in latest], y=[label for label, *_ in latest], orientation="h",
                            marker_color=["#2563EB" if v >= 0 else "#EA580C" for _, v, _ in latest],
-                           text=[f"{v:+.1f}%" for _, v, _ in latest], textposition="outside", cliponaxis=False,
-                           hovertemplate="%{y}: %{x:+.1f}%<extra></extra>"))
-    fig.update_layout(height=max(220, 34 * len(latest) + 60), margin=dict(l=8, r=40, t=8, b=8), showlegend=False,
-                      plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF", font=dict(color=INK, size=12))
+                           text=labels, textposition="outside", cliponaxis=False, customdata=labels,
+                           hovertemplate="%{y}: %{customdata}<extra></extra>"))
     lo, hi = min(0.0, min(v for _, v, _ in latest)), max(0.0, max(v for _, v, _ in latest))
-    pad = 0.3 * max(hi - lo, 1.0)  # room for the value labels beyond the bar ends (axis range only; data unchanged)
-    fig.update_xaxes(ticksuffix="%", gridcolor="#EEF1F5", zerolinecolor="#94A3B8", nticks=5,
-                     range=[lo - (pad if lo < 0 else 0), hi + pad], tickangle=0)
+    pad = 0.35 * max(hi - lo, 1.0)  # room for the value labels beyond the bar ends (axis range only; data unchanged)
+    fig.update_layout(height=max(200, 30 * len(latest) + 50), margin=dict(l=8, r=8, t=4, b=4), showlegend=False,
+                      plot_bgcolor="#FFFFFF", paper_bgcolor="#FFFFFF", font=dict(color=INK, size=12))
+    fig.update_xaxes(ticksuffix="%", gridcolor="#EEF1F5", zerolinecolor="#94A3B8", nticks=5, tickangle=0,
+                     range=[lo - (pad if lo < 0 else 0), hi + pad])
     fig.update_yaxes(automargin=True)
     st.markdown(f"**Latest: {' / '.join(sorted(months))}**")
     st.plotly_chart(fig, width="stretch", config={"displaylogo": False, "displayModeBar": False})
 
 
-def _pct(v: float) -> str:
-    return f"{v:+.1f}%".replace("-", "−")
-
-
-def _move(label: str, iid: str, freq: str) -> str:
-    """'<label>: +10.9% in Oct 2026, up from +8.2% in Sep 2026' from the last two published values (nothing calculated)."""
+def _move(label: str, iid: str, freq: str, signed: bool) -> str:
+    """'<label>: +10.9% in Oct 2026, up from +8.2% in Sep 2026', from the last two published values."""
     s = get(iid)
     v, d = float(s["value"].iloc[-1]), s["date"].iloc[-1]
-    text = f"{label}: {_pct(v)} in {period_label(d, freq)}"
+    text = f"{label}: {_num(v, signed)}% in {period_label(d, freq)}"
     if len(s) > 1:
-        p, pd_ = float(s["value"].iloc[-2]), s["date"].iloc[-2]
+        p, d0 = float(s["value"].iloc[-2]), s["date"].iloc[-2]
         word = "up from" if v > p else ("down from" if v < p else "unchanged from")
-        text += f", {word} {_pct(p)} in {period_label(pd_, freq)}"
+        text += f", {word} {_num(p, signed)}% in {period_label(d0, freq)}"
     return text
 
 
-def tracker_summary(title: str, kind: str, rows: list, freq: str) -> str:
-    """Short rule-based reading of a section: only published figures, compared or listed; no new numbers, no advice."""
-    if kind == "level":
+def tracker_summary(sec: dict, rows: list, freq: str) -> str:
+    """Short rule-based reading of a section: published figures restated, compared or listed; nothing new."""
+    signed = sec["signed"]
+    if sec["kind"] == "level":
         parts = []
-        if has("in_merch_trade_balance"):
-            v, d = last("in_merch_trade_balance"), get("in_merch_trade_balance")["date"].iloc[-1]
-            parts.append(f"Merchandise trade {'deficit' if v < 0 else 'surplus'}: {fmt_value(abs(v), 'usd_billion')} in "
-                         f"{period_label(d, 'monthly')}")
+        if has("in_merch_exports") and has("in_merch_imports"):
+            d = get("in_merch_exports")["date"].iloc[-1]
+            if get("in_merch_imports")["date"].iloc[-1] == d:
+                parts.append(f"Merchandise exports {fmt_value(last('in_merch_exports'), 'usd_billion')} and imports "
+                             f"{fmt_value(last('in_merch_imports'), 'usd_billion')} in {period_label(d, 'monthly')}")
         if has("in_unemployment"):
-            parts.append(_move("Unemployment rate", "in_unemployment", "monthly").replace("+", ""))
+            parts.append(_move("Unemployment rate", "in_unemployment", "monthly", False))
         return ". ".join(parts) + "." if parts else ""
-    head_iid, head_label = rows[0]
-    parts = [_move(head_label, head_iid, freq)]
-    if title == "Prices" and has("in_cpi_inflation"):
-        v = last("in_cpi_inflation")
-        band = "within" if 2 <= v <= 6 else ("above" if v > 6 else "below")
-        parts[0] += f" ({band} RBI's 2–6% tolerance band)"
-    others = [(label, float(get(i)["value"].iloc[-1]), get(i)["date"].iloc[-1]) for i, label in rows[1:]]
+    parts, rest = [], rows
+    if sec["headline"]:
+        head_iid, head_label = rows[0]
+        parts.append(_move(head_label, head_iid, freq, signed))
+        if head_iid == "in_cpi_inflation":
+            v = last("in_cpi_inflation")
+            band = "within" if 2 <= v <= 6 else ("above" if v > 6 else "below")
+            parts[0] += f" ({band} RBI's 2–6% tolerance band)"
+        rest = rows[1:]
+    others = [(label, float(get(i)["value"].iloc[-1]), get(i)["date"].iloc[-1]) for i, label in rest]
     latest = max((d for *_, d in others), default=None)
-    others = [(label, v) for label, v, d in others if d == latest]  # compare only rows for the same month
-    if len(others) >= 3:
-        top = max(others, key=lambda r: r[1])
-        parts.append(f"Highest in {period_label(latest, freq)}: {top[0]} ({_pct(top[1])})")
-        neg = [f"{label} ({_pct(v)})" for label, v in sorted(others, key=lambda r: r[1], reverse=True) if v < 0]
-        parts.append("Contracted: " + ", ".join(neg) if neg else "None contracted")
-    elif others:
-        parts += [f"{label}: {_pct(v)}" for label, v in others]
+    same = [(label, v) for label, v, d in others if d == latest]  # compare only figures for the same period
+    if len(same) >= 3:
+        top = max(same, key=lambda r: r[1])
+        parts.append(f"Highest in {period_label(latest, freq)}: {top[0]} ({_num(top[1], signed)}%)")
+        neg = [f"{label} ({_num(v, signed)}%)" for label, v in sorted(same, key=lambda r: r[1], reverse=True) if v < 0]
+        parts.append("Lower than a year earlier: " + ", ".join(neg) if neg else "None lower than a year earlier")
+    else:
+        parts += [f"{label}: {_num(v, signed)}% in {period_label(d, freq)}" for label, v, d in others]
     return ". ".join(parts) + "."
 
 
-def tracker_section(title: str, sub: str, kind: str, rows: list, credit: str):
-    rows = [(i, label) for i, label in rows if has(i)]
+def tracker_section(sec: dict):
+    rows = [(i, label) for i, label in sec["rows"] if has(i)]
     if not rows:
         return
+    title, kind, signed = sec["title"], sec["kind"], sec["signed"]
     freq = ROWS.loc[rows[0][0], "frequency"]
     with st.container(border=True):
         st.markdown(f'<h3 style="margin:0;color:{NAVY};font-size:1.15rem">{html_escape(title)}</h3>'
-                    f'<div class="mt-sub">{html_escape(sub)}</div>', unsafe_allow_html=True)
-        summary_text = tracker_summary(title, kind, rows, freq)
-        if summary_text:
+                    f'<div class="mt-sub">{html_escape(sec["sub"])}</div>', unsafe_allow_html=True)
+        brief = tracker_summary(sec, rows, freq)
+        if brief:
             st.markdown(f'<div class="mt-brief"><b>In brief</b> <span>(rule-based, from the published figures)</span>'
-                        f'<p>{html_escape(summary_text)}</p></div>', unsafe_allow_html=True)
+                        f'<p>{html_escape(brief)}</p></div>', unsafe_allow_html=True)
         if kind == "growth":
-            st.markdown(f'<div class="mt-how">{html_escape(TRACKER_HOW.get(title, ""))}</div>', unsafe_allow_html=True)
-            left, right = st.columns([1, 1.25], gap="large")
-            with left:
-                _tracker_bars(rows, freq)
-            with right:
-                labels = [label for _, label in rows]
-                pick = st.multiselect("Trend over time", labels, default=labels[:5] if len(labels) <= 5 else labels[:3],
-                                      key=f"mt_trend_{title}")
+            st.markdown(f'<div class="mt-how">{html_escape(sec["how"])}</div>', unsafe_allow_html=True)
+            _tracker_bars(rows, freq, signed)
+            labels = [label for _, label in rows]
+            pick = st.multiselect("Trend over time: choose what to show", labels,
+                                  default=labels if len(labels) <= 5 else labels[:3], key=f"mt_trend_{title}")
+            if pick:
                 chart("Year-on-year growth over time, %", [line(i, label, TRACKER_COLORS[k % len(TRACKER_COLORS)])
-                           for k, (i, label) in enumerate(rows) if label in pick],
+                                                           for k, (i, label) in enumerate(rows) if label in pick],
                       "% YoY", hlines=[(0, "")], height=300)
-            with st.expander("See the numbers (last 10 months)"):
-                _tracker_table(rows, kind, freq)
+            else:
+                st.caption("Pick at least one series to see the trend.")
+            span = "quarters" if freq == "quarterly" else "months"
+            with st.expander(f"See the numbers (last {TRACKER_COLS} {span})"):
+                _tracker_table(rows, kind, freq, signed)
         else:
-            _tracker_table(rows, kind, freq)
-        st.markdown(f'<div class="mt-credit">{html_escape(credit)}</div>', unsafe_allow_html=True)
+            _tracker_table(rows, kind, freq, signed)
+        st.markdown(f'<div class="mt-credit">{html_escape(sec["credit"])}</div>', unsafe_allow_html=True)
 
 
-def _tracker_table(rows: list, kind: str, freq: str):
+def _tracker_table(rows: list, kind: str, freq: str, signed: bool):
     dates = sorted({d for i, _ in rows for d in get(i)["date"]})[-TRACKER_COLS:][::-1]  # newest first
-    head = "".join(f"<th>{period_label(d, 'quarterly') if freq == 'quarterly' else f'{d:%b %y}'}</th>" for d in dates)
+    head = "".join(f"<th>{period_label(d, 'quarterly') if freq == 'quarterly' else f'{d:%b %Y}'}</th>" for d in dates)
     body = []
     for iid, label in rows:
         s = get(iid).set_index("date")["value"]
-        cells = "".join(_tracker_cell(s.get(d), kind, ROWS.loc[iid, "unit"]) for d in dates)
+        cells = "".join(_tracker_cell(s.get(d), kind, ROWS.loc[iid, "unit"], signed) for d in dates)
         rel = ROWS.loc[iid, "release_date"]
         when = f"released {pd.Timestamp(rel):%d %b %Y}" if isinstance(rel, str) and rel else "latest " + period_label(
             get(iid)["date"].iloc[-1], ROWS.loc[iid, "frequency"])
@@ -2218,14 +2239,16 @@ def tracker_page():
                 '</span></h1></div><div class="ov-sub">Monthly and quarterly activity data, exactly as the official '
                 'sources publish them.</div>', unsafe_allow_html=True)
     st.markdown("""<style>
-      .mt-sec{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:.9rem 1rem;margin:.8rem 0}
-      .mt-sec h3{margin:0;color:#0B2545;font-size:1.1rem}.mt-sub{color:#64748B;font-size:.82rem;margin:.1rem 0 .5rem}
+      .mt-sub{color:#64748B;font-size:.82rem;margin:.1rem 0 .5rem}
       table.mt{border-collapse:collapse;width:100%;font-size:.85rem}
       .mt th,.mt td{padding:.35rem .45rem;text-align:center;border-bottom:1px solid #F1F5F9;white-space:nowrap}
       .mt tr:first-child th{font-size:.72rem;color:#64748B;font-weight:700}
       .mt th.mt-row{text-align:left;font-weight:600;color:#0B2545;position:sticky;left:0;background:#fff;min-width:11rem}
       .mt th.mt-row small{display:block;font-weight:400;font-size:.7rem;color:#64748B}
       .mt th.mt-row small a{color:#64748B}.mt td.mt-na{color:#CBD5E1}
+      @media (max-width:640px){
+        .mt th.mt-row{min-width:0;width:6.5rem;max-width:6.5rem;white-space:normal;font-size:.75rem}
+        .mt th.mt-row small{font-size:.62rem}.mt th,.mt td{padding:.3rem .35rem}}
       .mt-credit{color:#64748B;font-size:.72rem;margin-top:.45rem}
       .mt-brief{border-left:3px solid #2563EB;padding:.2rem .7rem;margin:.4rem 0 .5rem;color:#0B2545;font-size:.92rem}
       .mt-brief span{color:#64748B;font-size:.75rem}.mt-brief p{margin:.15rem 0 0}
@@ -2233,16 +2256,16 @@ def tracker_page():
       .mt-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:#475569;margin:.2rem 0 .4rem}
       .mt-legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;vertical-align:-2px;margin-right:.3rem}
     </style>""", unsafe_allow_html=True)
-    st.markdown('<div class="mt-legend"><span><i style="background:rgba(37,99,235,.45)"></i>growth</span>'
-                '<span><i style="background:rgba(234,88,12,.45)"></i>contraction</span><span>Colour shows the sign and '
-                'size of the published figure; it is not a signal or a recommendation.</span></div>',
+    st.markdown('<div class="mt-legend"><span><i style="background:rgba(37,99,235,.45)"></i>higher than a year earlier'
+                '</span><span><i style="background:rgba(234,88,12,.45)"></i>lower than a year earlier</span><span>Colour '
+                'shows the sign and size of the published figure; it is not a signal or a recommendation.</span></div>',
                 unsafe_allow_html=True)
-    for title, sub, kind, rows, credit in TRACKER:
-        tracker_section(title, sub, kind, rows, credit)
-    st.markdown('<div class="ml-cap">Not shown: GST collections (the publishers\' terms require written permission), '
-                'vehicle sales (no permitted official source yet), and amounts or sub-sectors of bank credit (RBI '
-                'publishes them only in files behind a bot-check). Information only, not investment advice.</div>',
-                unsafe_allow_html=True)
+    for sec in TRACKER:
+        tracker_section(sec)
+    st.markdown('<div class="ml-cap">Not shown: GST collections (GSTN\'s terms require written permission), vehicle '
+                'sales (no permitted official source yet), amounts or sub-sectors of bank credit (RBI publishes them '
+                'only in files behind a bot-check), and the merchandise trade balance (MacroLens shows only figures '
+                'as published, and our trade source gives exports and imports).</div>', unsafe_allow_html=True)
 
 
 def data_sources_page():
