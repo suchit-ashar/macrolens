@@ -2036,7 +2036,7 @@ TRACKER = [
      "kind": "growth", "headline": True, "signed": True,
      "how": "Each bar shows how much more (blue) or less (orange) each industry produced than in the same month a "
             "year earlier, as published.",
-     "rows": [("in_core_overall_yoy", "Core industries, overall"), ("in_core_coal_yoy", "Coal"),
+     "rows": [("in_core_overall_yoy", "All core industries"), ("in_core_coal_yoy", "Coal"),
               ("in_core_crude_oil_yoy", "Crude oil"), ("in_core_natural_gas_yoy", "Natural gas"),
               ("in_core_refinery_yoy", "Refinery products"), ("in_core_fertilizers_yoy", "Fertilisers"),
               ("in_core_steel_yoy", "Steel"), ("in_core_cement_yoy", "Cement"),
@@ -2207,12 +2207,17 @@ def tracker_section(sec: dict):
             st.markdown(f'<div class="mt-how">{html_escape(sec["how"])}</div>', unsafe_allow_html=True)
             _tracker_bars(rows, freq, signed)
             labels = [label for _, label in rows]
-            pick = st.multiselect("Trend over time: choose what to show", labels,
+            period = "quarter" if freq == "quarterly" else "month"
+            pick = st.multiselect("Pick what to compare over time", labels,
                                   default=labels if len(labels) <= 5 else labels[:3], key=f"mt_trend_{title}")
             if pick:
-                chart("Year-on-year growth over time, %", [line(i, label, TRACKER_COLORS[k % len(TRACKER_COLORS)])
-                                                           for k, (i, label) in enumerate(rows) if label in pick],
-                      "% YoY", hlines=[(0, "")], height=300)
+                st.markdown(f'<div class="mt-how">How the growth figure has moved over time. Each point compares that '
+                            f'{period} with the same {period} a year earlier: above the dotted 0 line means higher than '
+                            f'a year earlier, below it means lower.</div>', unsafe_allow_html=True)
+                chart(f"Growth, % vs the same {period} a year earlier",
+                      [line(i, label, TRACKER_COLORS[k % len(TRACKER_COLORS)])
+                       for k, (i, label) in enumerate(rows) if label in pick],
+                      "% vs a year earlier", hlines=[(0, "")], height=300)
             else:
                 st.caption("Pick at least one series to see the trend.")
             span = "quarters" if freq == "quarterly" else "months"
@@ -2235,7 +2240,8 @@ def _tracker_table(rows: list, kind: str, freq: str, signed: bool):
             get(iid)["date"].iloc[-1], ROWS.loc[iid, "frequency"])
         src = f'<a href="{ROWS.loc[iid, "source_url"]}" target="_blank" rel="noopener">{html_escape(ROWS.loc[iid, "source"])}</a>'
         body.append(f'<tr><th class="mt-row">{html_escape(label)}<small>{src} · {when}</small></th>{cells}</tr>')
-    unit_note = ("Year-on-year growth, %, as published. Newest first." if kind == "growth"
+    period = "quarter" if freq == "quarterly" else "month"
+    unit_note = (f"Growth, % vs the same {period} a year earlier, as published. Newest first." if kind == "growth"
                  else "Values as published: US$ bn, unemployment in %. Newest first.")
     st.markdown(f'<div class="mt-sub">{unit_note}</div><div class="kt-wrap"><table class="mt"><tr><th class="mt-row">'
                 f'</th>{head}</tr>{"".join(body)}</table></div>', unsafe_allow_html=True)
