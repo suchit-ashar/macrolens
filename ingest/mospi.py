@@ -5,6 +5,7 @@ is filtered down to a single series and paged through):
   cpi/getCPIData    CPI, 2024 base (Current = 2025 onwards, Back = official back series)
   nas/getNasData    National accounts, 2022-23 base (quarterly from FY 2022-23)
   plfs/getData      Periodic Labour Force Survey (monthly bulletin from April 2025)
+  iip/getIIPData    Index of Industrial Production, 2022-23 base (published growth rates; see fetch_iip)
 
 source_series is "<product>/<endpoint>?<filters>[&_value=<field>]", e.g.
   cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&_value=inflation
@@ -20,6 +21,7 @@ India's fiscal year (Q1 = April); NAS annual rows -> 1 April of the fiscal year.
 """
 import json
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl
@@ -103,7 +105,67 @@ def _top_level_by_month(url: str, params: dict, top_field: str, first_year: int,
     return out
 
 
+# ---------------- IIP (Index of Industrial Production), 2022-23 base: published growth rates only ----------------
+# source_series "iip:<category>" or "iip:<category>/<sub-category>", names exactly as MoSPI's filter lists them,
+# e.g. "iip:General", "iip:Manufacturing", "iip:Capital Goods", "iip:Electricity & Gas Supply/Electricity".
+# The API's growth_rate is stored as published. In the first year of the new base (Apr 2023 - Mar 2024) that field
+# is growth over the base-year average, not year-on-year, so those months are left out.
+IIP_BASE = "2022-23"
+IIP_FIRST_YOY = pd.Timestamp(2024, 4, 1)
+_IIP_CACHE: dict = {}
+
+
+def _iip(endpoint: str, params: dict, session=None) -> dict:
+    body = get(f"{BASE}/iip/{endpoint}", {"Format": "JSON", **params}, session=session).json()
+    if not body.get("statusCode"):
+        raise MospiError(f"MoSPI iip/{endpoint}: {body.get('msg', 'no data')}")
+    return body
+
+
+def _iip_category_rows(code, session=None) -> list[dict]:
+    if code not in _IIP_CACHE:
+        rows, page, pages = [], 1, 1
+        while page <= min(pages, MAX_PAGES):
+            body = _iip("getIIPData", {"frequency": "Monthly", "base_year": IIP_BASE, "category_code": code,
+                                       "page": page}, session)
+            rows.extend(body.get("data") or [])
+            pages = int((body.get("meta_data") or {}).get("totalPages", 1))
+            page += 1
+            time.sleep(0.4)  # the API rate-limits bursts
+        _IIP_CACHE[code] = rows
+    return _IIP_CACHE[code]
+
+
+def fetch_iip(source_series: str, session=None, save_raw: bool = True):
+    if "filter" not in _IIP_CACHE:
+        _IIP_CACHE["filter"] = _iip("getIIPFilter", {"frequency": "Monthly", "base_year": IIP_BASE}, session)["data"]
+    codes = {c["category_name"]: c["category_code"] for c in _IIP_CACHE["filter"]["category"]}
+    name = source_series.removeprefix("iip:")
+    # Some MoSPI names contain "/" themselves ("Infrastructure/ Construction Goods"): a full match wins.
+    category, sub = (name, "") if name in codes else name.rpartition("/")[::2]
+    if category not in codes:
+        raise MospiError(f"IIP category {category!r} not in MoSPI's list: {sorted(codes)}")
+    rows = [r for r in _iip_category_rows(codes[category], session) if (r.get("sub_category") or "") == sub]
+    if not rows:
+        raise MospiError(f"IIP {source_series}: no rows (sub-category {sub!r} not found?)")
+    if {r.get("base_year") for r in rows} != {IIP_BASE}:
+        raise MospiError(f"IIP {source_series}: unexpected base years {sorted({r.get('base_year') for r in rows})}")
+    fetched_at = datetime.now(timezone.utc)
+    if save_raw:
+        RAW_DIR.mkdir(parents=True, exist_ok=True)
+        (RAW_DIR / f"iip_{codes[category]}_{fetched_at:%Y%m%d}.json").write_text(json.dumps(rows), encoding="utf-8")
+    df = pd.DataFrame({"date": [pd.Timestamp(int(r["year"]), MONTHS[r["month"]], 1) for r in rows],
+                       "value": pd.to_numeric([r.get("growth_rate") for r in rows], errors="coerce")})
+    df = df[df["date"] >= IIP_FIRST_YOY].dropna()
+    if df["date"].duplicated().any():
+        raise MospiError(f"IIP {source_series}: more than one row per month")
+    return df.sort_values("date").reset_index(drop=True), {"last_updated": None,
+                                                           "fetched_at": fetched_at.isoformat(timespec="seconds")}
+
+
 def fetch(source_series: str, since=None, session=None, save_raw: bool = True):
+    if source_series.startswith("iip:"):
+        return fetch_iip(source_series, session, save_raw)
     product, endpoint, params, field = parse_source(source_series)
     top_field, first_year = params.pop("_top", None), params.pop("_from_year", None)
     params = {**params, "Format": "JSON"}

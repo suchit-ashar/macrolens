@@ -116,6 +116,12 @@ fetch never breaks the page.
   WEO). Not used because FRED's copies are stale: Bank of England Bank Rate, UK monthly CPI and
   UK 3-month rate. No rupee-pound rate (cross rates are not calculated). `de_10y` moved from
   the euro area to Germany (DE).
+- 2026-11-28: India Macro Tracker page (owner's rule: no self-calculated data). 25 new series, each the
+  growth rate exactly as published: Index of Core Industries (OEA, DPIIT; `ingest/oea.py`), IIP
+  (MoSPI API; `ingest/mospi.py` fetch_iip) and bank credit by sector (RBI press-release text;
+  `ingest/rbi_credit.py`). RBI's sector spreadsheets are behind a CAPTCHA and are never bypassed, so
+  amounts and sub-sectors are not shown; RBI pages are parsed in memory and not stored. GST is not
+  shown: GSTN's terms require written permission. Legal review by Daredevil on 28 Nov 2026.
 - 2026-11: Not used because not current: FRED China monthly CPI (ends 2025), FRED euro area
   unemployment (ends 2023), World Bank India central government debt (ends 2018).
 - 2026-11: Known holes, by source: Union Budget Actuals for FY 2022-23 (Budget 2024-25 files

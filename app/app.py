@@ -606,7 +606,8 @@ def summary_line(parts: list[str]):
 
 
 # ======================= header =======================
-upd = pd.to_datetime(summary["fetched_at"].dropna(), utc=True).max() if summary["fetched_at"].notna().any() else None
+upd = (pd.to_datetime(summary["fetched_at"].dropna(), utc=True, format="ISO8601").max()
+       if summary["fetched_at"].notna().any() else None)
 upd_txt = f"Last updated: {upd.tz_convert(timezone(timedelta(hours=5, minutes=30))):%d %b %Y, %H:%M} IST" if upd is not None else ""
 COUNTRY_LIST = ["India", "United States", "Euro area", "China", "Japan", "United Kingdom", "France", "Germany"]
 FLAGS = {"India": "in", "United States": "us", "Euro area": "eu", "China": "cn", "Japan": "jp", "United Kingdom": "gb",
@@ -619,7 +620,7 @@ def the(c: str) -> str:
 COUNTRY_CODE = {"India": "IN", "United States": "US", "Euro area": "EA", "China": "CN", "Japan": "JP", "United Kingdom": "GB",
                 "France": "FR", "Germany": "DE"}
 PAGES = {":material/newspaper: Daily briefing": "Daily briefing", ":material/home: Overview": "Overview",
-         ":material/public: Countries": "Countries",
+         ":material/grid_view: Macro tracker": "Macro tracker", ":material/public: Countries": "Countries",
          ":material/bar_chart: Indicators": "Indicators", ":material/compare_arrows: Compare": "Compare"}
 # Data sources is not in the menu (owner's request, 26 Nov 2026): a small link on the Compare page opens it.
 st.session_state.setdefault("page", ":material/newspaper: Daily briefing")  # the site opens on today's briefing
@@ -2025,6 +2026,114 @@ def briefing_page():
         st.caption(b.notes)
 
 
+# ======================= India Macro Tracker =======================
+# Every number is exactly what the source published (owner's rule, 28 Nov 2026: MacroLens calculates nothing here).
+# "growth" sections show published year-on-year growth rates; "level" sections show published values.
+TRACKER = [
+    ("Industry output", "Index of Core Industries: output growth, year on year", "growth", [
+        ("in_core_overall_yoy", "Core industries, overall"), ("in_core_coal_yoy", "Coal"),
+        ("in_core_crude_oil_yoy", "Crude oil"), ("in_core_natural_gas_yoy", "Natural gas"),
+        ("in_core_refinery_yoy", "Refinery products"), ("in_core_fertilizers_yoy", "Fertilisers"),
+        ("in_core_steel_yoy", "Steel"), ("in_core_cement_yoy", "Cement"), ("in_core_electricity_yoy", "Electricity"),
+        ("in_core_iron_ore_yoy", "Iron ore")],
+     "Source: Office of the Economic Adviser, DPIIT, Ministry of Commerce & Industry, Government of India: Index of "
+     "Core Industries (base 2022-23). Latest month provisional; values unchanged."),
+    ("Industrial production", "Index of Industrial Production (IIP): growth, year on year", "growth", [
+        ("in_iip_general_yoy", "IIP, general"), ("in_iip_mining_yoy", "Mining"),
+        ("in_iip_manufacturing_yoy", "Manufacturing"), ("in_iip_electricity_yoy", "Electricity"),
+        ("in_iip_primary_yoy", "Primary goods"), ("in_iip_capital_yoy", "Capital goods"),
+        ("in_iip_intermediate_yoy", "Intermediate goods"), ("in_iip_infra_yoy", "Infrastructure and construction goods"),
+        ("in_iip_cons_durables_yoy", "Consumer durables"), ("in_iip_cons_nondurables_yoy", "Consumer non-durables")],
+     "Source: National Statistics Office, Ministry of Statistics and Programme Implementation (MoSPI), Government of "
+     "India: Index of Industrial Production (base 2022-23), via api.mospi.gov.in. Latest month is a quick estimate, "
+     "revised later. Values reproduced unchanged; layout by MacroLens; not endorsed by NSO/MoSPI."),
+    ("Bank credit by sector", "Bank credit growth, year on year", "growth", [
+        ("in_credit_non_food_yoy", "Non-food credit (total)"), ("in_credit_agriculture_yoy", "Agriculture"),
+        ("in_credit_industry_yoy", "Industry"), ("in_credit_services_yoy", "Services"),
+        ("in_credit_personal_yoy", "Personal loans")],
+     "Source: Reserve Bank of India, monthly press releases \"Sectoral Deployment of Bank Credit\". Reproduced "
+     "without modification; not endorsed by RBI. From Jul 2023 to Jun 2025 RBI's growth rates exclude the impact of "
+     "the HDFC merger."),
+    ("Prices", "Consumer price inflation, year on year", "growth", [
+        ("in_cpi_inflation", "CPI inflation"), ("in_food_inflation", "Food and beverages inflation")],
+     "Source: National Statistics Office, MoSPI: Consumer Price Index (base 2024). Values reproduced unchanged."),
+    ("GDP", "Gross domestic product: growth, year on year (quarterly)", "growth", [
+        ("in_gdp_growth", "Real GDP"), ("in_gdp_growth_nominal", "Nominal GDP")],
+     "Source: National Statistics Office, MoSPI: National Accounts (base 2022-23). Values reproduced unchanged."),
+    ("External and jobs", "Published values (not growth rates)", "level", [
+        ("in_merch_exports", "Merchandise exports"), ("in_merch_imports", "Merchandise imports"),
+        ("in_merch_trade_balance", "Merchandise trade balance"), ("in_fdi_india_net", "FDI into India, net"),
+        ("in_fpi_net", "Foreign portfolio investment, net"), ("in_current_account", "Current account balance"),
+        ("in_unemployment", "Unemployment rate (PLFS)")],
+     "Sources: Ministry of Commerce & Industry (trade); Reserve Bank of India (balance of payments); MoSPI (PLFS). "
+     "Values reproduced unchanged."),
+]
+TRACKER_COLS = 10
+
+
+def _tracker_cell(v, kind: str, unit: str) -> str:
+    if v is None or pd.isna(v):
+        return '<td class="mt-na">–</td>'
+    if kind == "level":
+        return f"<td>{fmt_value(v, unit).replace(' of GDP', '')}</td>"
+    # Colour shows only the sign and size of the published number: blue = growth, orange = contraction. Not a signal.
+    a = min(abs(v) / 15, 1)
+    bg = f"rgba(37,99,235,{0.08 + 0.42 * a:.2f})" if v >= 0 else f"rgba(234,88,12,{0.08 + 0.42 * a:.2f})"
+    return f'<td style="background:{bg}">{v:+.1f}</td>'
+
+
+def tracker_section(title: str, sub: str, kind: str, rows: list, credit: str):
+    rows = [(i, label) for i, label in rows if has(i)]
+    if not rows:
+        return
+    freq = ROWS.loc[rows[0][0], "frequency"]
+    dates = sorted({d for i, _ in rows for d in get(i)["date"]})[-TRACKER_COLS:][::-1]  # newest first
+    head = "".join(f"<th>{period_label(d, 'quarterly') if freq == 'quarterly' else f'{d:%b %y}'}</th>" for d in dates)
+    body = []
+    for iid, label in rows:
+        s = get(iid).set_index("date")["value"]
+        cells = "".join(_tracker_cell(s.get(d), kind, ROWS.loc[iid, "unit"]) for d in dates)
+        rel = ROWS.loc[iid, "release_date"]
+        when = f"released {pd.Timestamp(rel):%d %b %Y}" if isinstance(rel, str) and rel else "latest " + period_label(
+            get(iid)["date"].iloc[-1], ROWS.loc[iid, "frequency"])
+        src = f'<a href="{ROWS.loc[iid, "source_url"]}" target="_blank" rel="noopener">{html_escape(ROWS.loc[iid, "source"])}</a>'
+        body.append(f'<tr><th class="mt-row">{html_escape(label)}<small>{src} · {when}</small></th>{cells}</tr>')
+    unit_note = "Year-on-year growth, %, as published" if kind == "growth" else "US$ bn, except unemployment (%)"
+    st.markdown(f'<div class="mt-sec"><h3>{html_escape(title)}</h3><div class="mt-sub">{html_escape(sub)} · '
+                f'{unit_note}</div><div class="kt-wrap"><table class="mt"><tr><th class="mt-row"></th>{head}</tr>'
+                f'{"".join(body)}</table></div><div class="mt-credit">{html_escape(credit)}</div></div>',
+                unsafe_allow_html=True)
+
+
+def tracker_page():
+    st.markdown('<div class="ov-h"><img src="https://flagcdn.com/w80/in.png" alt=""><h1>India | <span>Macro tracker'
+                '</span></h1></div><div class="ov-sub">Monthly and quarterly activity data, exactly as the official '
+                'sources publish them. Newest month first.</div>', unsafe_allow_html=True)
+    st.markdown("""<style>
+      .mt-sec{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:.9rem 1rem;margin:.8rem 0}
+      .mt-sec h3{margin:0;color:#0B2545;font-size:1.1rem}.mt-sub{color:#64748B;font-size:.82rem;margin:.1rem 0 .5rem}
+      table.mt{border-collapse:collapse;width:100%;font-size:.85rem}
+      .mt th,.mt td{padding:.35rem .45rem;text-align:center;border-bottom:1px solid #F1F5F9;white-space:nowrap}
+      .mt tr:first-child th{font-size:.72rem;color:#64748B;font-weight:700}
+      .mt th.mt-row{text-align:left;font-weight:600;color:#0B2545;position:sticky;left:0;background:#fff;min-width:11rem}
+      .mt th.mt-row small{display:block;font-weight:400;font-size:.7rem;color:#64748B}
+      .mt th.mt-row small a{color:#64748B}.mt td.mt-na{color:#CBD5E1}
+      .mt-credit{color:#64748B;font-size:.72rem;margin-top:.45rem}
+      .mt-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:#475569;margin:.2rem 0 .4rem}
+      .mt-legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;vertical-align:-2px;margin-right:.3rem}
+    </style>""", unsafe_allow_html=True)
+    st.markdown('<div class="mt-legend"><span><i style="background:rgba(37,99,235,.45)"></i>growth</span>'
+                '<span><i style="background:rgba(234,88,12,.45)"></i>contraction</span><span>Colour shows the sign and '
+                'size of the published figure; it is not a signal or a recommendation.</span></div>',
+                unsafe_allow_html=True)
+    for title, sub, kind, rows, credit in TRACKER:
+        tracker_section(title, sub, kind, rows, credit)
+    st.markdown('<div class="ml-cap">Not shown: GST collections (the publishers\' terms require written permission), '
+                'vehicle sales (no permitted official source yet), and amounts or sub-sectors of bank credit (RBI '
+                'publishes them only in files behind a bot-check). Information only, not investment advice.</div>',
+                unsafe_allow_html=True)
+
+
 def data_sources_page():
     st.button("← Back to Compare", type="tertiary", key="close_sources", on_click=back_to_compare)
     st.markdown(f'<div class="ov-h"><h1>Data sources</h1></div>', unsafe_allow_html=True)
@@ -2054,6 +2163,8 @@ if page == "Overview":
     briefing_card()
 elif page == "Daily briefing":
     briefing_page()
+elif page == "Macro tracker":
+    tracker_page()
 elif page == "Countries":
     countries_page()
 elif page == "Indicators":

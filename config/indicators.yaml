@@ -1865,3 +1865,305 @@
   unit: percent_of_gdp
   frequency: annual
   source_url: https://www.imf.org/en/Publications/WEO
+
+
+# ============================== INDIA MACRO TRACKER (published growth rates only) ==============================
+# Added 2026-11-28. Every value is the year-on-year growth % exactly as the source publishes it; MacroLens
+# calculates nothing here (owner's rule: no self-calculated data).
+# Index of Core Industries (nine industries incl. iron ore in the 2022-23 base): Office of the Economic Adviser, DPIIT (ingest/oea.py), 2022-23 base, from Apr 2024.
+# IIP: MoSPI API (ingest/mospi.py fetch_iip), 2022-23 base, from Apr 2024.
+# Credit: RBI Sectoral Deployment of Bank Credit press releases (ingest/rbi_credit.py), from Dec 2022.
+- id: in_core_overall_yoy
+  country: IN
+  topic: growth
+  name: "Index of Core Industries, overall, growth YoY % (2022-23 base)"
+  source: OEA, DPIIT
+  fetcher: OEA
+  source_series: "ici:Overall Index"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by the Office of the Economic Adviser, DPIIT. The latest month is provisional.
+  source_url: https://eaindustry.nic.in/ici_download_data.asp
+
+- id: in_core_coal_yoy
+  country: IN
+  topic: growth
+  name: "Coal, output growth YoY % (Index of Core Industries, 2022-23 base)"
+  source: OEA, DPIIT
+  fetcher: OEA
+  source_series: "ici:Coal"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by the Office of the Economic Adviser, DPIIT. The latest month is provisional.
+  source_url: https://eaindustry.nic.in/ici_download_data.asp
+
+- id: in_core_crude_oil_yoy
+  country: IN
+  topic: growth
+  name: "Crude oil, output growth YoY % (Index of Core Industries, 2022-23 base)"
+  source: OEA, DPIIT
+  fetcher: OEA
+  source_series: "ici:Crude Oil"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by the Office of the Economic Adviser, DPIIT. The latest month is provisional.
+  source_url: https://eaindustry.nic.in/ici_download_data.asp
+
+- id: in_core_natural_gas_yoy
+  country: IN
+  topic: growth
+  name: "Natural gas, output growth YoY % (Index of Core Industries, 2022-23 base)"
+  source: OEA, DPIIT
+  fetcher: OEA
+  source_series: "ici:Natural Gas"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by the Office of the Economic Adviser, DPIIT. The latest month is provisional.
+  source_url: https://eaindustry.nic.in/ici_download_data.asp
+
+- id: in_core_refinery_yoy
+  country: IN
+  topic: growth
+  name: "Refinery products, output growth YoY % (Index of Core Industries, 2022-23 base)"
+  source: OEA, DPIIT
+  fetcher: OEA
+  source_series: "ici:Refinery Products"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by the Office of the Economic Adviser, DPIIT. The latest month is provisional.
+  source_url: https://eaindustry.nic.in/ici_download_data.asp
+
+- id: in_core_fertilizers_yoy
+  country: IN
+  topic: growth
+  name: "Fertilisers, output growth YoY % (Index of Core Industries, 2022-23 base)"
+  source: OEA, DPIIT
+  fetcher: OEA
+  source_series: "ici:Fertilizers"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by the Office of the Economic Adviser, DPIIT. The latest month is provisional.
+  source_url: https://eaindustry.nic.in/ici_download_data.asp
+
+- id: in_core_steel_yoy
+  country: IN
+  topic: growth
+  name: "Steel, output growth YoY % (Index of Core Industries, 2022-23 base)"
+  source: OEA, DPIIT
+  fetcher: OEA
+  source_series: "ici:Steel"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by the Office of the Economic Adviser, DPIIT. The latest month is provisional.
+  source_url: https://eaindustry.nic.in/ici_download_data.asp
+
+- id: in_core_cement_yoy
+  country: IN
+  topic: growth
+  name: "Cement, output growth YoY % (Index of Core Industries, 2022-23 base)"
+  source: OEA, DPIIT
+  fetcher: OEA
+  source_series: "ici:Cement"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by the Office of the Economic Adviser, DPIIT. The latest month is provisional.
+  source_url: https://eaindustry.nic.in/ici_download_data.asp
+
+- id: in_core_electricity_yoy
+  country: IN
+  topic: growth
+  name: "Electricity, output growth YoY % (Index of Core Industries, 2022-23 base)"
+  source: OEA, DPIIT
+  fetcher: OEA
+  source_series: "ici:Electricity"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by the Office of the Economic Adviser, DPIIT. The latest month is provisional.
+  source_url: https://eaindustry.nic.in/ici_download_data.asp
+
+- id: in_core_iron_ore_yoy
+  country: IN
+  topic: growth
+  name: "Iron ore, output growth YoY % (Index of Core Industries, 2022-23 base)"
+  source: OEA, DPIIT
+  fetcher: OEA
+  source_series: "ici:Iron Ore"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by the Office of the Economic Adviser, DPIIT. The latest month is provisional.
+  source_url: https://eaindustry.nic.in/ici_download_data.asp
+
+- id: in_iip_general_yoy
+  country: IN
+  topic: growth
+  name: "IIP, general index, growth YoY % (2022-23 base)"
+  source: MoSPI
+  source_series: "iip:General"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by MoSPI (NSO). The latest month is a quick estimate and is revised later.
+  source_url: https://esankhyiki.mospi.gov.in/macroindicators?product=iip
+
+- id: in_iip_mining_yoy
+  country: IN
+  topic: growth
+  name: "IIP: mining and quarrying, growth YoY % (2022-23 base)"
+  source: MoSPI
+  source_series: "iip:Mining & Quarrying"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by MoSPI (NSO). The latest month is a quick estimate and is revised later.
+  source_url: https://esankhyiki.mospi.gov.in/macroindicators?product=iip
+
+- id: in_iip_manufacturing_yoy
+  country: IN
+  topic: growth
+  name: "IIP: manufacturing, growth YoY % (2022-23 base)"
+  source: MoSPI
+  source_series: "iip:Manufacturing"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by MoSPI (NSO). The latest month is a quick estimate and is revised later.
+  source_url: https://esankhyiki.mospi.gov.in/macroindicators?product=iip
+
+- id: in_iip_electricity_yoy
+  country: IN
+  topic: growth
+  name: "IIP: electricity, growth YoY % (2022-23 base)"
+  source: MoSPI
+  source_series: "iip:Electricity & Gas Supply/Electricity"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by MoSPI (NSO). The latest month is a quick estimate and is revised later.
+  source_url: https://esankhyiki.mospi.gov.in/macroindicators?product=iip
+
+- id: in_iip_primary_yoy
+  country: IN
+  topic: growth
+  name: "IIP: primary goods, growth YoY % (2022-23 base)"
+  source: MoSPI
+  source_series: "iip:Primary Goods"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by MoSPI (NSO). The latest month is a quick estimate and is revised later.
+  source_url: https://esankhyiki.mospi.gov.in/macroindicators?product=iip
+
+- id: in_iip_capital_yoy
+  country: IN
+  topic: growth
+  name: "IIP: capital goods, growth YoY % (2022-23 base)"
+  source: MoSPI
+  source_series: "iip:Capital Goods"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by MoSPI (NSO). The latest month is a quick estimate and is revised later.
+  source_url: https://esankhyiki.mospi.gov.in/macroindicators?product=iip
+
+- id: in_iip_intermediate_yoy
+  country: IN
+  topic: growth
+  name: "IIP: intermediate goods, growth YoY % (2022-23 base)"
+  source: MoSPI
+  source_series: "iip:Intermediate Goods"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by MoSPI (NSO). The latest month is a quick estimate and is revised later.
+  source_url: https://esankhyiki.mospi.gov.in/macroindicators?product=iip
+
+- id: in_iip_infra_yoy
+  country: IN
+  topic: growth
+  name: "IIP: infrastructure and construction goods, growth YoY % (2022-23 base)"
+  source: MoSPI
+  source_series: "iip:Infrastructure/ Construction Goods"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by MoSPI (NSO). The latest month is a quick estimate and is revised later.
+  source_url: https://esankhyiki.mospi.gov.in/macroindicators?product=iip
+
+- id: in_iip_cons_durables_yoy
+  country: IN
+  topic: growth
+  name: "IIP: consumer durables, growth YoY % (2022-23 base)"
+  source: MoSPI
+  source_series: "iip:Consumer Durables"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by MoSPI (NSO). The latest month is a quick estimate and is revised later.
+  source_url: https://esankhyiki.mospi.gov.in/macroindicators?product=iip
+
+- id: in_iip_cons_nondurables_yoy
+  country: IN
+  topic: growth
+  name: "IIP: consumer non-durables, growth YoY % (2022-23 base)"
+  source: MoSPI
+  source_series: "iip:Consumer Non-durables"
+  unit: percent
+  frequency: monthly
+  note: Year-on-year growth as published by MoSPI (NSO). The latest month is a quick estimate and is revised later.
+  source_url: https://esankhyiki.mospi.gov.in/macroindicators?product=iip
+
+- id: in_credit_non_food_yoy
+  country: IN
+  topic: liquidity
+  name: "Bank credit, non-food (total), growth YoY %"
+  source: RBI
+  fetcher: RBICredit
+  source_series: "credit:non_food_credit"
+  unit: percent
+  frequency: monthly
+  stale_after_days: 110   # RBI releases a month's data about 30 days after the month ends
+  note: Year-on-year growth as published by RBI. From Jul 2023 to Jun 2025 RBI's growth rates exclude the impact of the HDFC merger.
+  source_url: https://rbi.org.in/Scripts/Data_Sectoral_Deployment.aspx
+
+- id: in_credit_agriculture_yoy
+  country: IN
+  topic: liquidity
+  name: "Bank credit to agriculture, growth YoY %"
+  source: RBI
+  fetcher: RBICredit
+  source_series: "credit:agriculture"
+  unit: percent
+  frequency: monthly
+  stale_after_days: 110   # RBI releases a month's data about 30 days after the month ends
+  note: Year-on-year growth as published by RBI. From Jul 2023 to Jun 2025 RBI's growth rates exclude the impact of the HDFC merger.
+  source_url: https://rbi.org.in/Scripts/Data_Sectoral_Deployment.aspx
+
+- id: in_credit_industry_yoy
+  country: IN
+  topic: liquidity
+  name: "Bank credit to industry, growth YoY %"
+  source: RBI
+  fetcher: RBICredit
+  source_series: "credit:industry"
+  unit: percent
+  frequency: monthly
+  stale_after_days: 110   # RBI releases a month's data about 30 days after the month ends
+  note: Year-on-year growth as published by RBI. From Jul 2023 to Jun 2025 RBI's growth rates exclude the impact of the HDFC merger.
+  source_url: https://rbi.org.in/Scripts/Data_Sectoral_Deployment.aspx
+
+- id: in_credit_services_yoy
+  country: IN
+  topic: liquidity
+  name: "Bank credit to services, growth YoY %"
+  source: RBI
+  fetcher: RBICredit
+  source_series: "credit:services"
+  unit: percent
+  frequency: monthly
+  stale_after_days: 110   # RBI releases a month's data about 30 days after the month ends
+  note: Year-on-year growth as published by RBI. From Jul 2023 to Jun 2025 RBI's growth rates exclude the impact of the HDFC merger.
+  source_url: https://rbi.org.in/Scripts/Data_Sectoral_Deployment.aspx
+
+- id: in_credit_personal_yoy
+  country: IN
+  topic: liquidity
+  name: "Personal loans (bank credit), growth YoY %"
+  source: RBI
+  fetcher: RBICredit
+  source_series: "credit:personal_loans"
+  unit: percent
+  frequency: monthly
+  stale_after_days: 110   # RBI releases a month's data about 30 days after the month ends
+  note: Year-on-year growth as published by RBI. From Jul 2023 to Jun 2025 RBI's growth rates exclude the impact of the HDFC merger.
+  source_url: https://rbi.org.in/Scripts/Data_Sectoral_Deployment.aspx
