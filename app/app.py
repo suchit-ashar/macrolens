@@ -2118,6 +2118,52 @@ def _tracker_bars(rows: list, freq: str):
     st.plotly_chart(fig, width="stretch", config={"displaylogo": False, "displayModeBar": False})
 
 
+def _pct(v: float) -> str:
+    return f"{v:+.1f}%".replace("-", "−")
+
+
+def _move(label: str, iid: str, freq: str) -> str:
+    """'<label>: +10.9% in Oct 2026, up from +8.2% in Sep 2026' from the last two published values (nothing calculated)."""
+    s = get(iid)
+    v, d = float(s["value"].iloc[-1]), s["date"].iloc[-1]
+    text = f"{label}: {_pct(v)} in {period_label(d, freq)}"
+    if len(s) > 1:
+        p, pd_ = float(s["value"].iloc[-2]), s["date"].iloc[-2]
+        word = "up from" if v > p else ("down from" if v < p else "unchanged from")
+        text += f", {word} {_pct(p)} in {period_label(pd_, freq)}"
+    return text
+
+
+def tracker_summary(title: str, kind: str, rows: list, freq: str) -> str:
+    """Short rule-based reading of a section: only published figures, compared or listed; no new numbers, no advice."""
+    if kind == "level":
+        parts = []
+        if has("in_merch_trade_balance"):
+            v, d = last("in_merch_trade_balance"), get("in_merch_trade_balance")["date"].iloc[-1]
+            parts.append(f"Merchandise trade {'deficit' if v < 0 else 'surplus'}: {fmt_value(abs(v), 'usd_billion')} in "
+                         f"{period_label(d, 'monthly')}")
+        if has("in_unemployment"):
+            parts.append(_move("Unemployment rate", "in_unemployment", "monthly").replace("+", ""))
+        return ". ".join(parts) + "." if parts else ""
+    head_iid, head_label = rows[0]
+    parts = [_move(head_label, head_iid, freq)]
+    if title == "Prices" and has("in_cpi_inflation"):
+        v = last("in_cpi_inflation")
+        band = "within" if 2 <= v <= 6 else ("above" if v > 6 else "below")
+        parts[0] += f" ({band} RBI's 2–6% tolerance band)"
+    others = [(label, float(get(i)["value"].iloc[-1]), get(i)["date"].iloc[-1]) for i, label in rows[1:]]
+    latest = max((d for *_, d in others), default=None)
+    others = [(label, v) for label, v, d in others if d == latest]  # compare only rows for the same month
+    if len(others) >= 3:
+        top = max(others, key=lambda r: r[1])
+        parts.append(f"Highest in {period_label(latest, freq)}: {top[0]} ({_pct(top[1])})")
+        neg = [f"{label} ({_pct(v)})" for label, v in sorted(others, key=lambda r: r[1], reverse=True) if v < 0]
+        parts.append("Contracted: " + ", ".join(neg) if neg else "None contracted")
+    elif others:
+        parts += [f"{label}: {_pct(v)}" for label, v in others]
+    return ". ".join(parts) + "."
+
+
 def tracker_section(title: str, sub: str, kind: str, rows: list, credit: str):
     rows = [(i, label) for i, label in rows if has(i)]
     if not rows:
@@ -2126,6 +2172,10 @@ def tracker_section(title: str, sub: str, kind: str, rows: list, credit: str):
     with st.container(border=True):
         st.markdown(f'<h3 style="margin:0;color:{NAVY};font-size:1.15rem">{html_escape(title)}</h3>'
                     f'<div class="mt-sub">{html_escape(sub)}</div>', unsafe_allow_html=True)
+        summary_text = tracker_summary(title, kind, rows, freq)
+        if summary_text:
+            st.markdown(f'<div class="mt-brief"><b>In brief</b> <span>(rule-based, from the published figures)</span>'
+                        f'<p>{html_escape(summary_text)}</p></div>', unsafe_allow_html=True)
         if kind == "growth":
             st.markdown(f'<div class="mt-how">{html_escape(TRACKER_HOW.get(title, ""))}</div>', unsafe_allow_html=True)
             left, right = st.columns([1, 1.25], gap="large")
@@ -2177,6 +2227,8 @@ def tracker_page():
       .mt th.mt-row small{display:block;font-weight:400;font-size:.7rem;color:#64748B}
       .mt th.mt-row small a{color:#64748B}.mt td.mt-na{color:#CBD5E1}
       .mt-credit{color:#64748B;font-size:.72rem;margin-top:.45rem}
+      .mt-brief{border-left:3px solid #2563EB;padding:.2rem .7rem;margin:.4rem 0 .5rem;color:#0B2545;font-size:.92rem}
+      .mt-brief span{color:#64748B;font-size:.75rem}.mt-brief p{margin:.15rem 0 0}
       .mt-how{background:#F1F5F9;border-radius:8px;padding:.45rem .7rem;color:#334155;font-size:.86rem;margin:.2rem 0 .6rem}
       .mt-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:#475569;margin:.2rem 0 .4rem}
       .mt-legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;vertical-align:-2px;margin-right:.3rem}
