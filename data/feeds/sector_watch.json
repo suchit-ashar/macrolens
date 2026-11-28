@@ -1,0 +1,2126 @@
+{
+ "generated_at": "2026-11-28T07:14:07+00:00",
+ "about": "Published official figures shown on MacroLens Sector Watch. Use only these numbers.",
+ "sections": [
+  {
+   "title": "Industry output",
+   "kind": "growth",
+   "measure": "growth, % vs the same period a year earlier, as published",
+   "data_month": "Oct 2026",
+   "rows": [
+    {
+     "label": "All core industries",
+     "source": "OEA, DPIIT",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Oct 2025",
+       "value": 0.8
+      },
+      {
+       "period": "Nov 2025",
+       "value": 3.5
+      },
+      {
+       "period": "Dec 2025",
+       "value": 5.6
+      },
+      {
+       "period": "Jan 2026",
+       "value": 5.2
+      },
+      {
+       "period": "Feb 2026",
+       "value": 3.2
+      },
+      {
+       "period": "Mar 2026",
+       "value": 2.9
+      },
+      {
+       "period": "Apr 2026",
+       "value": 2.7
+      },
+      {
+       "period": "May 2026",
+       "value": 3.2
+      },
+      {
+       "period": "Jun 2026",
+       "value": 6.0
+      },
+      {
+       "period": "Jul 2026",
+       "value": 5.0
+      },
+      {
+       "period": "Aug 2026",
+       "value": 5.9
+      },
+      {
+       "period": "Sep 2026",
+       "value": 8.2
+      },
+      {
+       "period": "Oct 2026",
+       "value": 10.9
+      }
+     ]
+    },
+    {
+     "label": "Coal",
+     "source": "OEA, DPIIT",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Oct 2025",
+       "value": -8.4
+      },
+      {
+       "period": "Nov 2025",
+       "value": 2.2
+      },
+      {
+       "period": "Dec 2025",
+       "value": 3.7
+      },
+      {
+       "period": "Jan 2026",
+       "value": 0.9
+      },
+      {
+       "period": "Feb 2026",
+       "value": 1.4
+      },
+      {
+       "period": "Mar 2026",
+       "value": -4.0
+      },
+      {
+       "period": "Apr 2026",
+       "value": -9.0
+      },
+      {
+       "period": "May 2026",
+       "value": -9.5
+      },
+      {
+       "period": "Jun 2026",
+       "value": 1.4
+      },
+      {
+       "period": "Jul 2026",
+       "value": 7.6
+      },
+      {
+       "period": "Aug 2026",
+       "value": -3.8
+      },
+      {
+       "period": "Sep 2026",
+       "value": 10.7
+      },
+      {
+       "period": "Oct 2026",
+       "value": 23.1
+      }
+     ]
+    },
+    {
+     "label": "Crude oil",
+     "source": "OEA, DPIIT",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Oct 2025",
+       "value": -0.8
+      },
+      {
+       "period": "Nov 2025",
+       "value": -2.6
+      },
+      {
+       "period": "Dec 2025",
+       "value": -5.1
+      },
+      {
+       "period": "Jan 2026",
+       "value": -5.4
+      },
+      {
+       "period": "Feb 2026",
+       "value": -4.8
+      },
+      {
+       "period": "Mar 2026",
+       "value": -5.3
+      },
+      {
+       "period": "Apr 2026",
+       "value": -3.2
+      },
+      {
+       "period": "May 2026",
+       "value": -4.2
+      },
+      {
+       "period": "Jun 2026",
+       "value": -4.2
+      },
+      {
+       "period": "Jul 2026",
+       "value": -5.3
+      },
+      {
+       "period": "Aug 2026",
+       "value": -3.6
+      },
+      {
+       "period": "Sep 2026",
+       "value": -1.4
+      },
+      {
+       "period": "Oct 2026",
+       "value": -4.1
+      }
+     ]
+    },
+    {
+     "label": "Natural gas",
+     "source": "OEA, DPIIT",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Oct 2025",
+       "value": -5.2
+      },
+      {
+       "period": "Nov 2025",
+       "value": -2.5
+      },
+      {
+       "period": "Dec 2025",
+       "value": -4.4
+      },
+      {
+       "period": "Jan 2026",
+       "value": -4.9
+      },
+      {
+       "period": "Feb 2026",
+       "value": -5.0
+      },
+      {
+       "period": "Mar 2026",
+       "value": -3.7
+      },
+      {
+       "period": "Apr 2026",
+       "value": -4.2
+      },
+      {
+       "period": "May 2026",
+       "value": -5.0
+      },
+      {
+       "period": "Jun 2026",
+       "value": -4.8
+      },
+      {
+       "period": "Jul 2026",
+       "value": -3.0
+      },
+      {
+       "period": "Aug 2026",
+       "value": -4.9
+      },
+      {
+       "period": "Sep 2026",
+       "value": -4.6
+      },
+      {
+       "period": "Oct 2026",
+       "value": -7.6
+      }
+     ]
+    },
+    {
+     "label": "Refinery products",
+     "source": "OEA, DPIIT",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Oct 2025",
+       "value": 5.3
+      },
+      {
+       "period": "Nov 2025",
+       "value": -0.2
+      },
+      {
+       "period": "Dec 2025",
+       "value": -0.3
+      },
+      {
+       "period": "Jan 2026",
+       "value": 0.4
+      },
+      {
+       "period": "Feb 2026",
+       "value": -0.4
+      },
+      {
+       "period": "Mar 2026",
+       "value": 0.9
+      },
+      {
+       "period": "Apr 2026",
+       "value": -0.2
+      },
+      {
+       "period": "May 2026",
+       "value": -8.2
+      },
+      {
+       "period": "Jun 2026",
+       "value": -4.0
+      },
+      {
+       "period": "Jul 2026",
+       "value": 3.0
+      },
+      {
+       "period": "Aug 2026",
+       "value": 5.6
+      },
+      {
+       "period": "Sep 2026",
+       "value": 8.7
+      },
+      {
+       "period": "Oct 2026",
+       "value": 3.4
+      }
+     ]
+    },
+    {
+     "label": "Fertilisers",
+     "source": "OEA, DPIIT",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Oct 2025",
+       "value": 7.4
+      },
+      {
+       "period": "Nov 2025",
+       "value": 5.5
+      },
+      {
+       "period": "Dec 2025",
+       "value": 4.1
+      },
+      {
+       "period": "Jan 2026",
+       "value": 3.7
+      },
+      {
+       "period": "Feb 2026",
+       "value": 3.5
+      },
+      {
+       "period": "Mar 2026",
+       "value": -24.6
+      },
+      {
+       "period": "Apr 2026",
+       "value": -8.5
+      },
+      {
+       "period": "May 2026",
+       "value": -1.0
+      },
+      {
+       "period": "Jun 2026",
+       "value": -3.3
+      },
+      {
+       "period": "Jul 2026",
+       "value": -8.0
+      },
+      {
+       "period": "Aug 2026",
+       "value": -12.4
+      },
+      {
+       "period": "Sep 2026",
+       "value": -11.7
+      },
+      {
+       "period": "Oct 2026",
+       "value": -12.2
+      }
+     ]
+    },
+    {
+     "label": "Steel",
+     "source": "OEA, DPIIT",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Oct 2025",
+       "value": 9.5
+      },
+      {
+       "period": "Nov 2025",
+       "value": 11.6
+      },
+      {
+       "period": "Dec 2025",
+       "value": 11.1
+      },
+      {
+       "period": "Jan 2026",
+       "value": 13.8
+      },
+      {
+       "period": "Feb 2026",
+       "value": 9.9
+      },
+      {
+       "period": "Mar 2026",
+       "value": 9.6
+      },
+      {
+       "period": "Apr 2026",
+       "value": 4.7
+      },
+      {
+       "period": "May 2026",
+       "value": 5.1
+      },
+      {
+       "period": "Jun 2026",
+       "value": 5.6
+      },
+      {
+       "period": "Jul 2026",
+       "value": 1.9
+      },
+      {
+       "period": "Aug 2026",
+       "value": 3.5
+      },
+      {
+       "period": "Sep 2026",
+       "value": 5.6
+      },
+      {
+       "period": "Oct 2026",
+       "value": 7.3
+      }
+     ]
+    },
+    {
+     "label": "Cement",
+     "source": "OEA, DPIIT",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Oct 2025",
+       "value": 5.2
+      },
+      {
+       "period": "Nov 2025",
+       "value": 15.1
+      },
+      {
+       "period": "Dec 2025",
+       "value": 14.0
+      },
+      {
+       "period": "Jan 2026",
+       "value": 11.3
+      },
+      {
+       "period": "Feb 2026",
+       "value": 9.1
+      },
+      {
+       "period": "Mar 2026",
+       "value": 4.7
+      },
+      {
+       "period": "Apr 2026",
+       "value": 8.3
+      },
+      {
+       "period": "May 2026",
+       "value": 8.4
+      },
+      {
+       "period": "Jun 2026",
+       "value": 9.9
+      },
+      {
+       "period": "Jul 2026",
+       "value": 12.7
+      },
+      {
+       "period": "Aug 2026",
+       "value": 11.7
+      },
+      {
+       "period": "Sep 2026",
+       "value": 10.1
+      },
+      {
+       "period": "Oct 2026",
+       "value": 15.4
+      }
+     ]
+    },
+    {
+     "label": "Electricity",
+     "source": "OEA, DPIIT",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Oct 2025",
+       "value": -7.0
+      },
+      {
+       "period": "Nov 2025",
+       "value": -1.5
+      },
+      {
+       "period": "Dec 2025",
+       "value": 6.2
+      },
+      {
+       "period": "Jan 2026",
+       "value": 5.1
+      },
+      {
+       "period": "Feb 2026",
+       "value": 2.3
+      },
+      {
+       "period": "Mar 2026",
+       "value": 0.8
+      },
+      {
+       "period": "Apr 2026",
+       "value": 5.5
+      },
+      {
+       "period": "May 2026",
+       "value": 11.2
+      },
+      {
+       "period": "Jun 2026",
+       "value": 11.4
+      },
+      {
+       "period": "Jul 2026",
+       "value": 8.4
+      },
+      {
+       "period": "Aug 2026",
+       "value": 13.1
+      },
+      {
+       "period": "Sep 2026",
+       "value": 12.6
+      },
+      {
+       "period": "Oct 2026",
+       "value": 21.6
+      }
+     ]
+    },
+    {
+     "label": "Iron ore",
+     "source": "OEA, DPIIT",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Oct 2025",
+       "value": 8.7
+      },
+      {
+       "period": "Nov 2025",
+       "value": 19.3
+      },
+      {
+       "period": "Dec 2025",
+       "value": 22.3
+      },
+      {
+       "period": "Jan 2026",
+       "value": 12.8
+      },
+      {
+       "period": "Feb 2026",
+       "value": 8.5
+      },
+      {
+       "period": "Mar 2026",
+       "value": 33.3
+      },
+      {
+       "period": "Apr 2026",
+       "value": 12.5
+      },
+      {
+       "period": "May 2026",
+       "value": 19.0
+      },
+      {
+       "period": "Jun 2026",
+       "value": 44.5
+      },
+      {
+       "period": "Jul 2026",
+       "value": 29.5
+      },
+      {
+       "period": "Aug 2026",
+       "value": 5.5
+      },
+      {
+       "period": "Sep 2026",
+       "value": 18.4
+      },
+      {
+       "period": "Oct 2026",
+       "value": 26.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Industrial production by sector",
+   "kind": "growth",
+   "measure": "growth, % vs the same period a year earlier, as published",
+   "data_month": "Sep 2026",
+   "rows": [
+    {
+     "label": "IIP, general",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 6.1
+      },
+      {
+       "period": "Oct 2025",
+       "value": -0.9
+      },
+      {
+       "period": "Nov 2025",
+       "value": 7.0
+      },
+      {
+       "period": "Dec 2025",
+       "value": 6.7
+      },
+      {
+       "period": "Jan 2026",
+       "value": 4.1
+      },
+      {
+       "period": "Feb 2026",
+       "value": 4.4
+      },
+      {
+       "period": "Mar 2026",
+       "value": 3.0
+      },
+      {
+       "period": "Apr 2026",
+       "value": 4.9
+      },
+      {
+       "period": "May 2026",
+       "value": 5.0
+      },
+      {
+       "period": "Jun 2026",
+       "value": 8.8
+      },
+      {
+       "period": "Jul 2026",
+       "value": 7.4
+      },
+      {
+       "period": "Aug 2026",
+       "value": 7.8
+      },
+      {
+       "period": "Sep 2026",
+       "value": 6.7
+      }
+     ]
+    },
+    {
+     "label": "Mining",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 15.7
+      },
+      {
+       "period": "Oct 2025",
+       "value": 2.8
+      },
+      {
+       "period": "Nov 2025",
+       "value": 3.3
+      },
+      {
+       "period": "Dec 2025",
+       "value": 0.8
+      },
+      {
+       "period": "Jan 2026",
+       "value": -0.5
+      },
+      {
+       "period": "Feb 2026",
+       "value": -2.4
+      },
+      {
+       "period": "Mar 2026",
+       "value": -2.6
+      },
+      {
+       "period": "Apr 2026",
+       "value": -3.8
+      },
+      {
+       "period": "May 2026",
+       "value": -1.4
+      },
+      {
+       "period": "Jun 2026",
+       "value": 1.6
+      },
+      {
+       "period": "Jul 2026",
+       "value": -0.9
+      },
+      {
+       "period": "Aug 2026",
+       "value": -4.6
+      },
+      {
+       "period": "Sep 2026",
+       "value": -6.2
+      }
+     ]
+    },
+    {
+     "label": "Manufacturing",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 5.5
+      },
+      {
+       "period": "Oct 2025",
+       "value": -0.7
+      },
+      {
+       "period": "Nov 2025",
+       "value": 8.8
+      },
+      {
+       "period": "Dec 2025",
+       "value": 7.7
+      },
+      {
+       "period": "Jan 2026",
+       "value": 4.6
+      },
+      {
+       "period": "Feb 2026",
+       "value": 5.7
+      },
+      {
+       "period": "Mar 2026",
+       "value": 4.0
+      },
+      {
+       "period": "Apr 2026",
+       "value": 6.1
+      },
+      {
+       "period": "May 2026",
+       "value": 5.2
+      },
+      {
+       "period": "Jun 2026",
+       "value": 9.5
+      },
+      {
+       "period": "Jul 2026",
+       "value": 8.2
+      },
+      {
+       "period": "Aug 2026",
+       "value": 8.6
+      },
+      {
+       "period": "Sep 2026",
+       "value": 7.6
+      }
+     ]
+    },
+    {
+     "label": "Electricity and gas supply",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 3.3
+      },
+      {
+       "period": "Oct 2025",
+       "value": -7.0
+      },
+      {
+       "period": "Nov 2025",
+       "value": -1.6
+      },
+      {
+       "period": "Dec 2025",
+       "value": 5.9
+      },
+      {
+       "period": "Jan 2026",
+       "value": 5.6
+      },
+      {
+       "period": "Feb 2026",
+       "value": 1.9
+      },
+      {
+       "period": "Mar 2026",
+       "value": 1.2
+      },
+      {
+       "period": "Apr 2026",
+       "value": 4.6
+      },
+      {
+       "period": "May 2026",
+       "value": 10.3
+      },
+      {
+       "period": "Jun 2026",
+       "value": 11.3
+      },
+      {
+       "period": "Jul 2026",
+       "value": 8.7
+      },
+      {
+       "period": "Aug 2026",
+       "value": 12.3
+      },
+      {
+       "period": "Sep 2026",
+       "value": 11.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Industrial production by use",
+   "kind": "growth",
+   "measure": "growth, % vs the same period a year earlier, as published",
+   "data_month": "Sep 2026",
+   "rows": [
+    {
+     "label": "Primary goods",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 6.6
+      },
+      {
+       "period": "Oct 2025",
+       "value": 0.4
+      },
+      {
+       "period": "Nov 2025",
+       "value": 1.1
+      },
+      {
+       "period": "Dec 2025",
+       "value": 2.4
+      },
+      {
+       "period": "Jan 2026",
+       "value": 1.9
+      },
+      {
+       "period": "Feb 2026",
+       "value": 0.0
+      },
+      {
+       "period": "Mar 2026",
+       "value": 0.2
+      },
+      {
+       "period": "Apr 2026",
+       "value": 0.8
+      },
+      {
+       "period": "May 2026",
+       "value": 2.7
+      },
+      {
+       "period": "Jun 2026",
+       "value": 5.4
+      },
+      {
+       "period": "Jul 2026",
+       "value": 4.2
+      },
+      {
+       "period": "Aug 2026",
+       "value": 4.2
+      },
+      {
+       "period": "Sep 2026",
+       "value": 4.0
+      }
+     ]
+    },
+    {
+     "label": "Capital goods",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 13.2
+      },
+      {
+       "period": "Oct 2025",
+       "value": 5.4
+      },
+      {
+       "period": "Nov 2025",
+       "value": 16.6
+      },
+      {
+       "period": "Dec 2025",
+       "value": 12.9
+      },
+      {
+       "period": "Jan 2026",
+       "value": 12.4
+      },
+      {
+       "period": "Feb 2026",
+       "value": 16.5
+      },
+      {
+       "period": "Mar 2026",
+       "value": 8.5
+      },
+      {
+       "period": "Apr 2026",
+       "value": 12.0
+      },
+      {
+       "period": "May 2026",
+       "value": 15.5
+      },
+      {
+       "period": "Jun 2026",
+       "value": 17.9
+      },
+      {
+       "period": "Jul 2026",
+       "value": 19.0
+      },
+      {
+       "period": "Aug 2026",
+       "value": 15.9
+      },
+      {
+       "period": "Sep 2026",
+       "value": 10.4
+      }
+     ]
+    },
+    {
+     "label": "Intermediate goods",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 6.4
+      },
+      {
+       "period": "Oct 2025",
+       "value": 1.2
+      },
+      {
+       "period": "Nov 2025",
+       "value": 8.2
+      },
+      {
+       "period": "Dec 2025",
+       "value": 7.7
+      },
+      {
+       "period": "Jan 2026",
+       "value": 5.6
+      },
+      {
+       "period": "Feb 2026",
+       "value": 4.7
+      },
+      {
+       "period": "Mar 2026",
+       "value": 6.0
+      },
+      {
+       "period": "Apr 2026",
+       "value": 10.3
+      },
+      {
+       "period": "May 2026",
+       "value": 5.8
+      },
+      {
+       "period": "Jun 2026",
+       "value": 11.5
+      },
+      {
+       "period": "Jul 2026",
+       "value": 10.4
+      },
+      {
+       "period": "Aug 2026",
+       "value": 14.2
+      },
+      {
+       "period": "Sep 2026",
+       "value": 12.2
+      }
+     ]
+    },
+    {
+     "label": "Infra and construction goods",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 9.8
+      },
+      {
+       "period": "Oct 2025",
+       "value": 5.1
+      },
+      {
+       "period": "Nov 2025",
+       "value": 12.0
+      },
+      {
+       "period": "Dec 2025",
+       "value": 12.3
+      },
+      {
+       "period": "Jan 2026",
+       "value": 12.9
+      },
+      {
+       "period": "Feb 2026",
+       "value": 10.1
+      },
+      {
+       "period": "Mar 2026",
+       "value": 5.2
+      },
+      {
+       "period": "Apr 2026",
+       "value": 6.0
+      },
+      {
+       "period": "May 2026",
+       "value": 6.6
+      },
+      {
+       "period": "Jun 2026",
+       "value": 8.8
+      },
+      {
+       "period": "Jul 2026",
+       "value": 8.0
+      },
+      {
+       "period": "Aug 2026",
+       "value": 8.0
+      },
+      {
+       "period": "Sep 2026",
+       "value": 7.2
+      }
+     ]
+    },
+    {
+     "label": "Consumer durables",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 4.6
+      },
+      {
+       "period": "Oct 2025",
+       "value": -6.0
+      },
+      {
+       "period": "Nov 2025",
+       "value": 13.0
+      },
+      {
+       "period": "Dec 2025",
+       "value": 7.4
+      },
+      {
+       "period": "Jan 2026",
+       "value": -0.2
+      },
+      {
+       "period": "Feb 2026",
+       "value": 4.2
+      },
+      {
+       "period": "Mar 2026",
+       "value": 2.4
+      },
+      {
+       "period": "Apr 2026",
+       "value": 5.6
+      },
+      {
+       "period": "May 2026",
+       "value": 8.0
+      },
+      {
+       "period": "Jun 2026",
+       "value": 10.3
+      },
+      {
+       "period": "Jul 2026",
+       "value": 12.0
+      },
+      {
+       "period": "Aug 2026",
+       "value": 10.5
+      },
+      {
+       "period": "Sep 2026",
+       "value": 6.0
+      }
+     ]
+    },
+    {
+     "label": "Consumer non-durables",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": -0.5
+      },
+      {
+       "period": "Oct 2025",
+       "value": -9.4
+      },
+      {
+       "period": "Nov 2025",
+       "value": 3.9
+      },
+      {
+       "period": "Dec 2025",
+       "value": 5.9
+      },
+      {
+       "period": "Jan 2026",
+       "value": -1.2
+      },
+      {
+       "period": "Feb 2026",
+       "value": 1.6
+      },
+      {
+       "period": "Mar 2026",
+       "value": -0.6
+      },
+      {
+       "period": "Apr 2026",
+       "value": 0.2
+      },
+      {
+       "period": "May 2026",
+       "value": -0.4
+      },
+      {
+       "period": "Jun 2026",
+       "value": 5.6
+      },
+      {
+       "period": "Jul 2026",
+       "value": -0.8
+      },
+      {
+       "period": "Aug 2026",
+       "value": -1.1
+      },
+      {
+       "period": "Sep 2026",
+       "value": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bank credit by sector",
+   "kind": "growth",
+   "measure": "growth, % vs the same period a year earlier, as published",
+   "data_month": "Sep 2026",
+   "rows": [
+    {
+     "label": "Non-food credit (total)",
+     "source": "RBI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 10.2
+      },
+      {
+       "period": "Oct 2025",
+       "value": 11.1
+      },
+      {
+       "period": "Nov 2025",
+       "value": 11.4
+      },
+      {
+       "period": "Dec 2025",
+       "value": 14.4
+      },
+      {
+       "period": "Jan 2026",
+       "value": 14.4
+      },
+      {
+       "period": "Feb 2026",
+       "value": 14.3
+      },
+      {
+       "period": "Mar 2026",
+       "value": 15.9
+      },
+      {
+       "period": "Apr 2026",
+       "value": 15.8
+      },
+      {
+       "period": "May 2026",
+       "value": 17.4
+      },
+      {
+       "period": "Jun 2026",
+       "value": 18.3
+      },
+      {
+       "period": "Jul 2026",
+       "value": 19.1
+      },
+      {
+       "period": "Aug 2026",
+       "value": 18.8
+      },
+      {
+       "period": "Sep 2026",
+       "value": 19.1
+      }
+     ]
+    },
+    {
+     "label": "Agriculture",
+     "source": "RBI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 9.0
+      },
+      {
+       "period": "Oct 2025",
+       "value": 8.9
+      },
+      {
+       "period": "Nov 2025",
+       "value": 8.7
+      },
+      {
+       "period": "Dec 2025",
+       "value": 12.1
+      },
+      {
+       "period": "Jan 2026",
+       "value": 11.4
+      },
+      {
+       "period": "Feb 2026",
+       "value": 12.3
+      },
+      {
+       "period": "Mar 2026",
+       "value": 15.7
+      },
+      {
+       "period": "Apr 2026",
+       "value": 13.7
+      },
+      {
+       "period": "May 2026",
+       "value": 14.9
+      },
+      {
+       "period": "Jun 2026",
+       "value": 16.8
+      },
+      {
+       "period": "Jul 2026",
+       "value": 17.0
+      },
+      {
+       "period": "Aug 2026",
+       "value": 17.2
+      },
+      {
+       "period": "Sep 2026",
+       "value": 19.5
+      }
+     ]
+    },
+    {
+     "label": "Industry",
+     "source": "RBI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 7.3
+      },
+      {
+       "period": "Oct 2025",
+       "value": 10.0
+      },
+      {
+       "period": "Nov 2025",
+       "value": 9.6
+      },
+      {
+       "period": "Dec 2025",
+       "value": 13.3
+      },
+      {
+       "period": "Jan 2026",
+       "value": 12.1
+      },
+      {
+       "period": "Feb 2026",
+       "value": 13.5
+      },
+      {
+       "period": "Mar 2026",
+       "value": 15.0
+      },
+      {
+       "period": "Apr 2026",
+       "value": 15.1
+      },
+      {
+       "period": "May 2026",
+       "value": 17.5
+      },
+      {
+       "period": "Jun 2026",
+       "value": 19.2
+      },
+      {
+       "period": "Jul 2026",
+       "value": 20.0
+      },
+      {
+       "period": "Aug 2026",
+       "value": 18.2
+      },
+      {
+       "period": "Sep 2026",
+       "value": 19.5
+      }
+     ]
+    },
+    {
+     "label": "Services",
+     "source": "RBI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 10.2
+      },
+      {
+       "period": "Oct 2025",
+       "value": 13.0
+      },
+      {
+       "period": "Nov 2025",
+       "value": 11.7
+      },
+      {
+       "period": "Dec 2025",
+       "value": 15.3
+      },
+      {
+       "period": "Jan 2026",
+       "value": 15.5
+      },
+      {
+       "period": "Feb 2026",
+       "value": 16.3
+      },
+      {
+       "period": "Mar 2026",
+       "value": 19.0
+      },
+      {
+       "period": "Apr 2026",
+       "value": 18.6
+      },
+      {
+       "period": "May 2026",
+       "value": 20.4
+      },
+      {
+       "period": "Jun 2026",
+       "value": 21.4
+      },
+      {
+       "period": "Jul 2026",
+       "value": 22.9
+      },
+      {
+       "period": "Aug 2026",
+       "value": 24.3
+      },
+      {
+       "period": "Sep 2026",
+       "value": 28.3
+      }
+     ]
+    },
+    {
+     "label": "Personal loans",
+     "source": "RBI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 11.7
+      },
+      {
+       "period": "Oct 2025",
+       "value": 14.0
+      },
+      {
+       "period": "Nov 2025",
+       "value": 12.8
+      },
+      {
+       "period": "Dec 2025",
+       "value": 14.4
+      },
+      {
+       "period": "Jan 2026",
+       "value": 14.9
+      },
+      {
+       "period": "Feb 2026",
+       "value": 15.2
+      },
+      {
+       "period": "Mar 2026",
+       "value": 16.2
+      },
+      {
+       "period": "Apr 2026",
+       "value": 16.0
+      },
+      {
+       "period": "May 2026",
+       "value": 15.4
+      },
+      {
+       "period": "Jun 2026",
+       "value": 15.8
+      },
+      {
+       "period": "Jul 2026",
+       "value": 16.2
+      },
+      {
+       "period": "Aug 2026",
+       "value": 16.9
+      },
+      {
+       "period": "Sep 2026",
+       "value": 17.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Prices",
+   "kind": "growth",
+   "measure": "growth, % vs the same period a year earlier, as published",
+   "data_month": "Oct 2026",
+   "rows": [
+    {
+     "label": "CPI inflation",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Jan 2026",
+       "value": 2.74
+      },
+      {
+       "period": "Feb 2026",
+       "value": 3.21
+      },
+      {
+       "period": "Mar 2026",
+       "value": 3.4
+      },
+      {
+       "period": "Apr 2026",
+       "value": 3.48
+      },
+      {
+       "period": "May 2026",
+       "value": 3.93
+      },
+      {
+       "period": "Jun 2026",
+       "value": 4.38
+      },
+      {
+       "period": "Jul 2026",
+       "value": 4.45
+      },
+      {
+       "period": "Aug 2026",
+       "value": 4.83
+      },
+      {
+       "period": "Sep 2026",
+       "value": 5.54
+      },
+      {
+       "period": "Oct 2026",
+       "value": 6.09
+      }
+     ]
+    },
+    {
+     "label": "Food and beverages inflation",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Jan 2026",
+       "value": 2.11
+      },
+      {
+       "period": "Feb 2026",
+       "value": 3.35
+      },
+      {
+       "period": "Mar 2026",
+       "value": 3.71
+      },
+      {
+       "period": "Apr 2026",
+       "value": 4.01
+      },
+      {
+       "period": "May 2026",
+       "value": 4.55
+      },
+      {
+       "period": "Jun 2026",
+       "value": 5.05
+      },
+      {
+       "period": "Jul 2026",
+       "value": 5.24
+      },
+      {
+       "period": "Aug 2026",
+       "value": 5.68
+      },
+      {
+       "period": "Sep 2026",
+       "value": 7.36
+      },
+      {
+       "period": "Oct 2026",
+       "value": 8.51
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "GDP",
+   "kind": "growth",
+   "measure": "growth, % vs the same period a year earlier, as published",
+   "data_month": "Apr–Jun 2026",
+   "rows": [
+    {
+     "label": "Real GDP",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "quarterly",
+     "values": [
+      {
+       "period": "Apr–Jun 2023",
+       "value": 6.6
+      },
+      {
+       "period": "Jul–Sep 2023",
+       "value": 7.5
+      },
+      {
+       "period": "Oct–Dec 2023",
+       "value": 7.7
+      },
+      {
+       "period": "Jan–Mar 2024",
+       "value": 7.4
+      },
+      {
+       "period": "Apr–Jun 2024",
+       "value": 7.5
+      },
+      {
+       "period": "Jul–Sep 2024",
+       "value": 7.3
+      },
+      {
+       "period": "Oct–Dec 2024",
+       "value": 7.4
+      },
+      {
+       "period": "Jan–Mar 2025",
+       "value": 6.6
+      },
+      {
+       "period": "Apr–Jun 2025",
+       "value": 6.9
+      },
+      {
+       "period": "Jul–Sep 2025",
+       "value": 8.1
+      },
+      {
+       "period": "Oct–Dec 2025",
+       "value": 7.7
+      },
+      {
+       "period": "Jan–Mar 2026",
+       "value": 8.6
+      },
+      {
+       "period": "Apr–Jun 2026",
+       "value": 7.8
+      }
+     ]
+    },
+    {
+     "label": "Nominal GDP",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "quarterly",
+     "values": [
+      {
+       "period": "Apr–Jun 2023",
+       "value": 10.5
+      },
+      {
+       "period": "Jul–Sep 2023",
+       "value": 11.3
+      },
+      {
+       "period": "Oct–Dec 2023",
+       "value": 11.1
+      },
+      {
+       "period": "Jan–Mar 2024",
+       "value": 11.3
+      },
+      {
+       "period": "Apr–Jun 2024",
+       "value": 10.4
+      },
+      {
+       "period": "Jul–Sep 2024",
+       "value": 9.0
+      },
+      {
+       "period": "Oct–Dec 2024",
+       "value": 9.7
+      },
+      {
+       "period": "Jan–Mar 2025",
+       "value": 8.5
+      },
+      {
+       "period": "Apr–Jun 2025",
+       "value": 8.1
+      },
+      {
+       "period": "Jul–Sep 2025",
+       "value": 8.4
+      },
+      {
+       "period": "Oct–Dec 2025",
+       "value": 8.7
+      },
+      {
+       "period": "Jan–Mar 2026",
+       "value": 9.2
+      },
+      {
+       "period": "Apr–Jun 2026",
+       "value": 10.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "External and jobs",
+   "kind": "level",
+   "measure": "values as published (US$ bn; unemployment %)",
+   "data_month": "Oct 2026",
+   "rows": [
+    {
+     "label": "Merchandise exports",
+     "source": "Commerce",
+     "unit": "usd_billion",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Oct 2025",
+       "value": 34.11
+      },
+      {
+       "period": "Nov 2025",
+       "value": 38.13
+      },
+      {
+       "period": "Dec 2025",
+       "value": 38.51
+      },
+      {
+       "period": "Jan 2026",
+       "value": 36.56
+      },
+      {
+       "period": "Feb 2026",
+       "value": 36.61
+      },
+      {
+       "period": "Mar 2026",
+       "value": 38.92
+      },
+      {
+       "period": "Apr 2026",
+       "value": 43.56
+      },
+      {
+       "period": "May 2026",
+       "value": 45.2
+      },
+      {
+       "period": "Jun 2026",
+       "value": 40.41
+      },
+      {
+       "period": "Jul 2026",
+       "value": 44.24
+      },
+      {
+       "period": "Aug 2026",
+       "value": 43.81
+      },
+      {
+       "period": "Sep 2026",
+       "value": 44.4
+      },
+      {
+       "period": "Oct 2026",
+       "value": 49.47
+      }
+     ]
+    },
+    {
+     "label": "Merchandise imports",
+     "source": "Commerce",
+     "unit": "usd_billion",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Oct 2025",
+       "value": 76.69
+      },
+      {
+       "period": "Nov 2025",
+       "value": 62.66
+      },
+      {
+       "period": "Dec 2025",
+       "value": 63.55
+      },
+      {
+       "period": "Jan 2026",
+       "value": 71.24
+      },
+      {
+       "period": "Feb 2026",
+       "value": 63.71
+      },
+      {
+       "period": "Mar 2026",
+       "value": 59.59
+      },
+      {
+       "period": "Apr 2026",
+       "value": 71.94
+      },
+      {
+       "period": "May 2026",
+       "value": 73.41
+      },
+      {
+       "period": "Jun 2026",
+       "value": 70.84
+      },
+      {
+       "period": "Jul 2026",
+       "value": 76.22
+      },
+      {
+       "period": "Aug 2026",
+       "value": 70.67
+      },
+      {
+       "period": "Sep 2026",
+       "value": 74.61
+      },
+      {
+       "period": "Oct 2026",
+       "value": 89.35
+      }
+     ]
+    },
+    {
+     "label": "FDI into India, net",
+     "source": "RBI",
+     "unit": "usd_billion",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Apr 2025",
+       "value": 5.0
+      },
+      {
+       "period": "May 2025",
+       "value": 3.6
+      },
+      {
+       "period": "Jun 2025",
+       "value": 5.3
+      },
+      {
+       "period": "Jul 2025",
+       "value": 7.2
+      },
+      {
+       "period": "Aug 2025",
+       "value": 2.0
+      },
+      {
+       "period": "Sep 2025",
+       "value": 2.5
+      },
+      {
+       "period": "Apr 2026",
+       "value": 11.4
+      },
+      {
+       "period": "May 2026",
+       "value": 2.4
+      },
+      {
+       "period": "Jun 2026",
+       "value": 3.5
+      },
+      {
+       "period": "Jul 2026",
+       "value": 10.7
+      },
+      {
+       "period": "Aug 2026",
+       "value": 5.2
+      },
+      {
+       "period": "Sep 2026",
+       "value": -0.5
+      }
+     ]
+    },
+    {
+     "label": "Foreign portfolio investment, net",
+     "source": "RBI",
+     "unit": "usd_billion",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Apr 2025",
+       "value": -2.1
+      },
+      {
+       "period": "May 2025",
+       "value": 1.3
+      },
+      {
+       "period": "Jun 2025",
+       "value": 2.4
+      },
+      {
+       "period": "Jul 2025",
+       "value": -2.5
+      },
+      {
+       "period": "Aug 2025",
+       "value": -2.6
+      },
+      {
+       "period": "Sep 2025",
+       "value": -0.6
+      },
+      {
+       "period": "Apr 2026",
+       "value": -8.7
+      },
+      {
+       "period": "May 2026",
+       "value": -4.7
+      },
+      {
+       "period": "Jun 2026",
+       "value": 2.5
+      },
+      {
+       "period": "Jul 2026",
+       "value": 4.1
+      },
+      {
+       "period": "Aug 2026",
+       "value": 1.7
+      },
+      {
+       "period": "Sep 2026",
+       "value": -6.7
+      }
+     ]
+    },
+    {
+     "label": "Current account balance",
+     "source": "RBI",
+     "unit": "usd_billion",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Apr 2025",
+       "value": -4.8
+      },
+      {
+       "period": "May 2025",
+       "value": 0.7
+      },
+      {
+       "period": "Jun 2025",
+       "value": 1.2
+      },
+      {
+       "period": "Jul 2025",
+       "value": -3.2
+      },
+      {
+       "period": "Aug 2025",
+       "value": -6.1
+      },
+      {
+       "period": "Sep 2025",
+       "value": -5.2
+      },
+      {
+       "period": "Apr 2026",
+       "value": 4.7
+      },
+      {
+       "period": "May 2026",
+       "value": -2.0
+      },
+      {
+       "period": "Jun 2026",
+       "value": -6.2
+      },
+      {
+       "period": "Jul 2026",
+       "value": -7.0
+      },
+      {
+       "period": "Aug 2026",
+       "value": -5.2
+      },
+      {
+       "period": "Sep 2026",
+       "value": -7.4
+      }
+     ]
+    },
+    {
+     "label": "Unemployment rate (PLFS)",
+     "source": "MoSPI",
+     "unit": "percent",
+     "frequency": "monthly",
+     "values": [
+      {
+       "period": "Sep 2025",
+       "value": 5.2
+      },
+      {
+       "period": "Oct 2025",
+       "value": 5.2
+      },
+      {
+       "period": "Nov 2025",
+       "value": 4.7
+      },
+      {
+       "period": "Dec 2025",
+       "value": 4.8
+      },
+      {
+       "period": "Jan 2026",
+       "value": 5.0
+      },
+      {
+       "period": "Feb 2026",
+       "value": 4.9
+      },
+      {
+       "period": "Apr 2026",
+       "value": 5.2
+      },
+      {
+       "period": "May 2026",
+       "value": 5.5
+      },
+      {
+       "period": "Jun 2026",
+       "value": 5.5
+      },
+      {
+       "period": "Jul 2026",
+       "value": 5.1
+      },
+      {
+       "period": "Aug 2026",
+       "value": 5.0
+      },
+      {
+       "period": "Sep 2026",
+       "value": 5.0
+      },
+      {
+       "period": "Oct 2026",
+       "value": 4.9
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

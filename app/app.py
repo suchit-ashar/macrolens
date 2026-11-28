@@ -24,12 +24,13 @@ from html import escape as html_escape  # noqa: E402
 import importlib  # noqa: E402
 
 from analytics import briefing as bf  # noqa: E402
+from analytics import sector_watch as sw  # noqa: E402
 from analytics import signals as sg  # noqa: E402
 
 # Streamlit keeps imported modules in memory between reruns. After a deploy, a rerun can start before the
 # helper files are refreshed and then call a function the old copy does not have (happened 22 Nov 2026).
 # Reloading these two small, pure modules on every run costs about a millisecond and rules that out.
-bf, sg = importlib.reload(bf), importlib.reload(sg)
+bf, sg, sw = importlib.reload(bf), importlib.reload(sg), importlib.reload(sw)
 from ingest.registry import load_registry  # noqa: E402
 from storage import db  # noqa: E402
 from transform.checks import run_checks  # noqa: E402
@@ -2031,67 +2032,7 @@ def briefing_page():
 # Numbers are shown at the precision the source publishes them. "growth" sections show published year-on-year
 # growth rates; "level" sections show published values. The "In brief" lines only restate, compare or list
 # published figures (no new numbers, no advice).
-TRACKER = [
-    {"title": "Industry output", "sub": "Index of Core Industries, Office of the Economic Adviser (DPIIT)",
-     "kind": "growth", "headline": True, "signed": True,
-     "how": "Each bar shows how much more (blue) or less (orange) each industry produced than in the same month a "
-            "year earlier, as published.",
-     "rows": [("in_core_overall_yoy", "All core industries"), ("in_core_coal_yoy", "Coal"),
-              ("in_core_crude_oil_yoy", "Crude oil"), ("in_core_natural_gas_yoy", "Natural gas"),
-              ("in_core_refinery_yoy", "Refinery products"), ("in_core_fertilizers_yoy", "Fertilisers"),
-              ("in_core_steel_yoy", "Steel"), ("in_core_cement_yoy", "Cement"),
-              ("in_core_electricity_yoy", "Electricity"), ("in_core_iron_ore_yoy", "Iron ore")],
-     "credit": "Source: Office of the Economic Adviser, DPIIT, Ministry of Commerce & Industry, Government of India: "
-               "Index of Core Industries (base 2022-23). The latest month is provisional. Values reproduced "
-               "unchanged; not endorsed by OEA/DPIIT."},
-    {"title": "Industrial production by sector", "sub": "Index of Industrial Production (IIP), MoSPI",
-     "kind": "growth", "headline": True, "signed": True,
-     "how": "Each bar shows how much more (blue) or less (orange) was produced than in the same month a year "
-            "earlier, as published.",
-     "rows": [("in_iip_general_yoy", "IIP, general"), ("in_iip_mining_yoy", "Mining"),
-              ("in_iip_manufacturing_yoy", "Manufacturing"), ("in_iip_electricity_yoy", "Electricity and gas supply")],
-     "credit": "Source: National Statistics Office, Ministry of Statistics and Programme Implementation (MoSPI), "
-               "Government of India: Index of Industrial Production (base 2022-23), via api.mospi.gov.in. The latest "
-               "month is a quick estimate, revised later. Values reproduced unchanged; layout by MacroLens; not "
-               "endorsed by NSO/MoSPI."},
-    {"title": "Industrial production by use", "sub": "Index of Industrial Production (IIP), MoSPI: use-based groups",
-     "kind": "growth", "headline": False, "signed": True,
-     "how": "The same production, grouped by where the goods go: capital goods (machinery for investment), "
-            "intermediate goods (inputs for other industries), consumer goods (household demand) and so on.",
-     "rows": [("in_iip_primary_yoy", "Primary goods"), ("in_iip_capital_yoy", "Capital goods"),
-              ("in_iip_intermediate_yoy", "Intermediate goods"), ("in_iip_infra_yoy", "Infra and construction goods"),
-              ("in_iip_cons_durables_yoy", "Consumer durables"), ("in_iip_cons_nondurables_yoy", "Consumer non-durables")],
-     "credit": "Source: National Statistics Office, MoSPI, Government of India: Index of Industrial Production (base "
-               "2022-23), use-based classification, via api.mospi.gov.in. Values reproduced unchanged; not endorsed "
-               "by NSO/MoSPI."},
-    {"title": "Bank credit by sector", "sub": "RBI, Sectoral Deployment of Bank Credit", "kind": "growth",
-     "headline": True, "signed": True,
-     "how": "Each bar shows how much bank lending to that sector grew compared with a year earlier, as published by "
-            "RBI. A longer bar means credit to that sector is growing faster.",
-     "rows": [("in_credit_non_food_yoy", "Non-food credit (total)"), ("in_credit_agriculture_yoy", "Agriculture"),
-              ("in_credit_industry_yoy", "Industry"), ("in_credit_services_yoy", "Services"),
-              ("in_credit_personal_yoy", "Personal loans")],
-     "credit": "Source: Reserve Bank of India, monthly press releases \"Sectoral Deployment of Bank Credit\". "
-               "Reproduced without modification; not endorsed by RBI. From Jul 2023 to Jun 2025 RBI's growth rates "
-               "exclude the impact of the HDFC merger."},
-    {"title": "Prices", "sub": "Consumer Price Index, MoSPI", "kind": "growth", "headline": True, "signed": False,
-     "how": "How much prices rose compared with the same month a year earlier, as published.",
-     "rows": [("in_cpi_inflation", "CPI inflation"), ("in_food_inflation", "Food and beverages inflation")],
-     "credit": "Source: National Statistics Office, MoSPI, Government of India: Consumer Price Index (base 2024). "
-               "Values reproduced unchanged; not endorsed by NSO/MoSPI."},
-    {"title": "GDP", "sub": "National Accounts, MoSPI (quarterly)", "kind": "growth", "headline": True,
-     "signed": True, "how": "How much bigger the economy was than in the same quarter a year earlier, as published.",
-     "rows": [("in_gdp_growth", "Real GDP"), ("in_gdp_growth_nominal", "Nominal GDP")],
-     "credit": "Source: National Statistics Office, MoSPI, Government of India: National Accounts (base 2022-23). "
-               "Values reproduced unchanged; not endorsed by NSO/MoSPI."},
-    {"title": "External and jobs", "sub": "Trade, balance of payments and jobs", "kind": "level", "headline": False,
-     "signed": False, "how": "",
-     "rows": [("in_merch_exports", "Merchandise exports"), ("in_merch_imports", "Merchandise imports"),
-              ("in_fdi_india_net", "FDI into India, net"), ("in_fpi_net", "Foreign portfolio investment, net"),
-              ("in_current_account", "Current account balance"), ("in_unemployment", "Unemployment rate (PLFS)")],
-     "credit": "Sources: Ministry of Commerce & Industry (trade); Reserve Bank of India (balance of payments); "
-               "National Statistics Office, MoSPI (PLFS). Values reproduced unchanged; not endorsed by the sources."},
-]
+TRACKER = sw.SECTIONS  # shared with the data feed (analytics/sector_watch.py)
 TRACKER_COLS = 10
 TRACKER_COLORS = ["#0B2545", "#2563EB", "#EA580C", "#047857", "#7C3AED", "#B91C1C", "#0E7490", "#CA8A04", "#DB2777",
                   "#475569"]
@@ -2190,6 +2131,35 @@ def tracker_summary(sec: dict, rows: list, freq: str) -> str:
     return ". ".join(parts) + "."
 
 
+@st.cache_data(ttl=900, show_spinner=False)
+def sector_commentary() -> dict:
+    """The AI commentary written by the owner's scheduled task (briefings/sector-watch.md on claude/briefings)."""
+    import requests
+    try:
+        r = requests.get(BRIEF_RAW + "sector-watch.md", timeout=15)
+        if r.status_code == 200:
+            return sw.parse_commentary(r.content.decode("utf-8-sig", errors="replace"))
+    except requests.RequestException:
+        pass
+    local = BRIEF_LOCAL / "sector-watch.md"
+    return sw.parse_commentary(local.read_text(encoding="utf-8")) if local.exists() else {}
+
+
+def _checked_commentary(sec: dict, rows: list, freq: str) -> str | None:
+    """The AI text for this section, only if it is about the latest data month and passes the checks."""
+    item = sector_commentary().get(sec["title"])
+    if not item:
+        return None
+    latest = max(get(i)["date"].iloc[-1] for i, _ in rows)
+    if item["data_month"] != period_label(latest, freq):
+        return None  # written for an older release: show the facts until the commentary catches up
+    feed_section = {"rows": [{"values": [{"value": float(v)} for v in get(i)["value"].tail(sw.FEED_PERIODS)]}
+                             for i, _ in rows]}
+    if sw.check_commentary(item["text"], feed_section, sec.get("context_numbers", ())):
+        return None
+    return item["text"]
+
+
 def tracker_section(sec: dict):
     rows = [(i, label) for i, label in sec["rows"] if has(i)]
     if not rows:
@@ -2199,12 +2169,18 @@ def tracker_section(sec: dict):
     with st.container(border=True):
         st.markdown(f'<h3 style="margin:0;color:{NAVY};font-size:1.15rem">{html_escape(title)}</h3>'
                     f'<div class="mt-sub">{html_escape(sec["sub"])}</div>', unsafe_allow_html=True)
-        brief = tracker_summary(sec, rows, freq)
-        if brief:
-            st.markdown(f'<div class="mt-brief"><b>In brief</b> <span>(rule-based, from the published figures)</span>'
-                        f'<p>{html_escape(brief)}</p></div>', unsafe_allow_html=True)
+        facts = tracker_summary(sec, rows, freq)
+        analysis = _checked_commentary(sec, rows, freq)
+        if analysis:
+            st.markdown(f'<div class="mt-brief"><b>What it means</b> <span>(AI-written interpretation of the published '
+                        f'figures below; may be wrong; not investment advice)</span><p>{html_escape(analysis)}</p></div>',
+                        unsafe_allow_html=True)
+            if facts:
+                st.markdown(f'<div class="mt-facts"><b>Key facts:</b> {html_escape(facts)}</div>', unsafe_allow_html=True)
+        elif facts:
+            st.markdown(f'<div class="mt-brief"><b>Key facts</b> <span>(from the published figures)</span>'
+                        f'<p>{html_escape(facts)}</p></div>', unsafe_allow_html=True)
         if kind == "growth":
-            st.markdown(f'<div class="mt-how">{html_escape(sec["how"])}</div>', unsafe_allow_html=True)
             _tracker_bars(rows, freq, signed)
             labels = [label for _, label in rows]
             period = "quarter" if freq == "quarterly" else "month"
@@ -2265,6 +2241,7 @@ def tracker_page():
       .mt-credit{color:#64748B;font-size:.72rem;margin-top:.45rem}
       .mt-brief{border-left:3px solid #2563EB;padding:.2rem .7rem;margin:.4rem 0 .5rem;color:#0B2545;font-size:.92rem}
       .mt-brief span{color:#64748B;font-size:.75rem}.mt-brief p{margin:.15rem 0 0}
+      .mt-facts{color:#475569;font-size:.8rem;margin:-.2rem 0 .5rem .9rem}
       .mt-how{background:#F1F5F9;border-radius:8px;padding:.45rem .7rem;color:#334155;font-size:.86rem;margin:.2rem 0 .6rem}
       .mt-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:#475569;margin:.2rem 0 .4rem}
       .mt-legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;vertical-align:-2px;margin-right:.3rem}

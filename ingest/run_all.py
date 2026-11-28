@@ -15,12 +15,14 @@ import pandas as pd
 from dotenv import load_dotenv
 
 from ingest import budget, ecb, fbil, fred, ibja, imf, mospi, oea, rbi, rbi_credit, rbi_releases, trade, treasury, worldbank
+from analytics import sector_watch
 from ingest.registry import load_registry
 from transform.checks import run_checks, to_records
 from transform.normalize import latest_vintage, merge_vintages, to_long
 
 CLEAN_DIR = Path(__file__).resolve().parent.parent / "data" / "clean"
 LOG_DIR = Path(__file__).resolve().parent.parent / "data" / "logs"
+FEED_DIR = Path(__file__).resolve().parent.parent / "data" / "feeds"
 
 # Every fetcher is called as fetch(source_series, since) -> (DataFrame[date, value], meta).
 # `since` is the last stored date, used by fetchers that download incrementally.
@@ -94,6 +96,12 @@ def main(only: list[str] | None = None) -> int:
 
     log(f"\n{len(done)} fetched, {len(failures)} failed, {len(skipped)} not built yet"
         + (f": {', '.join(skipped)}" if skipped else ""))
+
+    # Public feed of Sector Watch's published figures: the only numbers the AI commentary may use.
+    try:
+        sector_watch.write_feed(CLEAN_DIR, registry, FEED_DIR / "sector_watch.json")
+    except Exception as e:  # the feed must never break ingestion
+        log(f"WARN  sector_watch feed not written: {type(e).__name__}: {e}")
 
     issues = quality_report(registry, only)
     errors = [i for i in issues if i.severity == "error"]
