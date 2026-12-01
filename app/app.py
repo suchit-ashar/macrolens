@@ -2183,7 +2183,7 @@ def tracker_section(sec: dict):
             st.markdown(f'<div class="mt-brief"><b>Key facts</b> <span>(from the published figures)</span>'
                         f'<p>{html_escape(facts)}</p></div>', unsafe_allow_html=True)
         if kind == "growth":
-            _tracker_bars(rows, freq, signed)
+            # Line chart only (owner's choice, 1 Dec 2026); the latest values are in "Key facts" and the table.
             labels = [label for _, label in rows]
             period = "quarter" if freq == "quarterly" else "month"
             pick = st.multiselect("Pick what to compare over time", labels,
@@ -2203,7 +2203,8 @@ def tracker_section(sec: dict):
                 _tracker_table(rows, kind, freq, signed)
         else:
             _tracker_table(rows, kind, freq, signed)
-        st.markdown(f'<div class="mt-credit">{html_escape(sec["credit"])}</div>', unsafe_allow_html=True)
+        # No credit paragraph (owner's choice, 1 Dec 2026): the subtitle names the source and the
+        # "See the numbers" table links each row to it, which keeps the attribution the sources ask for.
 
 
 def _tracker_table(rows: list, kind: str, freq: str, signed: bool):

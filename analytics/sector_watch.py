@@ -14,6 +14,14 @@ from pathlib import Path
 import pandas as pd
 
 SECTIONS = [
+    {"title": "Bank credit by sector", "sub": "RBI, Sectoral Deployment of Bank Credit", "kind": "growth",
+     "headline": True, "signed": True,
+     "rows": [("in_credit_non_food_yoy", "Non-food credit (total)"), ("in_credit_agriculture_yoy", "Agriculture"),
+              ("in_credit_industry_yoy", "Industry"), ("in_credit_services_yoy", "Services"),
+              ("in_credit_personal_yoy", "Personal loans")],
+     "credit": "Source: Reserve Bank of India, monthly press releases \"Sectoral Deployment of Bank Credit\". "
+               "Reproduced without modification; not endorsed by RBI. From Jul 2023 to Jun 2025 RBI's growth rates "
+               "exclude the impact of the HDFC merger."},
     {"title": "Industry output", "sub": "Index of Core Industries, Office of the Economic Adviser (DPIIT)",
      "kind": "growth", "headline": True, "signed": True,
      "rows": [("in_core_overall_yoy", "All core industries"), ("in_core_coal_yoy", "Coal"),
@@ -40,14 +48,6 @@ SECTIONS = [
      "credit": "Source: National Statistics Office, MoSPI, Government of India: Index of Industrial Production (base "
                "2022-23), use-based classification, via api.mospi.gov.in. Values reproduced unchanged; not endorsed "
                "by NSO/MoSPI."},
-    {"title": "Bank credit by sector", "sub": "RBI, Sectoral Deployment of Bank Credit", "kind": "growth",
-     "headline": True, "signed": True,
-     "rows": [("in_credit_non_food_yoy", "Non-food credit (total)"), ("in_credit_agriculture_yoy", "Agriculture"),
-              ("in_credit_industry_yoy", "Industry"), ("in_credit_services_yoy", "Services"),
-              ("in_credit_personal_yoy", "Personal loans")],
-     "credit": "Source: Reserve Bank of India, monthly press releases \"Sectoral Deployment of Bank Credit\". "
-               "Reproduced without modification; not endorsed by RBI. From Jul 2023 to Jun 2025 RBI's growth rates "
-               "exclude the impact of the HDFC merger."},
     {"title": "Prices", "sub": "Consumer Price Index, MoSPI", "kind": "growth", "headline": True, "signed": False,
      "rows": [("in_cpi_inflation", "CPI inflation"), ("in_food_inflation", "Food and beverages inflation")],
      "credit": "Source: National Statistics Office, MoSPI, Government of India: Consumer Price Index (base 2024). "
@@ -57,7 +57,7 @@ SECTIONS = [
      "signed": True, "rows": [("in_gdp_growth", "Real GDP"), ("in_gdp_growth_nominal", "Nominal GDP")],
      "credit": "Source: National Statistics Office, MoSPI, Government of India: National Accounts (base 2022-23). "
                "Values reproduced unchanged; not endorsed by NSO/MoSPI."},
-    {"title": "External and jobs", "sub": "Trade, balance of payments and jobs", "kind": "level", "headline": False,
+    {"title": "External and jobs", "sub": "Ministry of Commerce & Industry (trade), RBI (balance of payments), MoSPI (jobs)", "kind": "level", "headline": False,
      "signed": False,
      "rows": [("in_merch_exports", "Merchandise exports"), ("in_merch_imports", "Merchandise imports"),
               ("in_fdi_india_net", "FDI into India, net"), ("in_fpi_net", "Foreign portfolio investment, net"),
