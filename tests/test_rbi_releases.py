@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -49,10 +49,23 @@ class FakeSession:
         return Resp(self.archive)
 
 
+class FrozenDatetime(datetime):
+    """'Now' fixed at the date these fixtures describe, so the tests do not change with the calendar.
+
+    Without this, fetch() scans every month up to the real today: on 1 Dec 2026 it also listed December and the
+    test failed, which stopped the daily data job (tests run before fetching)."""
+
+    @classmethod
+    def now(cls, tz=None):
+        fixed = datetime(2026, 11, 26, 6, 0, tzinfo=timezone.utc)
+        return fixed.astimezone(tz) if tz else fixed.replace(tzinfo=None)
+
+
 @pytest.fixture(autouse=True)
 def isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(rr, "RAW_DIR", tmp_path)
     monkeypatch.setattr(rr, "SLEEP", 0)
+    monkeypatch.setattr(rr, "datetime", FrozenDatetime)
     rr._LIST_MEMO.clear()
     yield
     rr._LIST_MEMO.clear()
