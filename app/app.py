@@ -2222,8 +2222,13 @@ def _tracker_table(rows: list, kind: str, freq: str, signed: bool):
     period = "quarter" if freq == "quarterly" else "month"
     unit_note = (f"Growth, % vs the same {period} a year earlier, as published. Newest first." if kind == "growth"
                  else "Values as published: US$ bn, unemployment in %. Newest first.")
-    st.markdown(f'<div class="mt-sub">{unit_note}</div><div class="kt-wrap"><table class="mt"><tr><th class="mt-row">'
-                f'</th>{head}</tr>{"".join(body)}</table></div>', unsafe_allow_html=True)
+    # The colour key belongs with the coloured table cells (the line chart uses its own series colours).
+    legend = ('<div class="mt-legend"><span><i style="background:rgba(37,99,235,.45)"></i>higher than a year earlier'
+              '</span><span><i style="background:rgba(234,88,12,.45)"></i>lower than a year earlier</span><span>Colour '
+              'shows the sign and size of the published figure; it is not a signal or a recommendation.</span></div>'
+              if kind == "growth" else "")
+    st.markdown(f'<div class="mt-sub">{unit_note}</div>{legend}<div class="kt-wrap"><table class="mt"><tr>'
+                f'<th class="mt-row"></th>{head}</tr>{"".join(body)}</table></div>', unsafe_allow_html=True)
 
 
 def tracker_page():
@@ -2249,10 +2254,6 @@ def tracker_page():
       .mt-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:#475569;margin:.2rem 0 .4rem}
       .mt-legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;vertical-align:-2px;margin-right:.3rem}
     </style>""", unsafe_allow_html=True)
-    st.markdown('<div class="mt-legend"><span><i style="background:rgba(37,99,235,.45)"></i>higher than a year earlier'
-                '</span><span><i style="background:rgba(234,88,12,.45)"></i>lower than a year earlier</span><span>Colour '
-                'shows the sign and size of the published figure; it is not a signal or a recommendation.</span></div>',
-                unsafe_allow_html=True)
     for sec in TRACKER:
         tracker_section(sec)
     st.markdown('<div class="ml-cap">Not shown: GST collections (GSTN\'s terms require written permission), vehicle '

@@ -14,7 +14,9 @@ from pathlib import Path
 import pandas as pd
 
 SECTIONS = [
-    {"title": "Bank credit by sector", "sub": "RBI, Sectoral Deployment of Bank Credit", "kind": "growth",
+    {"title": "Bank credit by sector",
+     "sub": "RBI, Sectoral Deployment of Bank Credit. From Jul 2023 to Jun 2025, RBI's growth rates exclude the "
+            "impact of the HDFC merger.", "kind": "growth",
      "headline": True, "signed": True,
      "rows": [("in_credit_non_food_yoy", "Non-food credit (total)"), ("in_credit_agriculture_yoy", "Agriculture"),
               ("in_credit_industry_yoy", "Industry"), ("in_credit_services_yoy", "Services"),
