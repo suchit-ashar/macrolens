@@ -12,10 +12,9 @@ source_series is "ici:<column>" where <column> is the sheet's column heading, e.
 "ici:Overall Index". Only the 2022-23 base is used; the 2011-12 series is never mixed in. The first year
 of the new base (Apr 2023 - Mar 2024) has no published growth rate and is left out.
 
-eaindustry.nic.in serves its certificate without the intermediate, so a plain certificate check fails.
-The missing intermediate is downloaded from the address named in the site's own certificate (Authority
-Information Access) and the connection is then verified normally against the standard roots (certifi):
-nothing is fetched without verification.
+eaindustry.nic.in serves its certificate without the intermediates, so a plain certificate check fails.
+The missing intermediates are downloaded, hop by hop, from the addresses named in the certificates
+(Authority Information Access); the data connection is then verified normally against certifi.
 """
 import re
 import socket
@@ -43,8 +42,29 @@ class OeaError(FetchError):
     pass
 
 
+MAX_CHAIN_HOPS = 3  # leaf -> intermediate -> cross-signed intermediate -> (certifi root)
+
+
+def _decode(pem: str, path: Path, host: str) -> dict:
+    path.write_text(pem)
+    try:
+        return ssl._ssl._test_decode_cert(str(path))  # stdlib certificate decoder (private); exposes caIssuers
+    except AttributeError as e:  # if a future Python removes it, fail clearly instead of guessing
+        raise OeaError(f"{host}: cannot read the certificate's caIssuers on this Python version") from e
+
+
+def _ca_issuers(info: dict) -> list[str]:
+    return [u for u in info.get("caIssuers", ()) if u.startswith(("http://", "https://"))]
+
+
 def _ca_bundle(host: str) -> str:
-    """certifi roots plus the intermediate named in the host's own certificate (AIA caIssuers)."""
+    """certifi roots plus the intermediates named, hop by hop, in the host's own certificate chain (AIA caIssuers).
+
+    Only intermediates are added; a self-signed certificate (a root) is never added. On Python 3.11 (GitHub
+    Actions) the chain must therefore end at a certifi root. Let's Encrypt's 2026 chain needs two hops (YR1,
+    then Root YR cross-signed by ISRG Root X1). Python 3.13+ with urllib3 also accepts partial chains, so
+    there the first hop alone is enough.
+    """
     ctx = ssl.create_default_context()
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE  # only to read the leaf certificate's AIA field; no data is fetched this way
@@ -52,21 +72,27 @@ def _ca_bundle(host: str) -> str:
         leaf_der = ss.getpeercert(binary_form=True)
     tmp = Path(tempfile.gettempdir()) / "macrolens_oea"  # one fixed folder, overwritten each run
     tmp.mkdir(exist_ok=True)
-    leaf = tmp / "leaf.pem"
-    leaf.write_text(ssl.DER_cert_to_PEM_cert(leaf_der))
-    try:
-        info = ssl._ssl._test_decode_cert(str(leaf))  # stdlib certificate decoder (private); exposes caIssuers
-    except AttributeError as e:  # if a future Python removes it, fail clearly instead of guessing
-        raise OeaError(f"{host}: cannot read the certificate's caIssuers on this Python version") from e
-    issuers = [u for u in info.get("caIssuers", ()) if u.startswith(("http://", "https://"))]
+    info = _decode(ssl.DER_cert_to_PEM_cert(leaf_der), tmp / "leaf.pem", host)
+    issuers = _ca_issuers(info)
     if not issuers:
         raise OeaError(f"{host}: certificate chain incomplete and no caIssuers address to complete it")
-    r = requests.get(issuers[0], headers={"User-Agent": USER_AGENT}, timeout=60)
-    r.raise_for_status()
-    body = r.content
-    inter = body.decode() if body.lstrip().startswith(b"-----BEGIN") else ssl.DER_cert_to_PEM_cert(body)
+    intermediates = []
+    for hop in range(MAX_CHAIN_HOPS):
+        if not issuers:
+            break
+        r = requests.get(issuers[0], headers={"User-Agent": USER_AGENT}, timeout=60)
+        r.raise_for_status()
+        body = r.content
+        pem = body.decode() if body.lstrip().startswith(b"-----BEGIN") else ssl.DER_cert_to_PEM_cert(body)
+        info = _decode(pem, tmp / f"chain{hop}.pem", host)
+        if info.get("subject") == info.get("issuer"):  # a root: trust must come from certifi, not from a download
+            break
+        intermediates.append(pem)
+        issuers = _ca_issuers(info)
+    if not intermediates:
+        raise OeaError(f"{host}: caIssuers led only to a root certificate, nothing to complete the chain with")
     bundle = tmp / "ca_bundle.pem"
-    bundle.write_text(Path(certifi.where()).read_text() + "\n" + inter)
+    bundle.write_text(Path(certifi.where()).read_text() + "\n" + "\n".join(intermediates))
     return str(bundle)
 
 
