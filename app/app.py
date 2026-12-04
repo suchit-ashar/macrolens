@@ -1918,9 +1918,7 @@ def briefing_page():
              kpi("fx", "Rupee", "₹ per US$ (US Federal Reserve)", "inr_usd", how="pct", good="down",
                  signal=sg.local_currency(get("inr_usd"))),
              kpi("gold", "Gold (24K)", "₹ per 10 g, IBJA closing rate", "in_gold", how="pct")])
-    st.markdown('<div class="bsnap">Snapshot: official data fetched by MacroLens (dates on each card); the Brent '
-                'market price comes from the AI briefing. The briefing below is written separately by AI.</div>',
-                unsafe_allow_html=True)
+    st.markdown('<div class="bsnap">The briefing below is written by AI.</div>', unsafe_allow_html=True)
 
     execsum = b.take("executive summary")
     if execsum is None:  # unexpected format: show the file as it is
