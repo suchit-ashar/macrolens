@@ -1025,9 +1025,6 @@ def china():
                        "% of GDP", ("cn_gov_debt_gdp",)),
          lambda: chart("GNI per capita vs India (US$)", [line("cn_gni_pc", "China", "#B91C1C"), line("in_gni_pc", "India", SAFFRON)],
                        "US$", ("cn_gni_pc",)))
-    st.markdown('<div class="ml-cap">China monthly CPI is not used: no current official source we can fetch automatically '
-                '(FRED\'s copy stopped in 2025). Annual IMF figures are shown instead. The rupee–yuan rate is not shown: '
-                'no official source publishes it free of charge.</div>', unsafe_allow_html=True)
 
 
 def japan():
@@ -1050,8 +1047,6 @@ def japan():
                        ("jp_gdp_real",)),
          lambda: chart("Government debt, % of GDP (IMF)", [line("jp_gov_debt_gdp", "Japan", "#334155")], "% of GDP",
                        ("jp_gov_debt_gdp",)))
-    st.markdown('<div class="ml-cap">The Bank of Japan policy rate is not shown: no current official series we can fetch '
-                'automatically.</div>', unsafe_allow_html=True)
 
 
 def united_kingdom():
@@ -1076,9 +1071,6 @@ def united_kingdom():
     chart("Government debt and fiscal balance, % of GDP (IMF)", [line("gb_gov_debt_gdp", "Debt", "#334155"),
                                                                  line("gb_gov_balance_gdp", "Fiscal balance", "#B91C1C")],
           "% of GDP", ("gb_gov_debt_gdp",), height=260)
-    st.markdown('<div class="ml-cap">Not shown: the Bank of England Bank Rate and monthly CPI (no current official series we '
-                'can fetch automatically; annual IMF inflation is shown instead), and the rupee–pound rate (no free official '
-                'source publishes it directly; we do not calculate cross rates).</div>', unsafe_allow_html=True)
 
 
 def euro_member(code: str, name: str, color: str, bond: str):
@@ -1147,8 +1139,7 @@ def compare(codes: set | None = None):
                                               line("ea_hicp", "Euro area (derived)", "#047857", df=yoy("ea_hicp")),
                                               line("fr_hicp", "France (derived)", "#DB2777", df=yoy("fr_hicp")),
                                               line("de_hicp", "Germany (derived)", "#111827", df=yoy("de_hicp"))],
-                       "% YoY", ("in_cpi_inflation", "us_cpi", "ea_hicp", "fr_hicp", "de_hicp"),
-                       note="UK monthly CPI is not shown: no current series from our sources." if "GB" in (codes or {"GB"}) else ""),
+                       "% YoY", ("in_cpi_inflation", "us_cpi", "ea_hicp", "fr_hicp", "de_hicp")),
          lambda: chart("Real GDP growth outlook (IMF projections)", [line("in_gdp_growth_imf_proj", "India", SAFFRON),
                                                                      line("us_gdp_growth_imf_proj", "US", "#1D4ED8"),
                                                                      line("cn_gdp_growth_imf_proj", "China", "#B91C1C"),
@@ -1466,7 +1457,7 @@ def spec_india():
                   ("Current account balance", "in_current_account", None, None, "Monthly"),
                   ("Fiscal deficit, % of GDP (latest RE/BE)", "in_fiscal_deficit_gdp_est", None, None, "Annual"),
                   ("Public debt, % of GDP (IMF)", "in_gov_debt_gdp", None, None, "Annual")],
-        "note": " " + "; ".join(p for p in parts if p) + ".",
+        "note": (" " + "; ".join(p for p in parts if p) + ".") if any(parts) else "",
     }
 
 
@@ -1506,7 +1497,7 @@ def spec_us():
                   ("10Y Treasury yield", "us_10y", None, None, "Daily"),
                   ("Public debt, % of GDP (IMF)", "us_gov_debt_gdp", None, None, "Annual"),
                   ("Federal debt, % of GDP", "us_federal_debt_gdp", None, None, "Quarterly")],
-        "note": " " + "; ".join(p for p in parts if p) + ".",
+        "note": (" " + "; ".join(p for p in parts if p) + ".") if any(parts) else "",
     }
 
 
@@ -1535,8 +1526,7 @@ def spec_ea():
                   ("ECB deposit rate", "ea_ecb_deposit_rate", None, None, "As announced"),
                   ("Germany 10Y yield", "de_10y", None, None, "Monthly"),
                   ("₹ per euro (ECB)", "inr_eur", None, None, "Daily")],
-        "note": " " + "; ".join(p for p in parts if p) + ". Euro area unemployment and debt are not shown: no current "
-                "official series we can fetch automatically.",
+        "note": (" " + "; ".join(p for p in parts if p) + ".") if any(parts) else "",
     }
 
 
@@ -1559,8 +1549,7 @@ def spec_cn():
                   ("CPI inflation (IMF)", "cn_inflation", None, None, "Annual"),
                   ("Unemployment (ILO)", "cn_unemployment_ilo", None, None, "Annual"),
                   ("Public debt, % of GDP (IMF)", "cn_gov_debt_gdp", None, None, "Annual")],
-        "note": " " + "; ".join(p for p in parts if p) + ". China monthly CPI is not shown: no current official series "
-                "we can fetch automatically.",
+        "note": (" " + "; ".join(p for p in parts if p) + ".") if any(parts) else "",
     }
 
 
@@ -1585,8 +1574,7 @@ def spec_jp():
                   ("Unemployment rate", "jp_unemployment", None, None, "Monthly"),
                   ("10Y JGB yield", "jp_10y", None, None, "Monthly"),
                   ("Public debt, % of GDP (IMF)", "jp_gov_debt_gdp", None, None, "Annual")],
-        "note": " " + "; ".join(p for p in parts if p) + ". The Bank of Japan policy rate is not shown: no current "
-                "official series we can fetch automatically.",
+        "note": (" " + "; ".join(p for p in parts if p) + ".") if any(parts) else "",
     }
 
 
@@ -1613,9 +1601,7 @@ def spec_gb():
                   ("Unemployment rate", "gb_unemployment", None, None, "Monthly"),
                   ("10Y gilt yield", "gb_10y", None, None, "Monthly"),
                   ("Public debt, % of GDP (IMF)", "gb_gov_debt_gdp", None, None, "Annual")],
-        "note": " " + "; ".join(p for p in parts if p) + ". Not shown: the Bank of England Bank Rate and monthly CPI (no "
-                "current official series we can fetch automatically), and the rupee–pound rate (no free official source "
-                "publishes it directly; we do not calculate cross rates).",
+        "note": (" " + "; ".join(p for p in parts if p) + ".") if any(parts) else "",
     }
 
 
@@ -2256,10 +2242,6 @@ def tracker_page():
     </style>""", unsafe_allow_html=True)
     for sec in TRACKER:
         tracker_section(sec)
-    st.markdown('<div class="ml-cap">Not shown: GST collections (GSTN\'s terms require written permission), vehicle '
-                'sales (no permitted official source yet), amounts or sub-sectors of bank credit (RBI publishes them '
-                'only in files behind a bot-check), and the merchandise trade balance (MacroLens shows only figures '
-                'as published, and our trade source publishes exports and imports separately).</div>', unsafe_allow_html=True)
 
 
 def data_sources_page():
