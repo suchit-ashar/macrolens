@@ -1,78 +1,33 @@
-Run started 2026-12-08 03:07 UTC, took 602s. 170 ok, 23 failed, 0 quality error(s).
-FAIL  in_repo_rate               [RBI] FetchError: GET https://www.rbi.org.in/ failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-OK    in_sdf_rate                2026-12-04            5.75 percent  (3s)
-FAIL  in_msf_rate                [RBI] FetchError: GET https://www.rbi.org.in/ failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_bank_rate               [RBI] FetchError: GET https://www.rbi.org.in/ failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_crr                     [RBI] FetchError: GET https://www.rbi.org.in/ failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_slr                     [RBI] FetchError: GET https://www.rbi.org.in/ failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
+Run started 2026-12-08 08:06 UTC, took 650s. 193 ok, 0 failed, 0 quality error(s).
+OK    in_repo_rate               2026-12-04            6.00 percent  (5s)
+OK    in_sdf_rate                2026-12-04            5.75 percent  (4s)
+OK    in_msf_rate                2026-12-04            6.25 percent  (6s)
+OK    in_bank_rate               2026-12-04            6.25 percent  (5s)
+OK    in_crr                     2025-11-29            3.00 percent  (3s)
+OK    in_slr                     2020-04-11           18.00 percent  (1s)
 OK    us_policy_rate             2026-12-07            4.00 percent  (1s)
 OK    us_fed_funds_effective     2026-12-04            3.89 percent  (1s)
 OK    in_cpi_inflation           2026-10-01            6.09 percent  (5s)
-OK    in_cpi_inflation_back      2024-12-01            5.22 percent  (22s)
-OK    in_food_inflation          2026-10-01            8.51 percent  (33s)
+OK    in_cpi_inflation_back      2024-12-01            5.22 percent  (23s)
+OK    in_food_inflation          2026-10-01            8.51 percent  (35s)
 OK    in_cpi_2024base            2026-10-01          110.05 index  (4s)
 OK    in_cpi_2024base_back       2024-12-01          102.90 index  (20s)
-OK    us_cpi                     2026-10-01          337.48 index  (0s)
+OK    us_cpi                     2026-10-01          337.48 index  (1s)
 OK    us_core_cpi                2026-10-01          339.90 index  (1s)
-OK    us_core_pce                2026-10-01          131.31 index  (1s)
+OK    us_core_pce                2026-10-01          131.31 index  (2s)
 OK    in_gdp_growth              2026-07-01            7.90 percent  (3s)
 OK    in_gdp_growth_nominal      2026-07-01           12.50 percent  (3s)
 OK    in_gdp_real                2026-07-01      8138585.00 inr_crore  (3s)
-OK    in_gdp_nominal             2026-07-01      8983745.00 inr_crore  (3s)
+OK    in_gdp_nominal             2026-07-01      8983745.00 inr_crore  (2s)
 OK    in_pfce_real               2026-07-01      4393007.00 inr_crore  (3s)
 OK    in_gfce_real               2026-07-01       790516.00 inr_crore  (3s)
-OK    in_gfcf_real               2026-07-01      2939943.00 inr_crore  (3s)
+OK    in_gfcf_real               2026-07-01      2939943.00 inr_crore  (2s)
 OK    in_change_stock_real       2026-07-01       116597.00 inr_crore  (3s)
 OK    in_valuables_real          2026-07-01        29365.00 inr_crore  (3s)
-OK    in_exports_real            2026-07-01      1974649.00 inr_crore  (3s)
+OK    in_exports_real            2026-07-01      1974649.00 inr_crore  (2s)
 OK    in_imports_real            2026-07-01      1995275.00 inr_crore  (3s)
-OK    us_gdp_growth              2026-07-01            4.30 percent  (0s)
-OK    in_gdp_pc                  2025-01-01         2523.44 usd  (1s)
+OK    us_gdp_growth              2026-07-01            4.30 percent  (1s)
+OK    in_gdp_pc                  2025-01-01         2523.44 usd  (0s)
 OK    in_gni_pc                  2025-01-01         2760.00 usd  (0s)
 OK    in_gfcf_gdp                2025-01-01           31.68 percent_of_gdp  (0s)
 OK    in_unemployment            2026-10-01            4.90 percent  (1s)
@@ -83,49 +38,49 @@ OK    in_lfpr_female_ilo         2025-01-01           32.42 percent  (0s)
 OK    in_lfpr_male_ilo           2025-01-01           77.62 percent  (0s)
 OK    us_unemployment            2026-11-01            4.00 percent  (1s)
 OK    us_lfpr                    2026-11-01           61.80 percent  (1s)
-OK    in_gov_debt_gdp            2025-01-01           84.26 percent_of_gdp  (1s)
-OK    in_gov_debt_gdp_proj       2031-01-01           75.06 percent_of_gdp  (1s)
-OK    in_gov_balance_gdp         2025-01-01           -7.37 percent_of_gdp  (1s)
+OK    in_gov_debt_gdp            2025-01-01           84.26 percent_of_gdp  (0s)
+OK    in_gov_debt_gdp_proj       2031-01-01           75.06 percent_of_gdp  (0s)
+OK    in_gov_balance_gdp         2025-01-01           -7.37 percent_of_gdp  (0s)
 OK    in_gov_balance_gdp_proj    2031-01-01           -6.68 percent_of_gdp  (0s)
 OK    in_gov_primary_balance_gdp 2025-01-01           -2.24 percent_of_gdp  (0s)
-OK    us_gov_debt_gdp            2025-01-01          124.38 percent_of_gdp  (1s)
-OK    us_gov_balance_gdp         2025-01-01           -7.06 percent_of_gdp  (1s)
-OK    us_federal_debt_gdp        2026-04-01          121.19 percent_of_gdp  (0s)
-OK    in_mibor_overnight         2026-11-30            5.78 percent  (10s)
-OK    in_market_repo_rate        2026-11-30            5.77 percent  (9s)
-OK    in_tbill_91d               2026-11-30            5.91 percent  (15s)
-OK    in_tbill_364d              2026-11-30            6.90 percent  (14s)
-OK    in_cd_3m                   2026-11-30            7.75 percent  (13s)
+OK    us_gov_debt_gdp            2025-01-01          124.38 percent_of_gdp  (0s)
+OK    us_gov_balance_gdp         2025-01-01           -7.06 percent_of_gdp  (0s)
+OK    us_federal_debt_gdp        2026-04-01          121.19 percent_of_gdp  (1s)
+OK    in_mibor_overnight         2026-12-01            5.61 percent  (9s)
+OK    in_market_repo_rate        2026-12-01            5.54 percent  (9s)
+OK    in_tbill_91d               2026-11-30            5.91 percent  (13s)
+OK    in_tbill_364d              2026-11-30            6.90 percent  (13s)
+OK    in_cd_3m                   2026-11-30            7.75 percent  (14s)
 OK    us_fed_balance_sheet       2026-12-02      6737773.00 usd_million  (1s)
 OK    us_bank_reserves           2026-12-02      2905422.00 usd_million  (1s)
-OK    us_reverse_repo            2026-12-07            0.69 usd_billion  (0s)
-OK    us_m2                      2026-10-01        23532.80 usd_billion  (0s)
-OK    in_gsec_1y                 2026-12-01            6.58 percent  (2s)
+OK    us_reverse_repo            2026-12-07            0.69 usd_billion  (1s)
+OK    us_m2                      2026-10-01        23532.80 usd_billion  (1s)
+OK    in_gsec_1y                 2026-12-01            6.58 percent  (1s)
 OK    in_gsec_2y                 2026-12-01            6.84 percent  (1s)
 OK    in_gsec_5y                 2026-12-01            7.21 percent  (1s)
 OK    in_10y                     2026-12-01            7.33 percent  (1s)
 OK    in_gsec_30y                2026-12-01            7.80 percent  (1s)
-OK    us_3m                      2026-12-04            4.23 percent  (1s)
+OK    us_3m                      2026-12-04            4.23 percent  (2s)
 OK    us_2y                      2026-12-07            4.79 percent  (0s)
 OK    us_10y                     2026-12-07            5.01 percent  (0s)
 OK    us_30y                     2026-12-07            5.37 percent  (0s)
 OK    us_10y_real                2026-12-07            2.89 percent  (0s)
 OK    inr_usd                    2026-11-23           92.91 inr_per_usd  (1s)
-OK    inr_eur                    2026-12-07          100.75 inr  (6s)
-OK    us_dollar_broad            2026-12-04          124.59 index  (0s)
+OK    inr_eur                    2026-12-07          100.75 inr  (12s)
+OK    us_dollar_broad            2026-12-04          124.59 index  (1s)
 OK    brent                      2026-12-01           98.28 usd_per_barrel  (1s)
-OK    in_gold                    2026-12-07       128945.00 inr_per_10g  (1s)
+OK    in_gold                    2026-12-07       128945.00 inr_per_10g  (2s)
 OK    in_fdi_inflows             2025-01-01  40791693366.98 usd  (0s)
 OK    in_current_account_gdp     2025-01-01           -0.51 percent_of_gdp  (0s)
 OK    in_reserves_total          2025-01-01  700073798240.70 usd  (0s)
 OK    ea_ecb_deposit_rate        2026-12-07            2.50 percent  (1s)
-OK    ea_ecb_mro_rate            2026-12-07            2.65 percent  (1s)
-OK    ea_hicp                    2026-10-01          104.77 index  (0s)
+OK    ea_ecb_mro_rate            2026-12-07            2.65 percent  (2s)
+OK    ea_hicp                    2026-10-01          104.77 index  (1s)
 OK    cn_inflation               2025-01-01            0.05 percent  (0s)
-OK    ea_gdp_real                2026-07-01      2935504.80 eur_million  (2s)
-OK    in_gdp_growth_imf_proj     2031-01-01            6.81 percent  (1s)
+OK    ea_gdp_real                2026-07-01      2935504.80 eur_million  (1s)
+OK    in_gdp_growth_imf_proj     2031-01-01            6.81 percent  (0s)
 OK    us_gdp_growth_imf_proj     2031-01-01            1.75 percent  (0s)
-OK    cn_gdp_growth              2025-01-01            5.00 percent  (1s)
+OK    cn_gdp_growth              2025-01-01            5.00 percent  (0s)
 OK    cn_gdp_growth_imf_proj     2031-01-01            3.29 percent  (0s)
 OK    cn_gdp_pc                  2025-01-01        13793.21 usd  (0s)
 OK    cn_gni_pc                  2025-01-01        14230.00 usd  (0s)
@@ -134,8 +89,8 @@ OK    cn_unemployment_ilo        2025-01-01            4.62 percent  (0s)
 OK    cn_lfpr_female_ilo         2025-01-01           59.15 percent  (0s)
 OK    cn_gov_debt_gdp            2025-01-01           98.61 percent_of_gdp  (0s)
 OK    cn_gov_balance_gdp         2025-01-01           -7.87 percent_of_gdp  (0s)
-OK    de_10y                     2026-10-01            3.42 percent  (0s)
-OK    in_merch_exports           2026-10-01           49.47 usd_billion  (3s)
+OK    de_10y                     2026-10-01            3.42 percent  (1s)
+OK    in_merch_exports           2026-10-01           49.47 usd_billion  (2s)
 OK    in_merch_imports           2026-10-01           89.35 usd_billion  (0s)
 OK    in_merch_trade_balance     2026-10-01          -39.88 usd_billion  (0s)
 OK    in_services_exports        2026-10-01           40.51 usd_billion  (0s)
@@ -157,7 +112,7 @@ OK    in_interest_cr             2024-04-01      1115575.00 inr_crore  (0s)
 OK    in_interest_cr_est         2026-04-01      1403972.00 inr_crore  (0s)
 OK    in_total_expenditure_cr    2024-04-01      4652867.00 inr_crore  (0s)
 OK    in_total_expenditure_cr_est 2026-04-01      5347315.00 inr_crore  (0s)
-OK    in_cga_fiscal_deficit      2026-10-01       954370.00 inr_crore  (5s)
+OK    in_cga_fiscal_deficit      2026-10-01       954370.00 inr_crore  (6s)
 OK    in_cga_fiscal_deficit_pct_target 2026-10-01           56.30 percent  (0s)
 OK    in_cga_revenue_deficit     2026-10-01       332637.00 inr_crore  (0s)
 OK    in_cga_primary_deficit     2026-10-01       204556.00 inr_crore  (0s)
@@ -165,216 +120,54 @@ OK    in_cga_total_receipts      2026-10-01      1951045.00 inr_crore  (0s)
 OK    in_cga_total_expenditure   2026-10-01      2905415.00 inr_crore  (0s)
 OK    in_cga_capex               2026-10-01       704930.00 inr_crore  (0s)
 OK    in_cga_interest            2026-10-01       749814.00 inr_crore  (0s)
-FAIL  in_wacr                    [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_treps_rate              [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_market_repo_wavg        [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_net_liquidity           [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_sdf_amount              [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_msf_amount              [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_net_durable_liquidity   [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_m3                      [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_m3_yoy                  [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_bank_credit_yoy         [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_deposits_yoy            [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_fx_reserves             [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_fx_fca                  [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_fx_gold                 [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_current_account         [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_fdi_net                 [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_fdi_india_net           [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
-FAIL  in_fpi_net                 [RBIRelease] FetchError: GET https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx failed: HTTP 418: <html>
-<head>
-<title>Unauthorised Access </title>
-<meta name="author" content="RBIWEBSITE">
-<meta name="description" content=?Unauthorised Access>
-</head>
-<body>
-<center>
-<p>
-<font face="Arial, Helvet
+OK    in_wacr                    2026-12-07            6.06 percent  (9s)
+OK    in_treps_rate              2026-12-07            5.97 percent  (2s)
+OK    in_market_repo_wavg        2026-12-07            6.02 percent  (1s)
+OK    in_net_liquidity           2026-12-07       -48353.00 inr_crore  (1s)
+OK    in_sdf_amount              2026-12-07       134181.00 inr_crore  (1s)
+OK    in_msf_amount              2026-12-07         1564.00 inr_crore  (1s)
+OK    in_net_durable_liquidity   2026-11-15       630863.00 inr_crore  (1s)
+OK    in_m3                      2026-11-15     33644451.00 inr_crore  (2s)
+OK    in_m3_yoy                  2026-11-15           16.20 percent  (1s)
+OK    in_bank_credit_yoy         2026-11-15           19.30 percent  (1s)
+OK    in_deposits_yoy            2026-11-15           16.40 percent  (3s)
+OK    in_fx_reserves             2026-11-27       699390.00 usd_million  (1s)
+OK    in_fx_fca                  2026-11-27       585045.00 usd_million  (1s)
+OK    in_fx_gold                 2026-11-27        91191.00 usd_million  (1s)
+OK    in_current_account         2026-09-01           -7.40 usd_billion  (1s)
+OK    in_fdi_net                 2026-09-01           -4.90 usd_billion  (2s)
+OK    in_fdi_india_net           2026-09-01           -0.50 usd_billion  (1s)
+OK    in_fpi_net                 2026-09-01           -6.70 usd_billion  (2s)
 OK    jp_10y                     2026-10-01            2.75 percent  (1s)
-OK    jp_3m                      2026-09-01            1.68 percent  (0s)
-OK    jp_unemployment            2026-09-01            2.50 percent  (0s)
+OK    jp_3m                      2026-09-01            1.68 percent  (2s)
+OK    jp_unemployment            2026-09-01            2.50 percent  (1s)
 OK    jp_gdp_real                2026-07-01       599455.90 jpy_billion  (1s)
-OK    jp_gdp_growth              2025-01-01            1.16 percent  (1s)
-OK    jp_gdp_growth_imf_proj     2031-01-01            0.60 percent  (1s)
-OK    jp_inflation               2025-01-01            3.19 percent  (1s)
+OK    jp_gdp_growth              2025-01-01            1.16 percent  (0s)
+OK    jp_gdp_growth_imf_proj     2031-01-01            0.60 percent  (0s)
+OK    jp_inflation               2025-01-01            3.19 percent  (0s)
 OK    jp_gov_debt_gdp            2025-01-01          204.78 percent_of_gdp  (0s)
 OK    jp_gov_balance_gdp         2025-01-01           -0.71 percent_of_gdp  (1s)
 OK    gb_10y                     2026-10-01            5.34 percent  (1s)
-OK    gb_unemployment            2026-07-01            4.70 percent  (0s)
-OK    gb_gdp_real                2026-04-01       712545.00 gbp_million  (0s)
-OK    gb_gdp_growth_imf_proj     2031-01-01            1.43 percent  (0s)
-OK    gb_inflation               2025-01-01            3.37 percent  (1s)
-OK    gb_gov_debt_gdp            2025-01-01          102.06 percent_of_gdp  (0s)
-OK    gb_gov_balance_gdp         2025-01-01           -5.27 percent_of_gdp  (1s)
-OK    fr_10y                     2026-10-01            4.89 percent  (0s)
-OK    fr_hicp                    2026-10-01          103.87 index  (2s)
+OK    gb_unemployment            2026-07-01            4.70 percent  (1s)
+OK    gb_gdp_real                2026-04-01       712545.00 gbp_million  (1s)
+OK    gb_gdp_growth_imf_proj     2031-01-01            1.43 percent  (1s)
+OK    gb_inflation               2025-01-01            3.37 percent  (0s)
+OK    gb_gov_debt_gdp            2025-01-01          102.06 percent_of_gdp  (1s)
+OK    gb_gov_balance_gdp         2025-01-01           -5.27 percent_of_gdp  (0s)
+OK    fr_10y                     2026-10-01            4.89 percent  (2s)
+OK    fr_hicp                    2026-10-01          103.87 index  (1s)
 OK    fr_unemployment            2026-09-01            8.50 percent  (1s)
-OK    fr_gdp_real                2026-07-01       596264.30 eur_million  (0s)
-OK    fr_gdp_growth_imf_proj     2031-01-01            1.09 percent  (1s)
-OK    fr_gov_debt_gdp            2025-01-01          115.53 percent_of_gdp  (1s)
+OK    fr_gdp_real                2026-07-01       596264.30 eur_million  (1s)
+OK    fr_gdp_growth_imf_proj     2031-01-01            1.09 percent  (0s)
+OK    fr_gov_debt_gdp            2025-01-01          115.53 percent_of_gdp  (0s)
 OK    fr_gov_balance_gdp         2025-01-01           -5.06 percent_of_gdp  (0s)
 OK    de_hicp                    2026-10-01          103.84 index  (1s)
 OK    de_unemployment            2026-09-01            4.10 percent  (1s)
 OK    de_gdp_real                2026-07-01       784481.70 eur_million  (1s)
-OK    de_gdp_growth_imf_proj     2031-01-01            0.61 percent  (1s)
+OK    de_gdp_growth_imf_proj     2031-01-01            0.61 percent  (0s)
 OK    de_gov_debt_gdp            2025-01-01           62.66 percent_of_gdp  (0s)
 OK    de_gov_balance_gdp         2025-01-01           -2.92 percent_of_gdp  (1s)
-OK    in_core_overall_yoy        2026-10-01           10.90 percent  (3s)
+OK    in_core_overall_yoy        2026-10-01           10.90 percent  (4s)
 OK    in_core_coal_yoy           2026-10-01           23.10 percent  (0s)
 OK    in_core_crude_oil_yoy      2026-10-01           -4.10 percent  (0s)
 OK    in_core_natural_gas_yoy    2026-10-01           -7.60 percent  (0s)
@@ -384,23 +177,23 @@ OK    in_core_steel_yoy          2026-10-01            7.30 percent  (0s)
 OK    in_core_cement_yoy         2026-10-01           15.40 percent  (0s)
 OK    in_core_electricity_yoy    2026-10-01           21.60 percent  (0s)
 OK    in_core_iron_ore_yoy       2026-10-01           26.40 percent  (0s)
-OK    in_iip_general_yoy         2026-10-01           13.20 percent  (11s)
-OK    in_iip_mining_yoy          2026-10-01           -0.60 percent  (33s)
-OK    in_iip_manufacturing_yoy   2026-10-01           14.30 percent  (184s)
-OK    in_iip_electricity_yoy     2026-10-01           21.00 percent  (41s)
-OK    in_iip_primary_yoy         2026-10-01            8.00 percent  (9s)
-OK    in_iip_capital_yoy         2026-10-01           22.50 percent  (9s)
-OK    in_iip_intermediate_yoy    2026-10-01           15.40 percent  (9s)
-OK    in_iip_infra_yoy           2026-10-01           10.20 percent  (9s)
-OK    in_iip_cons_durables_yoy   2026-10-01           21.40 percent  (9s)
-OK    in_iip_cons_nondurables_yoy 2026-10-01           11.40 percent  (9s)
-OK    in_credit_non_food_yoy     2026-10-01           19.30 percent  (12s)
+OK    in_iip_general_yoy         2026-10-01           13.20 percent  (12s)
+OK    in_iip_mining_yoy          2026-10-01           -0.60 percent  (35s)
+OK    in_iip_manufacturing_yoy   2026-10-01           14.30 percent  (183s)
+OK    in_iip_electricity_yoy     2026-10-01           21.00 percent  (38s)
+OK    in_iip_primary_yoy         2026-10-01            8.00 percent  (8s)
+OK    in_iip_capital_yoy         2026-10-01           22.50 percent  (8s)
+OK    in_iip_intermediate_yoy    2026-10-01           15.40 percent  (8s)
+OK    in_iip_infra_yoy           2026-10-01           10.20 percent  (8s)
+OK    in_iip_cons_durables_yoy   2026-10-01           21.40 percent  (8s)
+OK    in_iip_cons_nondurables_yoy 2026-10-01           11.40 percent  (8s)
+OK    in_credit_non_food_yoy     2026-10-01           19.30 percent  (14s)
 OK    in_credit_agriculture_yoy  2026-10-01           17.60 percent  (0s)
 OK    in_credit_industry_yoy     2026-10-01           18.10 percent  (0s)
 OK    in_credit_services_yoy     2026-10-01           24.30 percent  (0s)
 OK    in_credit_personal_yoy     2026-10-01           15.10 percent  (0s)
 
-170 fetched, 23 failed, 0 not built yet
+193 fetched, 0 failed, 0 not built yet
 QUALITY WARN  us_federal_debt_gdp        stale     latest observation 2026-04-01 is 251 days old (limit 250)
 QUALITY WARN  in_mibor_overnight         jumps     2 unusual move(s) in the last year; largest -1.74 on 2026-04-02 (robust z = -39.1)
 QUALITY WARN  in_market_repo_rate        jumps     2 unusual move(s) in the last year; largest -2.1 on 2026-04-02 (robust z = -28.3)
