@@ -8,8 +8,10 @@ Run:  streamlit run app/app.py
 A country selector drives the page: India, United States, Euro area, China, Japan, United Kingdom, France, Germany.
 Charts and cards skip series that are missing, so a failed fetch never breaks the page.
 """
+import json
 import re
 import sys
+import zlib
 from datetime import date, timedelta, timezone
 from pathlib import Path
 
@@ -242,6 +244,9 @@ section[data-testid="stSidebar"] .stButton button:hover{{background:rgba(255,255
   border-radius:10px;padding:.55rem .8rem;box-shadow:0 1px 2px rgba(15,23,42,.04)}}
 .bmeta svg{{width:20px;height:20px;stroke:{BLUE};flex:none}}
 .bsnap{{color:{MUTED};font-size:.8rem;margin:-.3rem 0 .9rem}}
+.mk-sub{{color:{MUTED};font-size:.85rem;margin:-.35rem 0 .6rem}}
+.mk-fail{{color:{MUTED};font-size:.9rem;padding:1rem 0}}
+.mk-ins{{color:{NAVY};font-size:.95rem;line-height:1.55;margin:.1rem 0 .4rem}}
 .bnotes{{color:{MUTED};font-size:.8rem;line-height:1.5;margin:.6rem 0}}
 div[class*="st-key-bsec_"] p,div[class*="st-key-bsec_"] li,.st-key-bkey p,.st-key-bkey li{{font-size:.93rem;line-height:1.6}}
 div[class*="st-key-bsec_"] h3{{font-size:1rem !important;color:{NAVY}}}
@@ -621,12 +626,14 @@ def the(c: str) -> str:
 COUNTRY_CODE = {"India": "IN", "United States": "US", "Euro area": "EA", "China": "CN", "Japan": "JP", "United Kingdom": "GB",
                 "France": "FR", "Germany": "DE"}
 PAGES = {":material/newspaper: Daily briefing": "Daily briefing", ":material/home: Overview": "Overview",
+         ":material/show_chart: Markets": "Markets",
          ":material/grid_view: Sector Watch": "Sector Watch", ":material/public: Countries": "Countries",
          ":material/bar_chart: Indicators": "Indicators", ":material/compare_arrows: Compare": "Compare"}
 # Data sources is not in the menu (owner's request, 26 Nov 2026): a small link on the Compare page opens it.
 st.session_state.setdefault("page", ":material/newspaper: Daily briefing")  # the site opens on today's briefing
 st.session_state.setdefault("sources_open", False)
 st.session_state.setdefault("country_pick", "India")
+st.session_state.setdefault("range", list(RANGES)[1])
 st.session_state.setdefault("compare_set", list(COUNTRY_LIST))
 
 
@@ -682,14 +689,22 @@ with t1:
                 f'your daily edge on markets and the economy</span><span class="tb-dev">Developed by '
                 f'<a href="{LINKEDIN_URL}" target="_blank" rel="noopener">{LINKEDIN_SVG}Suchit Ashar</a></span></div>',
                 unsafe_allow_html=True)
-with t2:
-    country = st.selectbox("Country", COUNTRY_LIST, key="country_pick", label_visibility="collapsed")
-with t3:
-    this_year = date.today().year
-    span = st.selectbox("Range", list(RANGES), index=1, label_visibility="collapsed", key="range",
-                        format_func=lambda k: f"{this_year - RANGES[k] // 365}–{str(this_year)[2:]}" if RANGES[k] else "All years")
-with t4:
-    st.markdown(f'<div class="tb-upd">⟳ {upd_txt}</div>', unsafe_allow_html=True)
+if page == "Markets":
+    # Markets has its own India / United States picker, no date range, and no figures of ours, so the country and range
+    # selectors and the "Last updated" stamp are not drawn there. Streamlit forgets a widget's value once the widget is
+    # not drawn, so the two choices are written back to keep them for the other pages.
+    for _k in ("country_pick", "range"):
+        st.session_state[_k] = st.session_state[_k]
+    country, span = st.session_state["country_pick"], st.session_state["range"]
+else:
+    with t2:
+        country = st.selectbox("Country", COUNTRY_LIST, key="country_pick", label_visibility="collapsed")
+    with t3:
+        this_year = date.today().year
+        span = st.selectbox("Range", list(RANGES), label_visibility="collapsed", key="range",
+                            format_func=lambda k: f"{this_year - RANGES[k] // 365}–{str(this_year)[2:]}" if RANGES[k] else "All years")
+    with t4:
+        st.markdown(f'<div class="tb-upd">⟳ {upd_txt}</div>', unsafe_allow_html=True)
 DAYS = RANGES[span]
 
 
@@ -1688,25 +1703,50 @@ def compare_page():
 
 
 # ======================= daily briefing =======================
-# Written each morning (08:40 IST) by the owner's scheduled AI task (ChatGPT since 2026-11-22) and pushed to the `claude/briefings`
+# Written each morning (09:30 IST since 9 Dec 2026; 08:40 before) by the owner's scheduled AI task (ChatGPT since 2026-11-22) and pushed to the `claude/briefings`
 # branch as briefings/YYYY-MM-DD.md plus briefings/index.json. The site reads them straight from
 # GitHub, so new briefings appear without a redeploy. A local briefings/ folder is used as fallback.
 BRIEF_RAW = "https://raw.githubusercontent.com/suchit-ashar/macrolens/refs/heads/claude/briefings/briefings/"
 BRIEF_LOCAL = Path(__file__).resolve().parent.parent / "briefings"
 
 
+class _BriefingFetchError(Exception):
+    """Raised inside the cached fetchers so a failed fetch is not cached (st.cache_data keeps only returned values)."""
+
+
 @st.cache_data(ttl=900, show_spinner=False)
-def briefing_index() -> list[dict]:
-    import json
+def _remote_briefing_index() -> list[dict]:
     import requests
     try:
-        r = requests.get(BRIEF_RAW + "index.json", timeout=15)
+        r = requests.get(BRIEF_RAW + "index.json", timeout=8)
         if r.status_code == 200:
             items = r.json()
             if isinstance(items, list):
                 return sorted([i for i in items if isinstance(i, dict) and i.get("date")],
                               key=lambda i: i["date"], reverse=True)
     except (requests.RequestException, ValueError):
+        pass
+    raise _BriefingFetchError
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def _remote_briefing_text(file: str) -> str:
+    import requests
+    try:
+        r = requests.get(BRIEF_RAW + file, timeout=8)
+        if r.status_code == 200:
+            return r.content.decode("utf-8-sig", errors="replace")
+    except requests.RequestException:
+        pass
+    raise _BriefingFetchError
+
+
+def briefing_index() -> list[dict]:
+    """The briefing list from GitHub (cached 15 min when the fetch works; a failure is retried on the next visit)."""
+    import json
+    try:
+        return _remote_briefing_index()
+    except _BriefingFetchError:
         pass
     if BRIEF_LOCAL.exists():  # fallback: local folder (development, or before the first run)
         idx = BRIEF_LOCAL / "index.json"
@@ -1720,16 +1760,12 @@ def briefing_index() -> list[dict]:
     return []
 
 
-@st.cache_data(ttl=900, show_spinner=False)
 def briefing_text(file: str) -> str | None:
-    import requests
     if not file or "/" in file or "\\" in file or not file.endswith(".md"):
         return None
     try:
-        r = requests.get(BRIEF_RAW + file, timeout=15)
-        if r.status_code == 200:
-            return r.content.decode("utf-8-sig", errors="replace")
-    except requests.RequestException:
+        return _remote_briefing_text(file)
+    except _BriefingFetchError:
         pass
     p = BRIEF_LOCAL / file
     return p.read_text(encoding="utf-8-sig") if p.exists() else None
@@ -1745,7 +1781,7 @@ def briefing_card():
     with st.container(border=True):
         a, b = st.columns([5, 1])
         a.markdown(f'<h3 style="margin:0;color:{NAVY};font-size:1.25rem">📰 Today\'s market briefing</h3>'
-                   f'<div style="color:{MUTED};font-size:.85rem">{latest["date"]} · AI-generated at 08:40 IST</div>',
+                   f'<div style="color:{MUTED};font-size:.85rem">{latest["date"]} · AI-generated at 09:30 IST</div>',
                    unsafe_allow_html=True)
         b.button("Read briefing", on_click=go_to, args=("Daily briefing",), width="stretch")
         if latest.get("summary"):
@@ -1773,6 +1809,23 @@ def market_table(title: str, icon_html: str, sub: str, rows: list[list[str]], no
     return (f'<div class="bcard"><div class="bh">{icon_html}{title}{sub_html}</div>'
             f'<table class="bt"><tr><th>Index</th><th class="r">Close</th><th class="r">Change</th></tr>{body}</table>'
             + (f'<div class="bnote">{bf.md_inline(note)}</div>' if note else "") + '</div>')
+
+
+def rupee_quote_box():
+    """TradingView's market quote for the rupee, in its own box below our official cards (latest briefing only).
+
+    The rupee card above is the US Federal Reserve's official rate, which is published with a lag of days. This box
+    shows ICE Data Services' indicative market quote through TradingView's widget. Legal review (6 Dec 2026): keep it
+    visibly separate from our own cards, keep TradingView's branding, label it as indicative and as not the reference
+    rate, and never copy its figure into our text.
+    """
+    with st.container(border=True, key="brief_rupee_quote"):
+        a, b = st.columns([1, 1.6], vertical_alignment="center")
+        a.markdown(f'<div class="bh">{svg("fx")}Rupee: market quote</div>'
+                   '<div class="mk-sub" style="margin:0">Indicative quote by TradingView (ICE). Not the RBI or FBIL '
+                   'reference rate.</div>', unsafe_allow_html=True)
+        with b:
+            tv_widget("embed-widget-single-quote.js", {"symbol": "FX_IDC:USDINR"}, 126)
 
 
 def brent_card(b: "bf.Briefing", briefing_day: str) -> str:
@@ -1882,11 +1935,11 @@ def drivers_html(rows: list[tuple[str, str]]) -> str:
 
 def briefing_page():
     st.markdown('<div class="ov-h"><h1>Daily Market <span>Briefing</span></h1></div>'
-                '<div class="ov-sub">Global and Indian markets, every morning before the Indian open.</div>',
+                '<div class="ov-sub">Global and Indian markets, every morning.</div>',
                 unsafe_allow_html=True)
     idx = briefing_index()
     if not idx:
-        st.info("The first briefing will appear after the next 08:40 IST run.")
+        st.info("Today's briefing is not available yet. Please check back later.")
         return
     dates = [i["date"] for i in idx]
     c1, c2 = st.columns([1.25, 3], vertical_alignment="bottom")
@@ -1918,6 +1971,8 @@ def briefing_page():
              kpi("fx", "Rupee", "₹ per US$ (US Federal Reserve)", "inr_usd", how="pct", good="down",
                  signal=sg.local_currency(get("inr_usd"))),
              kpi("gold", "Gold (24K)", "₹ per 10 g, IBJA closing rate", "in_gold", how="pct")])
+    if pick == dates[0]:
+        rupee_quote_box()
     st.markdown('<div class="bsnap">The briefing below is written by AI.</div>', unsafe_allow_html=True)
 
     execsum = b.take("executive summary")
@@ -2242,6 +2297,267 @@ def tracker_page():
         tracker_section(sec)
 
 
+# ======================= markets =======================
+# MacroLens never fetches or stores the market figures on this page. Each block is one of TradingView's free embeddable
+# widgets, shown in its own frame with TradingView's logo and credit link left in place (their terms require both).
+# Rules from the legal review of 5 Dec 2026: no forex or CFD broker price feeds; exchange-traded funds are labelled as
+# funds, not as the index they track; no technical-analysis, broker-rating, ideas or screener widgets; and no figure is
+# ever copied out of a widget into our own text, tables or data. NSE symbols do not work in these widgets (NSE's licence).
+MAP_URL = "./app/static/worldmap.webp"  # dotted flat world map, drawn by tools/make_worldmap.py from Natural Earth land
+TV_BASE = "https://s3.tradingview.com/external-embedding/"
+TV_COMMON = {"colorTheme": "light", "locale": "en", "isTransparent": False, "width": "100%"}
+_TV_HEAT = {"exchanges": [], "grouping": "sector", "blockSize": "market_cap_basic", "blockColor": "change", "symbolUrl": "",
+            "hasTopBar": False, "isDataSetEnabled": False, "isZoomEnabled": False, "hasSymbolTooltip": True}
+_TV_CHART = {"chartOnly": False, "autosize": False, "showVolume": False, "chartType": "area", "scalePosition": "right",
+             "scaleMode": "Normal", "fontFamily": "Inter, sans-serif", "noTimeScale": False, "valuesTracking": "1",
+             "changeMode": "price-and-percent", "dateRanges": ["1m|30", "3m|60", "12m|1D", "60m|1W", "all|1M"]}
+_TV_LIST = {"dateRange": "1M", "showChart": False, "showSymbolLogo": True, "showFloatingTooltip": False}
+
+
+def _tv_quotes(groups: list[tuple[str, list[tuple[str, str]]]]) -> dict:
+    return {"showSymbolLogo": True, "symbolsGroups": [
+        {"name": g, "symbols": [{"name": s, "displayName": d} for s, d in rows]} for g, rows in groups]}
+
+
+# The Global calendar view: major economies, medium- and high-importance events only (so a central-bank decision such
+# as the US Fed's shows, without hundreds of minor releases). India is included; its low-importance releases are in the
+# India view.
+GLOBAL_CALENDAR = {"importanceFilter": "0,1", "countryFilter": "in,us,eu,cn,jp,gb"}
+GLOBAL_CALENDAR_SUB = ("Major releases and central-bank decisions: India, the United States, the euro area, China, "
+                       "Japan and the United Kingdom.")
+
+# Each section: (menu label, icon, heading, one-line description, TradingView script, its settings, height in px).
+# Settings with "_views" offer a small India / Global style switch: (label, description, settings) for each view.
+MARKETS = {
+    "India": {
+        "sub": "Indian indices, sectors and movers. BSE data is end of day.",
+        "side": ("Key indices", "End of day.", "embed-widget-market-overview.js",
+                 {**_TV_LIST, "tabs": [{"title": "BSE", "symbols": [
+                     {"s": "BSE:SENSEX", "d": "Sensex"}, {"s": "BSE:BSE100", "d": "BSE 100"},
+                     {"s": "BSE:BSE500", "d": "BSE 500"}]}]}, 300),
+        "sections": [
+            (":material/grid_view: Heatmap", "layers", "Market heatmap",
+             "Sensex companies by sector. Box size is market value; colour is the day's move.",
+             "embed-widget-stock-heatmap.js", {**_TV_HEAT, "dataSource": "SENSEX"}, 560),
+            (":material/bar_chart: Sector performance", "gdp", "Sector performance",
+             "BSE sector indices. End-of-day index levels.",
+             "embed-widget-market-quotes.js", _tv_quotes([("India sectors (BSE)", [
+                 ("BSE:IT", "IT"), ("BSE:TECK", "Tech, media and telecom"), ("BSE:AUTO", "Auto"),
+                 ("BSE:HC", "Healthcare"), ("BSE:FMCG", "FMCG"), ("BSE:METAL", "Metal"), ("BSE:OILGAS", "Oil and gas"),
+                 ("BSE:POWER", "Power"), ("BSE:REALTY", "Realty"), ("BSE:CG", "Capital goods"),
+                 ("BSE:CD", "Consumer durables")])]), 520),
+            (":material/show_chart: Market overview", "yield", "Market overview",
+             "Sensex, BSE 100 and BSE 500, with a chart and time ranges.",
+             "embed-widget-symbol-overview.js", {**_TV_CHART, "symbols": [
+                 ["Sensex", "BSE:SENSEX|1M"], ["BSE 100", "BSE:BSE100|1M"], ["BSE 500", "BSE:BSE500|1M"]]}, 480),
+            (":material/swap_vert: Movers", "flow", "Movers", "Most active, gainers and losers on the BSE.",
+             "embed-widget-hotlists.js", {**_TV_LIST, "exchange": "BSE"}, 430),
+            (":material/currency_rupee: Rupee and commodities", "fx", "Rupee and commodities",
+             "Major currencies against the rupee, plus gold, silver and Brent crude.",
+             "embed-widget-market-quotes.js", _tv_quotes([
+                 ("Rupee", [("FX_IDC:USDINR", "₹ per US$"), ("FX_IDC:EURINR", "₹ per €"),
+                            ("FX_IDC:GBPINR", "₹ per £"), ("FX_IDC:JPYINR", "₹ per ¥")]),
+                 ("Commodities", [("FX_IDC:XAUUSD", "Gold (US$ per ounce)"), ("FX_IDC:XAGUSD", "Silver (US$ per ounce)"),
+                                  ("FX_IDC:USDBRO", "Brent (US$ per barrel)")])]), 430),
+            (":material/calendar_month: Calendar", "calendar", "Economic calendar", "Upcoming Indian data releases.",
+             "embed-widget-events.js", {"_views": [("India", "Upcoming Indian data releases.",
+                                                    {"importanceFilter": "-1,0,1", "countryFilter": "in"}),
+                                                   ("Global", GLOBAL_CALENDAR_SUB, GLOBAL_CALENDAR)]}, 560),
+        ]},
+    "United States": {
+        "sub": "Index-tracking funds, sectors and movers from US exchanges. Delayed data.",
+        "side": ("Index-tracking funds", "Fund prices, not index levels. Delayed.", "embed-widget-market-overview.js",
+                 {**_TV_LIST, "tabs": [{"title": "ETFs", "symbols": [
+                     {"s": "AMEX:SPY", "d": "S&P 500 fund"}, {"s": "NASDAQ:QQQ", "d": "Nasdaq 100 fund"},
+                     {"s": "AMEX:DIA", "d": "Dow Jones (DJIA) fund"}]}]}, 300),
+        "sections": [
+            (":material/grid_view: Heatmap", "layers", "Market heatmap",
+             "S&P 500 companies by sector. Box size is market value; colour is the day's move. Delayed data.",
+             "embed-widget-stock-heatmap.js", {**_TV_HEAT, "dataSource": "SPX500"}, 560),
+            (":material/bar_chart: Sector performance", "gdp", "Sector performance",
+             "The 11 US sectors, shown through sector funds (ETFs). Delayed data.",
+             "embed-widget-market-quotes.js", _tv_quotes([("US sectors (sector ETFs)", [
+                 ("AMEX:XLK", "Technology"), ("AMEX:XLF", "Financials"), ("AMEX:XLV", "Healthcare"),
+                 ("AMEX:XLY", "Consumer discretionary"), ("AMEX:XLP", "Consumer staples"),
+                 ("AMEX:XLE", "Energy"), ("AMEX:XLI", "Industrials"), ("AMEX:XLB", "Materials"),
+                 ("AMEX:XLU", "Utilities"), ("AMEX:XLRE", "Real estate"),
+                 ("AMEX:XLC", "Communication services")])]), 520),
+            (":material/show_chart: Market overview", "yield", "Market overview",
+             "Index-tracking funds (ETFs), with a chart and time ranges. These are fund prices, not index levels.",
+             "embed-widget-symbol-overview.js", {**_TV_CHART, "symbols": [
+                 ["SPY (tracks the S&P 500)", "AMEX:SPY|1M"], ["QQQ (tracks the Nasdaq 100)", "NASDAQ:QQQ|1M"],
+                 ["DIA (tracks the Dow Jones Industrial Average)", "AMEX:DIA|1M"], ["IWM (tracks the Russell 2000)", "AMEX:IWM|1M"]]}, 480),
+            (":material/swap_vert: Movers", "flow", "Movers", "Most active, gainers and losers among US stocks.",
+             "embed-widget-hotlists.js", {**_TV_LIST, "exchange": "US"}, 430),
+            (":material/calendar_month: Calendar", "calendar", "Economic calendar", "Upcoming US data releases.",
+             "embed-widget-events.js", {"_views": [("United States", "Upcoming US data releases.",
+                                                    {"importanceFilter": "0,1", "countryFilter": "us"}),
+                                                   ("Global", GLOBAL_CALENDAR_SUB, GLOBAL_CALENDAR)]}, 560),
+        ]},
+}
+
+
+def tv_widget(script: str, config: dict, height: int):
+    """One TradingView widget, using TradingView's standard embed markup with its credit link.
+
+    The markup goes straight into the page (st.html), not into components.html: that frame has no web address
+    (about:srcdoc), and TradingView's widgets draw nothing when the embedding page is not an http(s) page.
+    """
+    cfg = json.dumps({**TV_COMMON, **config, "height": height})
+    uid = f"tv{zlib.crc32((script + cfg).encode('utf-8')):08x}"
+    st.html(f"""<div id="{uid}" class="tradingview-widget-container" style="width:100%;min-height:{height}px">
+<div class="tradingview-widget-container__widget"></div>
+<div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Track all markets on TradingView</span></a></div>
+</div>
+<script>
+// TradingView's embed script reads its settings from its own tag. Streamlit drops the text inside a script tag that
+// has a src, so the tag is built here, exactly as TradingView's embed code writes it. Now and then the script loads
+// but never draws, so check after 10 seconds and load it again, at most twice. After the third try, a short note is
+// shown; it is removed if the widget draws after all.
+(function () {{
+  var tries = 0;
+  function load() {{
+    var box = document.getElementById("{uid}");
+    if (!box || box.querySelector("iframe")) return;
+    if (tries >= 3) {{
+      if (!box.querySelector(".mk-fail")) {{
+        var note = document.createElement("div");
+        note.className = "mk-fail";
+        note.textContent = "Market data could not be loaded. Please reload the page.";
+        box.insertBefore(note, box.firstChild);
+        var watch = new MutationObserver(function () {{
+          if (box.querySelector("iframe")) {{ note.remove(); watch.disconnect(); }}
+        }});
+        watch.observe(box, {{childList: true, subtree: true}});
+      }}
+      return;
+    }}
+    tries += 1;
+    var old = box.querySelector("script"), s = document.createElement("script");
+    s.type = "text/javascript"; s.async = true; s.src = "{TV_BASE}{script}"; s.text = {json.dumps(cfg)};
+    if (old) old.remove();
+    box.appendChild(s);
+    setTimeout(load, 10000);
+  }}
+  load();
+}})();
+</script>""", unsafe_allow_javascript=True)
+
+
+def markets_page():
+    # A second click on a selected button clears a segmented control. The last valid choice is kept under its own
+    # name and written back, so a button never ends up with nothing selected and the page never jumps country.
+    last = st.session_state.get("mkt_country_last")
+    if last not in MARKETS:
+        last = country if country in MARKETS else "India"
+    if st.session_state.get("mkt_country") not in MARKETS:
+        st.session_state["mkt_country"] = last
+    c = st.session_state["mkt_country_last"] = st.session_state["mkt_country"]
+    m = MARKETS[c]
+    wash = "linear-gradient(180deg,#EDF3FC 0,#F7FAFE 360px,#FFFFFF 640px)"
+    st.markdown(f"""<style>
+      [data-testid="stMain"]{{background:url("{MAP_URL}") no-repeat right -30px top 6px / 760px auto,{wash};
+        background-attachment:local,local}}
+      @media (max-width:900px){{[data-testid="stMain"]{{background:linear-gradient(rgba(240,245,253,.6),rgba(240,245,253,.6))
+        no-repeat 0 0 / 100% 300px,url("{MAP_URL}") no-repeat right -60px top 50px / 460px auto,{wash};
+        background-attachment:local,local,local}}}}
+      [data-testid="stMain"] [data-testid="stButtonGroup"] button[aria-checked="true"],
+      [data-testid="stMain"] [data-testid="stButtonGroup"] button[aria-pressed="true"]{{background:{BLUE} !important;
+        border-color:{BLUE} !important}}
+      [data-testid="stMain"] [data-testid="stButtonGroup"] button[aria-checked="true"] *,
+      [data-testid="stMain"] [data-testid="stButtonGroup"] button[aria-pressed="true"] *{{color:#FFFFFF !important}}
+      @media (max-width:1100px){{.st-key-mkt_cols [data-testid="stHorizontalBlock"]{{flex-wrap:wrap}}
+        .st-key-mkt_cols [data-testid="stColumn"]{{min-width:100%;flex:1 1 100%}}}}
+      .mk-note{{color:{MUTED};font-size:.8rem;line-height:1.5;margin:.6rem 0 0}}
+    </style>""", unsafe_allow_html=True)
+    head, pick = st.columns([3, 1.3], vertical_alignment="bottom")
+    head.markdown(f'<div class="ov-h"><img src="https://flagcdn.com/w80/{FLAGS[c]}.png" alt=""><h1>{c} | <span>Markets'
+                  f'</span></h1></div><div class="ov-sub">{html_escape(m["sub"])}</div>', unsafe_allow_html=True)
+    pick.segmented_control("Market", list(MARKETS), key="mkt_country", label_visibility="collapsed")
+    # One section choice for both countries, so "Movers" stays "Movers" when the country changes. A section the other
+    # country does not have (Rupee and commodities) falls back to the first one.
+    labels = [s[0] for s in m["sections"]]
+    if st.session_state.get("mkt_section") not in labels:
+        kept = st.session_state.get("mkt_section_last")
+        st.session_state["mkt_section"] = kept if kept in labels else labels[0]
+    chosen = st.session_state["mkt_section_last"] = st.session_state["mkt_section"]
+    st.segmented_control("Section", labels, key="mkt_section", label_visibility="collapsed")
+    _, icon, title, sub, script, config, height = next(s for s in m["sections"] if s[0] == chosen)
+    with st.container(key="mkt_cols"):
+        main, side = st.columns([1.9, 1])
+    with main, st.container(border=True, key="mkt_main"):
+        views = config.get("_views")
+        if views:
+            # One view choice for both countries: "Global" stays "Global" when the country changes; the home view
+            # ("India" / "United States") follows the country. Also covers a second click on the selected button.
+            names, vkey = [v[0] for v in views], "mkt_view"
+            if st.session_state.get(vkey) not in names:
+                st.session_state[vkey] = "Global" if st.session_state.get(vkey + "_last") == "Global" else names[0]
+            view = st.session_state[vkey + "_last"] = st.session_state[vkey]
+            _, sub, config = next(v for v in views if v[0] == view)
+        st.markdown(f'<div class="bh">{svg(icon)}{html_escape(title)}</div><div class="mk-sub">{html_escape(sub)}</div>',
+                    unsafe_allow_html=True)
+        if views:
+            st.segmented_control("Calendar view", names, key=vkey, label_visibility="collapsed")
+        tv_widget(script, config, height)
+    s_title, s_sub, s_script, s_config, s_height = m["side"]
+    with side, st.container(border=True, key="mkt_side"):
+        st.markdown(f'<div class="bh">{svg("yield")}{html_escape(s_title)}</div><div class="mk-sub">{html_escape(s_sub)}</div>',
+                    unsafe_allow_html=True)
+        tv_widget(s_script, s_config, s_height)
+    with side:
+        markets_insight_card()
+    st.markdown('<div class="mk-note">Market data from TradingView.</div>', unsafe_allow_html=True)
+
+
+# Legal review (6 Dec 2026): the Market insights card may only describe what happened. Text containing any of these
+# words or phrases is not shown, and the card then just links to the briefing:
+#   advice and words of merit; forward-looking words (forecasts); cause-and-effect market claims.
+INSIGHT_BLOCKED = re.compile(
+    r"\b(buy|buying opportunit\w*|sell|hold|target\w*|opportunit\w*|strong\w*|strength\w*|robust|boost\w*|rall\w*|"
+    r"should|must|outperform\w*|underperform\w*|attractive|bullish|bearish|upside|downside|recommend\w*|accumulat\w*|"
+    r"avoid|multibagger\w*|undervalued|overvalued|cheap|expensive|support\w*|drive\w*|driving|because|"
+    r"indicat\w*|point\w* to|likely|unlikely|expect\w*|will|set to|poised|outlook|forecast\w*|could|might|"
+    r"ahead of|open\w* (higher|lower)|positive open|negative open|due to|led by|amid|on the back of|thanks to|"
+    r"push\w*|weigh\w*|lift\w*|drag\w*|fuel\w*|spark\w*|trigger\w*|on hopes?|on fears?|"
+    r"as|after|following|hit by|help\w*|pressure|can|would|anticipat\w*|next week)\b", re.I)
+# "may" the verb, in either case, but not the month ("12 May", "May 2026", "for May", "in May", "of May", "since May").
+INSIGHT_BLOCKED_MAY = re.compile(r"\b[Mm]ay\b(?<!\d [Mm]ay)(?<!for May)(?<!in May)(?<!of May)(?<!since May)(?!\s+\d)")
+
+
+def insight_summary(text: str) -> str | None:
+    """The first clause of the briefing's summary (up to the first ";") if it passes the word filter, else None."""
+    text = (text or "").strip().split(";")[0].strip().rstrip(",:;—- ").strip()
+    if not text or INSIGHT_BLOCKED.search(text) or INSIGHT_BLOCKED_MAY.search(text):
+        return None
+    return text if text.endswith((".", "!", "?")) else text + "."
+
+
+def markets_insight_card():
+    """Market insights: the latest Daily briefing's own one-line summary, with a link to the full briefing.
+
+    The text is the briefing's published summary, unchanged (it is already on the site), shown only if it passes the
+    word filter above. Nothing here is drawn from TradingView's widgets. With no briefing, the card is not shown.
+    """
+    idx = briefing_index()
+    if not idx:
+        return
+    latest = idx[0]
+    try:
+        ts = pd.Timestamp(latest["date"])
+        day = f"{ts.day} {ts:%b %Y}"
+    except (ValueError, TypeError):
+        day = str(latest.get("date", ""))
+    summary = insight_summary(latest.get("summary", ""))
+    body = (f'<div class="mk-ins">{html_escape(summary)}</div>' if summary
+            else '<div class="mk-ins">Read the latest briefing.</div>')
+    with st.container(border=True, key="mkt_insight"):
+        st.markdown(f'<div class="bh">{svg("bulb")}Market insights</div>'
+                    f'<div class="mk-sub">From the latest AI-written briefing, {html_escape(day)}.</div>{body}',
+                    unsafe_allow_html=True)
+        st.button("Read more →", key="mkt_read_more", on_click=go_to, args=("Daily briefing",), type="secondary")
+
+
 def data_sources_page():
     st.button("← Back to Compare", type="tertiary", key="close_sources", on_click=back_to_compare)
     st.markdown(f'<div class="ov-h"><h1>Data sources</h1></div>', unsafe_allow_html=True)
@@ -2271,6 +2587,8 @@ if page == "Overview":
     briefing_card()
 elif page == "Daily briefing":
     briefing_page()
+elif page == "Markets":
+    markets_page()
 elif page == "Sector Watch":
     tracker_page()
 elif page == "Countries":
@@ -2284,7 +2602,8 @@ elif page == "Compare":
     compare_page()
 elif page == "Data sources":
     data_sources_page()
-st.caption("Data from the official sources linked on each chart; figures may be revised by the source.")
+if page != "Markets":  # Markets shows TradingView's widgets, not charts of official data, and carries its own note
+    st.caption("Data from the official sources linked on each chart; figures may be revised by the source.")
 st.markdown(f'<div class="site-disclaimer">Information only, not investment advice; AI-assisted.</div>'
             f'<div class="site-credit">{FRED_NOTICE}</div>'
             f'<div class="site-foot">Developed by <a href="{LINKEDIN_URL}" target="_blank" rel="noopener">'
