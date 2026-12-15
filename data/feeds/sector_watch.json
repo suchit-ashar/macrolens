@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T11:14:35+00:00",
+ "generated_at": "2026-12-15T16:48:30+00:00",
  "about": "Published official figures shown on MacroLens Sector Watch. Use only these numbers.",
  "sections": [
   {
@@ -2087,10 +2087,6 @@
      "frequency": "monthly",
      "values": [
       {
-       "period": "Oct 2025",
-       "value": 5.2
-      },
-      {
        "period": "Nov 2025",
        "value": 4.7
       },
@@ -2137,6 +2133,10 @@
       {
        "period": "Oct 2026",
        "value": 4.9
+      },
+      {
+       "period": "Nov 2026",
+       "value": 4.7
       }
      ]
     }
