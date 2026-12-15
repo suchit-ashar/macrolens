@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T06:57:43+00:00",
+ "generated_at": "2026-12-15T11:14:35+00:00",
  "about": "Published official figures shown on MacroLens Sector Watch. Use only these numbers.",
  "sections": [
   {
@@ -1538,7 +1538,7 @@
    "title": "Prices",
    "kind": "growth",
    "measure": "growth, % vs the same period a year earlier, as published",
-   "data_month": "Oct 2026",
+   "data_month": "Nov 2026",
    "rows": [
     {
      "label": "CPI inflation",
@@ -1585,6 +1585,10 @@
       {
        "period": "Oct 2026",
        "value": 6.09
+      },
+      {
+       "period": "Nov 2026",
+       "value": 6.17
       }
      ]
     },
@@ -1633,6 +1637,10 @@
       {
        "period": "Oct 2026",
        "value": 8.51
+      },
+      {
+       "period": "Nov 2026",
+       "value": 8.64
       }
      ]
     }
@@ -1770,7 +1778,7 @@
    "title": "External and jobs",
    "kind": "level",
    "measure": "values as published (US$ bn; unemployment %)",
-   "data_month": "Oct 2026",
+   "data_month": "Nov 2026 / Oct 2026",
    "rows": [
     {
      "label": "Merchandise exports",
@@ -1779,12 +1787,8 @@
      "frequency": "monthly",
      "values": [
       {
-       "period": "Oct 2025",
-       "value": 34.11
-      },
-      {
        "period": "Nov 2025",
-       "value": 38.13
+       "value": 37.85
       },
       {
        "period": "Dec 2025",
@@ -1829,6 +1833,10 @@
       {
        "period": "Oct 2026",
        "value": 49.47
+      },
+      {
+       "period": "Nov 2026",
+       "value": 42.08
       }
      ]
     },
@@ -1839,12 +1847,8 @@
      "frequency": "monthly",
      "values": [
       {
-       "period": "Oct 2025",
-       "value": 76.69
-      },
-      {
        "period": "Nov 2025",
-       "value": 62.66
+       "value": 62.97
       },
       {
        "period": "Dec 2025",
@@ -1889,6 +1893,10 @@
       {
        "period": "Oct 2026",
        "value": 89.35
+      },
+      {
+       "period": "Nov 2026",
+       "value": 91.71
       }
      ]
     },
