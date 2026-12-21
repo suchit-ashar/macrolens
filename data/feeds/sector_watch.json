@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T16:48:30+00:00",
+ "generated_at": "2026-12-21T21:58:26+00:00",
  "about": "Published official figures shown on MacroLens Sector Watch. Use only these numbers.",
  "sections": [
   {
@@ -314,7 +314,7 @@
    "title": "Industry output",
    "kind": "growth",
    "measure": "growth, % vs the same period a year earlier, as published",
-   "data_month": "Oct 2026",
+   "data_month": "Nov 2026",
    "rows": [
     {
      "label": "All core industries",
@@ -322,10 +322,6 @@
      "unit": "percent",
      "frequency": "monthly",
      "values": [
-      {
-       "period": "Oct 2025",
-       "value": 0.8
-      },
       {
        "period": "Nov 2025",
        "value": 3.5
@@ -372,7 +368,11 @@
       },
       {
        "period": "Oct 2026",
-       "value": 10.9
+       "value": 11.6
+      },
+      {
+       "period": "Nov 2026",
+       "value": 4.5
       }
      ]
     },
@@ -382,10 +382,6 @@
      "unit": "percent",
      "frequency": "monthly",
      "values": [
-      {
-       "period": "Oct 2025",
-       "value": -8.4
-      },
       {
        "period": "Nov 2025",
        "value": 2.2
@@ -433,6 +429,10 @@
       {
        "period": "Oct 2026",
        "value": 23.1
+      },
+      {
+       "period": "Nov 2026",
+       "value": 5.1
       }
      ]
     },
@@ -442,10 +442,6 @@
      "unit": "percent",
      "frequency": "monthly",
      "values": [
-      {
-       "period": "Oct 2025",
-       "value": -0.8
-      },
       {
        "period": "Nov 2025",
        "value": -2.6
@@ -493,6 +489,10 @@
       {
        "period": "Oct 2026",
        "value": -4.1
+      },
+      {
+       "period": "Nov 2026",
+       "value": -4.3
       }
      ]
     },
@@ -502,10 +502,6 @@
      "unit": "percent",
      "frequency": "monthly",
      "values": [
-      {
-       "period": "Oct 2025",
-       "value": -5.2
-      },
       {
        "period": "Nov 2025",
        "value": -2.5
@@ -553,6 +549,10 @@
       {
        "period": "Oct 2026",
        "value": -7.6
+      },
+      {
+       "period": "Nov 2026",
+       "value": -11.0
       }
      ]
     },
@@ -562,10 +562,6 @@
      "unit": "percent",
      "frequency": "monthly",
      "values": [
-      {
-       "period": "Oct 2025",
-       "value": 5.3
-      },
       {
        "period": "Nov 2025",
        "value": -0.2
@@ -613,6 +609,10 @@
       {
        "period": "Oct 2026",
        "value": 3.4
+      },
+      {
+       "period": "Nov 2026",
+       "value": 5.0
       }
      ]
     },
@@ -622,10 +622,6 @@
      "unit": "percent",
      "frequency": "monthly",
      "values": [
-      {
-       "period": "Oct 2025",
-       "value": 7.4
-      },
       {
        "period": "Nov 2025",
        "value": 5.5
@@ -673,6 +669,10 @@
       {
        "period": "Oct 2026",
        "value": -12.2
+      },
+      {
+       "period": "Nov 2026",
+       "value": -20.5
       }
      ]
     },
@@ -682,10 +682,6 @@
      "unit": "percent",
      "frequency": "monthly",
      "values": [
-      {
-       "period": "Oct 2025",
-       "value": 9.5
-      },
       {
        "period": "Nov 2025",
        "value": 11.6
@@ -732,7 +728,11 @@
       },
       {
        "period": "Oct 2026",
-       "value": 7.3
+       "value": 8.0
+      },
+      {
+       "period": "Nov 2026",
+       "value": 4.6
       }
      ]
     },
@@ -742,10 +742,6 @@
      "unit": "percent",
      "frequency": "monthly",
      "values": [
-      {
-       "period": "Oct 2025",
-       "value": 5.2
-      },
       {
        "period": "Nov 2025",
        "value": 15.1
@@ -793,6 +789,10 @@
       {
        "period": "Oct 2026",
        "value": 15.4
+      },
+      {
+       "period": "Nov 2026",
+       "value": -3.2
       }
      ]
     },
@@ -802,10 +802,6 @@
      "unit": "percent",
      "frequency": "monthly",
      "values": [
-      {
-       "period": "Oct 2025",
-       "value": -7.0
-      },
       {
        "period": "Nov 2025",
        "value": -1.5
@@ -852,7 +848,11 @@
       },
       {
        "period": "Oct 2026",
-       "value": 21.6
+       "value": 23.4
+      },
+      {
+       "period": "Nov 2026",
+       "value": 12.1
       }
      ]
     },
@@ -862,10 +862,6 @@
      "unit": "percent",
      "frequency": "monthly",
      "values": [
-      {
-       "period": "Oct 2025",
-       "value": 8.7
-      },
       {
        "period": "Nov 2025",
        "value": 19.3
@@ -913,6 +909,10 @@
       {
        "period": "Oct 2026",
        "value": 26.4
+      },
+      {
+       "period": "Nov 2026",
+       "value": 5.3
       }
      ]
     }
